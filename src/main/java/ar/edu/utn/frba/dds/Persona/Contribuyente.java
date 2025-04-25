@@ -1,5 +1,7 @@
 package ar.edu.utn.frba.dds.Persona;
 import ar.edu.utn.frba.dds.Informacion.Hecho;
+import ar.edu.utn.frba.dds.Solicitud;
+import ar.edu.utn.frba.dds.SolicitudesEliminacion;
 
 public class Contribuyente extends Visualizador{
   private static final int EDAD_MINIMA = 18;
@@ -27,8 +29,10 @@ public class Contribuyente extends Visualizador{
     nuevoHecho.publicarHecho();
   }
 
-
-  private void solicitarEliminarHecho(String solicitud){
-
+  private void solicitarEliminarHecho(Solicitud solicitud){
+    SolicitudesEliminacion.agregarSolicitud(solicitud);
   }
+  // consultar pasamanos.
+
+
 }

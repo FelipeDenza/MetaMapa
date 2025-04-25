@@ -12,10 +12,8 @@ public class Coleccion {
       this.descripcion = descripcion;
     }
 
-    private void agregarHecho(Hecho hecho){
+    public void agregarHecho(Hecho hecho){
       listaColecion.add(hecho);
     }
-
-
 
 }
