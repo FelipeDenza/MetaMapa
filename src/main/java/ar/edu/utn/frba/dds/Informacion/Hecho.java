@@ -10,7 +10,7 @@ public class Hecho {
 
   public  void publicarHecho(){
 
-  }
+  }//deberia publicarlo el contribuyente
 
   private String getRutaHecho(){
     return rutaHecho;

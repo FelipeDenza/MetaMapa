@@ -6,10 +6,16 @@ public class Solicitud {
   Hecho hecho;
   String descripcion;
 
-  public Solicitud(Hecho hecho, String descripcion){
+  public Solicitud(Hecho hecho, String descripcion) {
     this.hecho = hecho;
     this.descripcion = descripcion;
   }
 
+  public Hecho getHecho() {
+    return hecho;
+  }
 
+  public String getDescripcion() {
+    return descripcion;
+  }
 }
