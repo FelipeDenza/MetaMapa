@@ -1,12 +1,14 @@
 package ar.edu.utn.frba.dds.Persona;
+import ar.edu.utn.frba.dds.CSVscanner;
 import ar.edu.utn.frba.dds.Informacion.Coleccion;
 import ar.edu.utn.frba.dds.Informacion.Hecho;
+import ar.edu.utn.frba.dds.Informacion.Scaneador;
 import ar.edu.utn.frba.dds.Solicitud;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class Administrador extends Contribuyente {
+public class Administrador extends Contribuyente implements Scaneador {
   private List<Coleccion> colecciones= new ArrayList<Coleccion>();
 
 
@@ -16,16 +18,18 @@ public class Administrador extends Contribuyente {
   }
 
 
-  private void crearColeccion(String titulo, String descripcion) {
-    Coleccion nuevaColecion = new Coleccion(titulo,descripcion);
+  private Coleccion crearColeccion(String titulo, String descripcion, String rutaAsociada) {
+    Coleccion nuevaColecion = new Coleccion(titulo,descripcion,rutaAsociada);
     colecciones.add(nuevaColecion); //  <<< ver lo de la fuente y como crearla bien >>>
+    return nuevaColecion;
   }
 
 
 
-  //private Hecho importHecho(String rutaHecho) {
-  //
-  // }
+  public List<Hecho> leerHechosDeArchivo(String rutaHecho) {
+    CSVscanner scanner = new CSVscanner();
+    return scanner.readCSV(rutaHecho);
+   }
 
 
 
@@ -46,7 +50,7 @@ public class Administrador extends Contribuyente {
     });
     scanner.close();
   }
-/*
+/* ->-> Consultar si debe ser así:
 acceptarSolicitud(hecho);
 rechazarSolicitud(hecho);
 */

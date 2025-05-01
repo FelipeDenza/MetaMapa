@@ -5,6 +5,7 @@ import java.util.List;
 
 public class Main {
   public static void main(String[] args) {
+    /*
     Hecho hecho4 = new Hecho(
         "12",
         "rio",
@@ -36,16 +37,17 @@ public class Main {
         "Amenaza",
         "paulo londra "
     );
+    * */
 
 
     List<Hecho> hechos = new ArrayList<Hecho>();
-    hechos.add(hecho1);
-    hechos.add(hecho2);
-    hechos.add(hecho3);
-    hechos.add(hecho4);
+   // hechos.add(hecho1);
+    //hechos.add(hecho2);
+    //hechos.add(hecho3);
+    //hechos.add(hecho4);
 
-    System.out.println(hechos.stream().filter(compararHecho()));
+    //System.out.println(hechos.stream().filter(compararHecho()));
 
   }
-  compararFiltro(hecho)
+  //compararFiltro(hecho)
 }
