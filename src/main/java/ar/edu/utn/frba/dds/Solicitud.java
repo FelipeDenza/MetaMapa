@@ -18,4 +18,5 @@ public class Solicitud {
   public String getDescripcion() {
     return descripcion;
   }
+
 }

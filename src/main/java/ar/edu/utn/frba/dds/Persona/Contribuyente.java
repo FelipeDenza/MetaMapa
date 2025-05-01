@@ -19,14 +19,7 @@ public class Contribuyente extends Visualizador{
     this.edad = edad;
   }
 
-  public void publicarHecho(String rutaHecho,int edad){
-    if(edad < EDAD_MINIMA){
-      new Exception("La edad mínima para publicar un hecho es de 18 años");
-    }
-    this.edad= edad;
-    Hecho nuevoHecho= new Hecho(rutaHecho);
-    nuevoHecho.publicarHecho(); //modificar porque el hecho lo publica el contribuyente
-  }
+
 
 
   public Solicitud solicitarEliminarHecho(Hecho hecho, String solicitud){
