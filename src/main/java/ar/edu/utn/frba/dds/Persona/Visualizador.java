@@ -18,6 +18,10 @@ public class Visualizador{
    fechaDeCarga;
    origen;
 */
+public List<Hecho> navegarHechos(Coleccion coleccion, Filtro filtro) {
+  return coleccion.getHechos();
+}
+
 public List<Hecho> navegarHechosConFiltros(Coleccion coleccion, Filtro filtro) {
   return coleccion.getHechos().stream()
       .filter(h -> filtrar(filtro, h)).toList();

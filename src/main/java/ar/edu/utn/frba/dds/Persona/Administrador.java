@@ -1,5 +1,5 @@
 package ar.edu.utn.frba.dds.Persona;
-import ar.edu.utn.frba.dds.CSVscanner;
+import ar.edu.utn.frba.dds.ScannerHechos;
 import ar.edu.utn.frba.dds.Informacion.Coleccion;
 import ar.edu.utn.frba.dds.Informacion.Hecho;
 import ar.edu.utn.frba.dds.Informacion.Scaneador;
@@ -27,7 +27,7 @@ public class Administrador extends Contribuyente implements Scaneador {
 
 
   public List<Hecho> leerHechosDeArchivo(String rutaHecho) {
-    CSVscanner scanner = new CSVscanner();
+    ScannerHechos scanner = new ScannerHechos();
     return scanner.readCSV(rutaHecho);
    }
 

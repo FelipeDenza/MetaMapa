@@ -1,6 +1,7 @@
 package ar.edu.utn.frba.dds.Informacion;
 
 import java.util.AbstractMap.SimpleEntry;
+import ar.edu.utn.frba.dds.Ubicacion;
 
 public class Hecho {
 //como la latitud y longitud van juntas decidimos ponerlas en una tupla en "ubicacion"
@@ -9,25 +10,23 @@ public class Hecho {
   private String titulo;
   private String descripcion;
   private String categoria;
-  private SimpleEntry<Integer,Integer> ubicacion;
+  private Ubicacion ubicacion;
   private String fechaDelSuceso;
   private String fechaDeCarga; //fecha que se creo el hecho
   private String provenienteDe;
 
-
-
   private String nombreContribuyente;
-
-
   public boolean bloqueado = false;
 
-  public Hecho(String fecha, SimpleEntry<Integer,Integer>  ubicación, String categoría, String descripcion, String titulo) {
+
+  public Hecho(String fecha, Ubicacion ubicación,
+               String categoría, String descripcion, String titulo) {
+
     this.fechaDelSuceso = fecha;
     this.ubicacion = ubicación;
     this.categoria = categoría;
     this.descripcion = descripcion;
     this.titulo = titulo;
-    //fechaDeCarga
   }
 
 

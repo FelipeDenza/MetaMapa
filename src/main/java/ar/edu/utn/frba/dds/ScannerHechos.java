@@ -6,9 +6,8 @@ import java.util.List;
 import java.util.ArrayList;
 import ar.edu.utn.frba.dds.Informacion.Hecho;
 import au.com.bytecode.opencsv.CSVReader;
-import java.util.AbstractMap.SimpleEntry;
 
-public class CSVscanner {
+public class ScannerHechos {
 
   public List<Hecho> readCSV(String pathCsv) {
     List<Hecho> hechos = new ArrayList<>();
@@ -26,13 +25,13 @@ public class CSVscanner {
         String categoria = values[2];
         int latitud = Integer.parseInt(values[3]);
         int longitud = Integer.parseInt(values[4]);
-        SimpleEntry<Integer,Integer> ubicacion = new SimpleEntry<Integer,Integer>(latitud,longitud);
+        Ubicacion ubicacion = new Ubicacion(latitud,longitud);
         String fechaDelHecho = values[5]; // asegurate del formato
 
         Hecho hecho = new Hecho(fechaDelHecho,ubicacion, categoria, descripcion,titulo );
         hechos.add(hecho);
       }
-    }catch (IOException  ioException){
+    }catch (IOException  ioException){ //ioException agarra cualquier error de entrada/salida
       throw new Exception(ioException.getMessage());
     }
     return hechos;
