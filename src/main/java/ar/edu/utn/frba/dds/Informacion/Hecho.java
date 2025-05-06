@@ -52,7 +52,7 @@ public class Hecho {
     return categoria;
   }
 
-  public SimpleEntry<Integer, Integer> getUbicacion() {
+  public Ubicacion getUbicacion() {
     return ubicacion;
   }
 

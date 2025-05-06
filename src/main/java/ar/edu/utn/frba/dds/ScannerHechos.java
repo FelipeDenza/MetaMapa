@@ -18,7 +18,7 @@ public class ScannerHechos {
       while ((values = csvReader.readNext()) != null) {
         String titulo = values[0];
         Hecho repetido = devolverElRepetido(titulo,hechos);
-        if (repetido != null) {//si no esta vacio
+        if (repetido != null) {  //si no esta vacio
           hechos.remove(repetido);
         }
         String descripcion = values[1];
