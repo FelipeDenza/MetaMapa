@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Administrador extends Contribuyente implements Scaneador {
-  private List<Coleccion> colecciones= new ArrayList<Coleccion>();
+  private List<Coleccion> colecciones = new ArrayList<Coleccion>();
 
 
 
@@ -18,36 +18,37 @@ public class Administrador extends Contribuyente implements Scaneador {
   }
 
 
-  private Coleccion crearColeccion(String titulo, String descripcion, String rutaAsociada) {
+  public Coleccion crearColeccion(String titulo, String descripcion, String rutaAsociada) {
     Coleccion nuevaColecion = new Coleccion(titulo,descripcion,rutaAsociada);
     colecciones.add(nuevaColecion); //  <<< ver lo de la fuente y como crearla bien >>>
     return nuevaColecion;
   }
 
 
-
   public List<Hecho> leerHechosDeArchivo(String rutaHecho) {
     ScannerHechos scanner = new ScannerHechos();
     return scanner.readCSV(rutaHecho);
-   }
-
+  }
 
 
   public void responderSolicitud(List<Solicitud> solicitudes) {
     Scanner scanner = new Scanner(System.in);
+    List<Solicitud> aEliminar = new ArrayList<>();
 
     solicitudes.forEach(solicitudActual -> {
-      System.out.println("Hecho: " + solicitudActual.getHecho());
+      System.out.println("Hecho: " + solicitudActual.getHecho().getTitulo());
       System.out.println("Descripción: " + solicitudActual.getDescripcion());
       System.out.print("¿Deseas eliminarlo? (s/n): ");
       String respuesta = scanner.nextLine();
 
       if(respuesta.equals("s")) {
-        solicitudes.remove(solicitudActual);
+        aEliminar.add(solicitudActual);
         solicitudActual.getHecho().cambiarEstado();
       }
 
     });
+
+    solicitudes.removeAll(aEliminar);
     scanner.close();
   }
 /* ->-> Consultar si debe ser así:

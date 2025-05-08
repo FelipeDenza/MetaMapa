@@ -3,8 +3,8 @@ import  ar.edu.utn.frba.dds.Informacion.Hecho;
 
 
 public class Solicitud {
-  Hecho hecho;
-  String descripcion;
+  private Hecho hecho;
+  private String descripcion;
 
   public Solicitud(Hecho hecho, String descripcion) {
     this.hecho = hecho;

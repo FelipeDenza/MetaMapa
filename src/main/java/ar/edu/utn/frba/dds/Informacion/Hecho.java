@@ -1,5 +1,6 @@
 package ar.edu.utn.frba.dds.Informacion;
 
+import java.time.LocalDate;
 import java.util.AbstractMap.SimpleEntry;
 import ar.edu.utn.frba.dds.Ubicacion;
 
@@ -11,15 +12,15 @@ public class Hecho {
   private String descripcion;
   private String categoria;
   private Ubicacion ubicacion;
-  private String fechaDelSuceso;
-  private String fechaDeCarga; //fecha que se creo el hecho
+  private LocalDate fechaDelSuceso;
+  private LocalDate fechaDeCarga; //fecha que se creo el hecho
   private String provenienteDe;
 
   private String nombreContribuyente;
   public boolean bloqueado = false;
 
 
-  public Hecho(String fecha, Ubicacion ubicación,
+  public Hecho(LocalDate fecha, Ubicacion ubicación,
                String categoría, String descripcion, String titulo) {
 
     this.fechaDelSuceso = fecha;
@@ -56,11 +57,11 @@ public class Hecho {
     return ubicacion;
   }
 
-  public String getFechaDelSuceso() {
+  public LocalDate getFechaDelSuceso() {
     return fechaDelSuceso;
   }
 
-  public String getFechaDeCarga() {
+  public LocalDate getFechaDeCarga() {
     return fechaDeCarga;
   }
 

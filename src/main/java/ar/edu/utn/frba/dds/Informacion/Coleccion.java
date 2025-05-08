@@ -1,7 +1,11 @@
 package ar.edu.utn.frba.dds.Informacion;
+import ar.edu.utn.frba.dds.Filtro;
+import ar.edu.utn.frba.dds.ScannerHechos;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 
 public class Coleccion implements Scaneador{
@@ -14,11 +18,23 @@ public class Coleccion implements Scaneador{
       this.titulo = titulo;
       this.descripcion = descripcion;
       this.rutaAsociada = rutaAsociada;
-      this.listaColecion = leerHechosDeArchivo(rutaAsociada);
+      if(rutaAsociada != null) {
+        this.listaColecion = leerHechosDeArchivo(rutaAsociada);
+      }
     }
 
   public List<Hecho> getHechos() {//ver los hechos habilitados
       return listaColecion;
+  }
+
+  public List<Hecho> getHechosFiltrados(Filtro filtros) {
+    Predicate<Hecho> filtroCompuesto = filtros.getFiltros()
+        .stream()
+        .reduce(h -> true, Predicate::and);
+
+    return listaColecion.stream()
+        .filter(filtroCompuesto)
+        .collect(Collectors.toList());
   }
 
   public void agregarHecho(Hecho hecho){
@@ -26,8 +42,10 @@ public class Coleccion implements Scaneador{
     }
 
   public List<Hecho> leerHechosDeArchivo(String rutaArchivo) {
-    List<Hecho> listaConCriterio= new ArrayList<Hecho>();
+  //  List<Hecho> listaConCriterio = new ArrayList<Hecho>();
     /// /*****
-      return listaConCriterio;
+  //    return listaConCriterio;
+    ScannerHechos scanner = new ScannerHechos();
+    return scanner.readCSV(rutaArchivo);
   }
 }
