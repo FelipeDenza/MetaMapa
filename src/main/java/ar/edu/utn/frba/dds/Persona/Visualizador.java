@@ -15,13 +15,13 @@ public class Visualizador{
    fechaDeCarga;
    origen;
 */
-public List<Hecho> navegarHechos(Coleccion coleccion) {
-  return coleccion.getHechos();
-}
+// public List<Hecho> navegarHechos(Coleccion coleccion) {
+//   return coleccion.getHechos();
+// }
 
-public List<Hecho> navegarHechosConFiltros(Coleccion coleccion, Filtro filtro) {
-  return coleccion.getHechosFiltrados(filtro);
-}
+// public List<Hecho> navegarHechosConFiltros(Coleccion coleccion, Filtro filtro) {
+//   return coleccion.getHechosFiltrados(filtro);
+// }
 /*
 private boolean filtrar(Filtro filtro, Hecho hecho){
   return true; //consultar!
