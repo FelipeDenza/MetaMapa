@@ -5,5 +5,5 @@ import java.util.List;
 import ar.edu.utn.frba.dds.criterio.CriterioPertenencia;
 
 public interface Fuente {
-    List<Hecho> obtenerHechos(CriterioPertenencia criterio, List<String> titulosBloqueados);
+    List<Hecho> obtenerHechos(List<CriterioPertenencia> criterio, List<String> titulosBloqueados);
 }

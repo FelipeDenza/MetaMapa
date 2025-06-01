@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Test;
 import ar.edu.utn.frba.dds.Informacion.Coleccion;
 import ar.edu.utn.frba.dds.Informacion.FuenteEstatica;
 import ar.edu.utn.frba.dds.Informacion.Hecho;
-import ar.edu.utn.frba.dds.criterio.CriterioAnd;
 import ar.edu.utn.frba.dds.criterio.CriterioPorCategoria;
 import ar.edu.utn.frba.dds.criterio.CriterioPorFecha;
 
@@ -27,14 +26,14 @@ public class ColeccionTest {
                         LocalDate.of(2025, 1, 1),
                         LocalDate.of(2025, 12, 31));
 
-                CriterioAnd criterioPorFechaYCategoria = new CriterioAnd(criterio, criterioPorFecha);
+
 
 
                 Coleccion coleccion = new Coleccion(
                                 "Colección prueba",
                                 "Solo incendios en 2025",
                                 fuente,
-                                criterioPorFechaYCategoria);
+                           List.of(criterioPorFecha, criterio));
 
                 List<Hecho> hechos = coleccion.obtenerHechos(List.of());
 
@@ -54,14 +53,12 @@ public class ColeccionTest {
                         LocalDate.of(2025, 1, 1),
                         LocalDate.of(2025, 12, 31));
 
-                CriterioAnd criterioPorFechaYCategoria = new CriterioAnd(criterio, criterioPorFecha);
-
 
                 Coleccion coleccion = new Coleccion(
                                 "Colección bloqueada",
                                 "Prueba con bloqueos",
                                 fuente,
-                                criterioPorFechaYCategoria);
+                    List.of(criterioPorFecha,criterio));
 
                 GestorSolicitudes gestor = new GestorSolicitudes(new ArrayList<>());
 
@@ -78,7 +75,7 @@ public class ColeccionTest {
 
                 // Solo debe quedar 1 hecho ("Incendio en Cordoba"), estamos bloqueando 2 hechos
                 // ("Incendio en Misiones" y "Incendio en Bariloche")
-                assertEquals(1, hechos.size());
+                 assertEquals(1, hechos.size());
                 assertEquals("Incendio en Cordoba", hechos.get(0).getTitulo());
         }
 
@@ -94,14 +91,11 @@ public class ColeccionTest {
                         LocalDate.of(2025, 1, 1),
                         LocalDate.of(2025, 12, 31));
 
-                CriterioAnd criterioPorFechaYCategoria = new CriterioAnd(criterio, criterioPorFecha);
-
-
                 Coleccion coleccion = new Coleccion(
                                 "Colección bloqueada",
                                 "Prueba con bloqueos",
                                 fuente,
-                                criterioPorFechaYCategoria);
+                    List.of(criterioPorFecha, criterio));
 
 
         // Los filtros por lo que entendi algo asi nos habia dicho la profe
