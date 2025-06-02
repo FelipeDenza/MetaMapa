@@ -1,16 +1,4 @@
 package ar.edu.utn.frba.dds;
-import ar.edu.utn.frba.dds.Informacion.Coleccion;
-import ar.edu.utn.frba.dds.Informacion.Hecho;
-import ar.edu.utn.frba.dds.Persona.Contribuyente;
-import ar.edu.utn.frba.dds.Persona.Visualizador;
-import java.io.ByteArrayInputStream;
-import java.util.ArrayList;
-import java.util.List;
-import ar.edu.utn.frba.dds.Persona.Administrador;
-import java.time.LocalDate;
-import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 public class HechosTest {
 

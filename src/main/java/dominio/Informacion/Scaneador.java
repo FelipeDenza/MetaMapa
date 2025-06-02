@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds.Informacion;
+package dominio.Informacion;
 import java.util.List;
 
 public interface Scaneador {

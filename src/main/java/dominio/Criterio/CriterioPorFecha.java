@@ -1,8 +1,8 @@
-package ar.edu.utn.frba.dds.criterio;
+package dominio.Criterio;
 
 import java.time.LocalDate;
 
-import ar.edu.utn.frba.dds.Informacion.Hecho;
+import dominio.Informacion.Hecho;
 
 public class CriterioPorFecha implements CriterioPertenencia {
     private LocalDate desde;
@@ -15,7 +15,7 @@ public class CriterioPorFecha implements CriterioPertenencia {
 
     @Override
     public boolean aplicaA(Hecho hecho) {
-        LocalDate fecha = hecho.getFechaHecho();
+        LocalDate fecha = hecho.getFechaDelSuceso();
         return (fecha.isEqual(desde) || fecha.isAfter(desde)) &&
                (fecha.isEqual(hasta) || fecha.isBefore(hasta));
     }

@@ -1,7 +1,7 @@
-package ar.edu.utn.frba.dds.criterio;
+package dominio.Criterio;
 
 
-import ar.edu.utn.frba.dds.Informacion.Hecho;
+import dominio.Informacion.Hecho;
 
 public class CriterioPorCategoria implements CriterioPertenencia {
     private String categoria;

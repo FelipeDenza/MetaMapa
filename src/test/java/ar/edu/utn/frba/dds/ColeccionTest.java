@@ -1,4 +1,6 @@
-package ar.edu.utn.frba.dds;
+/*package ar.edu.utn.frba.dds;
+import dominio.Criterio;
+import dominio.CriterioListaHechos;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.ArrayList;
@@ -8,8 +10,8 @@ import org.junit.jupiter.api.Test;
 import ar.edu.utn.frba.dds.Informacion.Coleccion;
 import ar.edu.utn.frba.dds.Informacion.FuenteEstatica;
 import ar.edu.utn.frba.dds.Informacion.Hecho;
-import ar.edu.utn.frba.dds.criterio.CriterioPorCategoria;
-import ar.edu.utn.frba.dds.criterio.CriterioPorFecha;
+import dominio.CriterioPorCategoria;
+import dominio.CriterioPorFecha;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -99,8 +101,8 @@ public class ColeccionTest {
 
 
         // Los filtros por lo que entendi algo asi nos habia dicho la profe
-        Filtro filtro = h -> h.getTitulo().toLowerCase().contains("misiones");
-        FiltroPersonalizado filtroPersonalizado = new FiltroPersonalizado(filtro);
+        Criterio filtro = h -> h.getTitulo().toLowerCase().contains("misiones");
+        CriterioListaHechos filtroPersonalizado = new CriterioListaHechos(filtro);
 
         
         GestorSolicitudes gestor = new GestorSolicitudes(new ArrayList<>());

@@ -1,4 +1,4 @@
-package ar.edu.utn.frba.dds;
+package dominio.Solicitud;
 
 public class SolicitudEliminacion {
     private String tituloHecho;

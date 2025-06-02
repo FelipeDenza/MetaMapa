@@ -1,6 +1,4 @@
-package ar.edu.utn.frba.dds;
-import java.util.ArrayList;
-import java.util.List;
+package dominio;
 
 public class Exception extends RuntimeException {
   public Exception(String message) {

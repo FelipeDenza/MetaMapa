@@ -1,0 +1,71 @@
+package service;
+
+import dominio.Criterio.Criterio;
+import dominio.Informacion.Coleccion;
+import dominio.Informacion.FuenteEstatica;
+import dominio.Informacion.Hecho;
+import dominio.Solicitud.SolicitudEliminacion;
+import java.util.List;
+import java.util.stream.Collectors;
+import repositorio.RepositorioSolicitudes;
+import repositorio.RepositrioColecciones;
+
+public class serviceAUX {
+  RepositorioSolicitudes repositorioSolicitudes;
+  RepositrioColecciones repositrioColecciones;
+
+ //ver si un service debe tener los dos repositorios o no;
+
+  public serviceAUX(RepositorioSolicitudes repositorioSolicitudes,
+                    RepositrioColecciones repositrioColecciones) {
+    this.repositorioSolicitudes = repositorioSolicitudes;
+  }
+
+  public List<String> obtenerTitulosBloqueados() {
+    return repositorioSolicitudes.getSolicitudes().stream()
+        .filter(SolicitudEliminacion::estaAceptada)
+        .map(SolicitudEliminacion::getTituloHecho)
+        .collect(Collectors.toList());
+  }
+
+
+  //primer requerimiento -> Como persona administradora, deseo crear una colección.
+  public void crearColeccion(Coleccion nuevaColeccion){
+    repositrioColecciones.agregar(nuevaColeccion);
+  }
+
+
+  //segundo requerimiento -> Como persona administradora, deseo poder importar hechos desde un archivo CSV.
+  public void importarCSV(String rutaArchivo) {
+   //leerHechosDeArchivoCSV(rutaArchivo);
+  }
+
+
+  //tercer requerimiento -> Como persona visualizadora, deseo navegar todos los hechos disponibles de una colección.
+  public List<Hecho> navegarColeccion(Coleccion coleccionANavegar){
+    return coleccionANavegar.obtenerHechos(this.obtenerTitulosBloqueados());
+  }
+
+
+  //cuarto requerimiento -> Como persona visualizadora, deseo navegar los hechos disponibles de una colección, aplicando filtros.
+  public List<Hecho> navegarColeccionConFiltro(Coleccion coleccionANavegar,List<Criterio> filtros){
+    return coleccionANavegar.obtenerHechos(this.obtenerTitulosBloqueados()).stream()
+        .filter(h-> filtros.stream().allMatch(f-> f.aplica(h)))
+        .collect(Collectors.toList());
+  }
+
+  //quinto Requerimiento Hcho
+  public void crearSolicitudEliminacion(SolicitudEliminacion nuevaSolicitud){
+    repositorioSolicitudes.agregar(nuevaSolicitud);
+  }
+
+ //sexto Requerimiento -> Como persona administradora, deseo poder aceptar o rechazar la solicitud de eliminación de un hecho.
+  public void aceptarSolicitudEliminacion(SolicitudEliminacion solicitud){
+    solicitud.aceptar();
+  }
+
+  public void negarSolicitudEliminacion(SolicitudEliminacion solicitud){
+    solicitud.rechazar();
+  }
+
+}

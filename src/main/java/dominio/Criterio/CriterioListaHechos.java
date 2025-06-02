@@ -1,14 +1,14 @@
-package ar.edu.utn.frba.dds;
+package dominio.Criterio;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
-import ar.edu.utn.frba.dds.Informacion.Hecho;
+import dominio.Informacion.Hecho;
 
-public class FiltroPersonalizado {
-    private Filtro criterio;
+public class CriterioListaHechos {
+    private Criterio criterio;
 
-    public FiltroPersonalizado(Filtro criterio) {
+    public CriterioListaHechos(Criterio criterio) {
         this.criterio = criterio;
     }
 
