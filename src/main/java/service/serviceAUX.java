@@ -2,7 +2,6 @@ package service;
 
 import dominio.Criterio.Criterio;
 import dominio.Informacion.Coleccion;
-import dominio.Informacion.FuenteEstatica;
 import dominio.Informacion.Hecho;
 import dominio.Solicitud.SolicitudEliminacion;
 import java.util.List;

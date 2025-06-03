@@ -5,9 +5,6 @@ import java.io.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-import au.com.bytecode.opencsv.CSVReader;
-
-import dominio.Criterio.CriterioPertenencia;
 
 
 public class FuenteEstatica implements Fuente {
