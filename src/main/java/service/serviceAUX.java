@@ -2,6 +2,7 @@ package service;
 
 import dominio.Criterio.Criterio;
 import dominio.Informacion.Coleccion;
+import dominio.Informacion.FuenteDinamica;
 import dominio.Informacion.Hecho;
 import dominio.Solicitud.SolicitudEliminacion;
 import java.util.List;
@@ -12,12 +13,16 @@ import repositorio.RepositrioColecciones;
 public class serviceAUX {
   RepositorioSolicitudes repositorioSolicitudes;
   RepositrioColecciones repositrioColecciones;
+  FuenteDinamica fuenteDinamica;
 
  //ver si un service debe tener los dos repositorios o no;
 
   public serviceAUX(RepositorioSolicitudes repositorioSolicitudes,
-                    RepositrioColecciones repositrioColecciones) {
+                    RepositrioColecciones repositrioColecciones,
+                    FuenteDinamica fuenteDinamica) {
     this.repositorioSolicitudes = repositorioSolicitudes;
+    this.repositrioColecciones = repositrioColecciones;
+    this.fuenteDinamica = fuenteDinamica;
   }
 
   public List<String> obtenerTitulosBloqueados() {
@@ -67,4 +72,7 @@ public class serviceAUX {
     solicitud.rechazar();
   }
 
+  public void crearHechoDinamico(Hecho hechoNuevo){
+    fuenteDinamica.agregar(hechoNuevo);
+  }
 }
