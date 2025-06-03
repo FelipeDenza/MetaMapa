@@ -9,13 +9,18 @@ import java.util.stream.Stream;
 
 
 public class Coleccion {
+  private String handle;
+
   private String titulo;
   private String descripcion;
   private Fuente fuente;
   private List<CriterioPertenencia> criterios;
 
-  public Coleccion(String titulo, String descripcion, Fuente fuente,
+  public Coleccion(String handle,String titulo, String descripcion, Fuente fuente,
                    List<CriterioPertenencia> criterios) {
+    //revisar
+    if (!handle.matches("[a-zA-Z0-9]")) throw new RuntimeException("wrong handle");
+    this.handle = handle;
     this.titulo = titulo;
     this.descripcion = descripcion;
     this.fuente = fuente;
