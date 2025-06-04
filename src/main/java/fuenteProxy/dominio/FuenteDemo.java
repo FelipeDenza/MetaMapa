@@ -12,7 +12,12 @@ public class FuenteDemo {
   Conexion conexion;
   String urlConexion;
 
-  private List<HechoDto> iterarRecibidos(){
+  public FuenteDemo(String urlConexion, Conexion conexion) {
+    this.urlConexion = urlConexion;
+    this.conexion = conexion;
+  }
+
+  public List<HechoDto> leerHechos(){
     List<HechoDto> hechos = new ArrayList<HechoDto>();
     Map<String, Object> hechoAParsear =  conexion.siguienteHecho(urlConexion, null); // En lugar de hacerlo en el while lo asigna afuera para primera vez
     while(hechoAParsear != null){ // Cambie el while porque habia un tema con preguntar el isEmpty sobre un posible NULL

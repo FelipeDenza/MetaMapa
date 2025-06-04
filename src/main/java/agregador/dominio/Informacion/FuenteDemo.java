@@ -1,6 +1,7 @@
 package agregador.dominio.Informacion;
 
 import fuenteProxy.dominio.Conexion;
+import globalDtos.UbicacionDto;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +22,7 @@ public class FuenteDemo implements Fuente{
 
     while(!(hechoAParsear = conexion.siguienteHecho(urlConexion,null)).isEmpty()){
       LocalDate fecha = (LocalDate)(hechoAParsear.get("fecha"));
-      Ubicacion ubicacion = new Ubicacion((int)hechoAParsear.get("longitud"), (int)hechoAParsear.get("latitud"));
+      UbicacionDto ubicacion = new UbicacionDto((int)hechoAParsear.get("longitud"), (int)hechoAParsear.get("latitud"));
       String categoria = hechoAParsear.get("categoria").toString();
       String descripcion = hechoAParsear.get("descripcion").toString();
       String titulo = hechoAParsear.get("titulo").toString();

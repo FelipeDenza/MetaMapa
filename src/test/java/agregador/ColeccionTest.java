@@ -1,4 +1,5 @@
-/*package ar.edu.utn.frba.dds;
+/*
+package ar.edu.utn.frba.dds;
 import dominio.Criterio;
 import dominio.CriterioListaHechos;
 import java.time.LocalDate;
@@ -104,7 +105,7 @@ public class ColeccionTest {
         Criterio filtro = h -> h.getTitulo().toLowerCase().contains("misiones");
         CriterioListaHechos filtroPersonalizado = new CriterioListaHechos(filtro);
 
-        
+
         GestorSolicitudes gestor = new GestorSolicitudes(new ArrayList<>());
 
         List<String> titulosBloqueados = gestor.obtenerTitulosBloqueados();
@@ -118,3 +119,4 @@ public class ColeccionTest {
         assertEquals("Incendio en Misiones", filtrados.get(0).getTitulo());
     }
 }
+*/
