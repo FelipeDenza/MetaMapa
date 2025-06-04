@@ -1,4 +1,4 @@
-package dominio.Informacion;
+package ar.edu.utn.frba.dds.dominio.Informacion;
 
 import au.com.bytecode.opencsv.CSVReader;
 import java.io.*;

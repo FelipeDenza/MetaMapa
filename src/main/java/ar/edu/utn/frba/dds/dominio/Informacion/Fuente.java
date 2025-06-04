@@ -1,8 +1,6 @@
-package dominio.Informacion;
+package ar.edu.utn.frba.dds.dominio.Informacion;
 
 import java.util.List;
-
-import dominio.Criterio.CriterioPertenencia;
 
 public interface Fuente {
     List<Hecho> leerHechos();

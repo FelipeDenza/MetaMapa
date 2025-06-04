@@ -1,11 +1,8 @@
-package dominio.Informacion;
+package ar.edu.utn.frba.dds.dominio.Informacion;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
 import java.util.List;
-import java.util.ListIterator;
 import java.util.Map;
 
 public class FuenteDemo implements Fuente{

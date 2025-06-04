@@ -1,9 +1,9 @@
-package dominio.Criterio;
+package ar.edu.utn.frba.dds.dominio.Criterio;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
-import dominio.Informacion.Hecho;
+import ar.edu.utn.frba.dds.dominio.Informacion.Hecho;
 
 public class CriterioListaHechos {
     private Criterio criterio;

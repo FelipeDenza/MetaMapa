@@ -1,14 +1,14 @@
-package service;
+package ar.edu.utn.frba.dds.service;
 
-import dominio.Criterio.Criterio;
-import dominio.Informacion.Coleccion;
-import dominio.Informacion.FuenteDinamica;
-import dominio.Informacion.Hecho;
-import dominio.Solicitud.SolicitudEliminacion;
+import ar.edu.utn.frba.dds.dominio.Criterio.Criterio;
+import ar.edu.utn.frba.dds.dominio.Informacion.Coleccion;
+import ar.edu.utn.frba.dds.dominio.Informacion.FuenteDinamica;
+import ar.edu.utn.frba.dds.dominio.Informacion.Hecho;
+import ar.edu.utn.frba.dds.dominio.Solicitud.SolicitudEliminacion;
 import java.util.List;
 import java.util.stream.Collectors;
-import repositorio.RepositorioSolicitudes;
-import repositorio.RepositrioColecciones;
+import ar.edu.utn.frba.dds.repositorio.RepositorioSolicitudes;
+import ar.edu.utn.frba.dds.repositorio.RepositrioColecciones;
 
 public class serviceAUX {
   RepositorioSolicitudes repositorioSolicitudes;

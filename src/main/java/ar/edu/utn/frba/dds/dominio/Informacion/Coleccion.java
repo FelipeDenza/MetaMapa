@@ -1,6 +1,6 @@
-package dominio.Informacion;
+package ar.edu.utn.frba.dds.dominio.Informacion;
 
-import dominio.Criterio.CriterioPertenencia;
+import ar.edu.utn.frba.dds.dominio.Criterio.CriterioPertenencia;
 
 
 

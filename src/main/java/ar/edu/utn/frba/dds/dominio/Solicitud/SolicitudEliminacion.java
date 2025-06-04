@@ -1,16 +1,26 @@
-package dominio.Solicitud;
+package ar.edu.utn.frba.dds.dominio.Solicitud;
+
+import ar.edu.utn.frba.dds.dominio.Informacion.DetectorDeSpam;
 
 public class SolicitudEliminacion {
     private String tituloHecho;
     private String motivo;
     private EstadoSolicitud estado;
+    private DetectorDeSpam detectorDeSpam;
 
     public enum EstadoSolicitud { PENDIENTE, ACEPTADA, RECHAZADA }
-
-    public SolicitudEliminacion(String tituloHecho, String motivo) {
+    public SolicitudEliminacion(String tituloHecho, String motivo, DetectorDeSpam detectorDeSpam) {
         this.tituloHecho = tituloHecho;
         this.motivo = motivo;
-        this.estado = EstadoSolicitud.PENDIENTE;
+        this.detectorDeSpam = detectorDeSpam;
+    }
+
+    public void inicializar() {
+        if (this.detectorDeSpam.esSpam(this.motivo)) {
+            this.aceptar();
+        } else {
+            this.estado = EstadoSolicitud.PENDIENTE;
+        }
     }
 
     public void aceptar() {

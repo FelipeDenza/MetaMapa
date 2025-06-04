@@ -1,4 +1,4 @@
-package dominio.Informacion;
+package ar.edu.utn.frba.dds.dominio.Informacion;
 
 import java.util.ArrayList;
 import java.util.List;

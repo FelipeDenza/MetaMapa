@@ -1,6 +1,6 @@
-package repositorio;
+package ar.edu.utn.frba.dds.repositorio;
 
-import dominio.Solicitud.SolicitudEliminacion;
+import ar.edu.utn.frba.dds.dominio.Solicitud.SolicitudEliminacion;
 import java.util.ArrayList;
 import java.util.List;
 

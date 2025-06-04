@@ -1,4 +1,4 @@
-package dominio.Informacion;
+package ar.edu.utn.frba.dds.dominio.Informacion;
 
 public class Ubicacion {
   public int longitud;

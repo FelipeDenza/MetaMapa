@@ -1,8 +1,8 @@
-package dominio.Criterio;
+package ar.edu.utn.frba.dds.dominio.Criterio;
 
 import java.time.LocalDate;
 
-import dominio.Informacion.Hecho;
+import ar.edu.utn.frba.dds.dominio.Informacion.Hecho;
 
 public class CriterioPorFecha implements CriterioPertenencia {
     private LocalDate desde;
