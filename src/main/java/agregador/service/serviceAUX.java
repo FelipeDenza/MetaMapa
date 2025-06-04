@@ -2,7 +2,7 @@ package agregador.service;
 
 import agregador.dominio.Criterio.Criterio;
 import agregador.dominio.Informacion.Coleccion;
-import agregador.dominio.Informacion.DetectorDeSpam;
+import agregador.dominio.Solicitud.DetectorDeSpam;
 //import agregador.dominio.Informacion.FuenteDinamica;
 import agregador.dominio.Informacion.Hecho;
 import agregador.dominio.Solicitud.SolicitudEliminacion;

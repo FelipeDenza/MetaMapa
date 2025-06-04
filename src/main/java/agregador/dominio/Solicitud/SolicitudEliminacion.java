@@ -1,17 +1,20 @@
 package agregador.dominio.Solicitud;
 
-import agregador.dominio.Informacion.DetectorDeSpam;
+import agregador.dominio.exceptions.SeIngresoValorVacio;
 
 public class SolicitudEliminacion {
     private String tituloHecho;
     private String motivo;
     private EstadoSolicitud estado;
 
-    public enum EstadoSolicitud { PENDIENTE, ACEPTADA, RECHAZADA }
-
     public SolicitudEliminacion(String tituloHecho, String motivo) {
         this.tituloHecho = tituloHecho;
         this.motivo = motivo;
+
+        if(motivo.isEmpty() || tituloHecho.isEmpty()){
+            throw new SeIngresoValorVacio();
+        }
+
         this.estado = EstadoSolicitud.PENDIENTE;
     }
 
@@ -26,6 +29,8 @@ public class SolicitudEliminacion {
     public boolean estaAceptada() {
         return estado == EstadoSolicitud.ACEPTADA;
     }
+
+    public EstadoSolicitud getEstado() { return estado; }
 
     public String getTituloHecho() { return tituloHecho; }
 

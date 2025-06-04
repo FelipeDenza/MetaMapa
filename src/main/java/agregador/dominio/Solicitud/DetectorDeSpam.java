@@ -1,4 +1,4 @@
-package agregador.dominio.Informacion;
+package agregador.dominio.Solicitud;
 
 public interface DetectorDeSpam {
   boolean esSpam(String texto);
