@@ -2,29 +2,29 @@ package globalDtos;
 
 
 public class UbicacionDto {
-  private int longitud;
-  private int latitud;
+  private double longitud;
+  private double latitud;
   private String pais;
 
 
-  public UbicacionDto(int longitud, int latitud) {
+  public UbicacionDto(double longitud, double latitud) {
     this.longitud = longitud;
     this.latitud = latitud;
   }
 
-  public int getLongitud() {
+  public double getLongitud() {
     return longitud;
   }
 
-  public void setLongitud(int longitud) {
+  public void setLongitud(double longitud) {
     this.longitud = longitud;
   }
 
-  public int getLatitud() {
+  public double getLatitud() {
     return latitud;
   }
 
-  public void setLatitud(int latitud) {
+  public void setLatitud(double latitud) {
     this.latitud = latitud;
   }
 
@@ -35,4 +35,9 @@ public class UbicacionDto {
   public void setPais(String pais) {
     this.pais = pais;
   }
+  @Override
+  public String toString() {
+    return "(" + latitud + ", " + longitud + ")";
+  }
+
 }

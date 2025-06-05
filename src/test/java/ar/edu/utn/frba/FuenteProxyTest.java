@@ -1,7 +1,7 @@
 package ar.edu.utn.frba;
 
-import fuenteProxy.dominio.Conexion;
-import fuenteProxy.dominio.FuenteDemo;
+import fuenteProxy.dominio.demo.Conexion;
+import fuenteProxy.dominio.demo.FuenteDemo;
 import globalDtos.HechoDto;
 import globalDtos.UbicacionDto;
 import java.time.LocalDate;

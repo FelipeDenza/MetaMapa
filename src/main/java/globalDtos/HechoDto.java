@@ -60,4 +60,16 @@ public class HechoDto {
     this.descripcion = descripcion;
     this.titulo = titulo;
   }
+  @Override
+  public String toString() {
+    return "HechoDto{" +
+        "fecha=" + fechaDelSuceso +
+        ", ubicacion=" + ubicacion +
+        ", categoria='" + categoria + '\'' +
+        ", descripcion='" + descripcion + '\'' +
+        ", titulo='" + titulo + '\'' +
+        '}';
+  }
+
+
 }
