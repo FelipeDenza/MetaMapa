@@ -45,7 +45,6 @@ public class FuenteEstaticaTest {
     Assertions.assertTrue(true);
   }
 
-
   private boolean esElMismoHecho(HechoDto h1, HechoDto h2) {
     return Objects.equals(h1.getCategoria(), h2.getCategoria())
         && Objects.equals(h1.getDescripcion(), h2.getDescripcion())

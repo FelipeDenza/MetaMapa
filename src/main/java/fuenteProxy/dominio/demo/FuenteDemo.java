@@ -28,7 +28,9 @@ public class FuenteDemo implements Fuente {
     while(hechoAParsear != null){ // Cambie el while porque habia un tema con preguntar el isEmpty sobre un posible NULL
       // Parsea los datos
       LocalDate fecha = (LocalDate)(hechoAParsear.get("fecha"));
-      UbicacionDto ubicacion = new UbicacionDto((double)hechoAParsear.get("longitud"), (double)hechoAParsear.get("latitud"));
+      double longitud = ((Number)hechoAParsear.get("longitud")).doubleValue();
+      double latitud = ((Number)hechoAParsear.get("latitud")).doubleValue();
+      UbicacionDto ubicacion = new UbicacionDto(longitud, latitud);
       String categoria = hechoAParsear.get("categoria").toString();
       String descripcion = hechoAParsear.get("descripcion").toString();
       String titulo = hechoAParsear.get("titulo").toString();
