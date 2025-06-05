@@ -5,6 +5,7 @@ import fuenteEstatica.utils.ScannerCSV;
 import globalDtos.HechoDto;
 
 import java.util.List;
+import java.util.Objects;
 
 public class FuenteEstatica implements Fuente{
 
@@ -19,7 +20,11 @@ public class FuenteEstatica implements Fuente{
   }
 
   public List<HechoDto> leerHechos() {
-    return scanner.scannear(rutaArchivo, adaptador);
+
+    return scanner.scannear(rutaArchivo, adaptador)
+        .stream()
+        .filter(Objects::nonNull)
+        .toList();
   }
 }
 

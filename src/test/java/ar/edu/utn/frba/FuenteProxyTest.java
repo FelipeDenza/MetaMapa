@@ -2,6 +2,7 @@ package ar.edu.utn.frba;
 
 import fuenteProxy.dominio.demo.Conexion;
 import fuenteProxy.dominio.demo.FuenteDemo;
+import fuenteProxy.dominio.demo.adapter.AdaptadorSistemaExternoEjemplo;
 import globalDtos.HechoDto;
 import globalDtos.UbicacionDto;
 import java.time.LocalDate;
@@ -28,10 +29,12 @@ public class FuenteProxyTest {
   void seObtieneUnUnicoHechoPorFuenteDemo() {
     Map<String, Object> hechoFragmentado = incendioEsquel();
 
+    AdaptadorSistemaExternoEjemplo adaptador = new AdaptadorSistemaExternoEjemplo();
+
     when(conexion.siguienteHecho(eq("https://incendios.com.ar/intencionales"), any()))
         .thenReturn(hechoFragmentado, (Map<String, Object>) null);
 
-    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion);
+    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion, adaptador);
     List<HechoDto> hechos = fuenteDemo.leerHechos();
 
     Assertions.assertEquals(1, hechos.size());
@@ -41,11 +44,12 @@ public class FuenteProxyTest {
   @Test
   void seObtieneElHechoIdenticoDeEjemploPorFuenteDemo() {
     Map<String, Object> hechoFragmentado = incendioEsquel();
+    AdaptadorSistemaExternoEjemplo adaptador = new AdaptadorSistemaExternoEjemplo();
 
     when(conexion.siguienteHecho(eq("https://incendios.com.ar/intencionales"), any()))
         .thenReturn(hechoFragmentado, (Map<String, Object>) null);
 
-    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion);
+    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion, adaptador);
     List<HechoDto> hechos = fuenteDemo.leerHechos();
 
     HechoDto hechoDto = hechos.get(0);
@@ -56,8 +60,8 @@ public class FuenteProxyTest {
 
     UbicacionDto ubicacionHecho = hechoDto.getUbicacion();
 
-    Assertions.assertEquals(1111, ubicacionHecho.getLongitud());
-    Assertions.assertEquals(2222, ubicacionHecho.getLatitud());
+    Assertions.assertEquals(1111, ubicacionHecho.getLatitud());
+    Assertions.assertEquals(2222, ubicacionHecho.getLongitud());
   }
 
   @SuppressWarnings("unchecked")
@@ -65,11 +69,12 @@ public class FuenteProxyTest {
   void seObtienenDosHechoPorFuenteDemoYLosTitulosCoinciden() {
     Map<String, Object> hechoFragmentado = incendioEsquel();
     Map<String, Object> hechoFragmentado2 = incendioCatamarca();
+    AdaptadorSistemaExternoEjemplo adaptador = new AdaptadorSistemaExternoEjemplo();
 
     when(conexion.siguienteHecho(eq("https://incendios.com.ar/intencionales"), any()))
         .thenReturn(hechoFragmentado, hechoFragmentado2, null);
 
-    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion);
+    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion,adaptador);
     List<HechoDto> hechos = fuenteDemo.leerHechos();
 
     Assertions.assertEquals(2, hechos.size());
