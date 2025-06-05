@@ -3,9 +3,8 @@ package agregador;
 import agregador.dominio.Solicitud.DetectorDeSpam;
 import agregador.dominio.Solicitud.EstadoSolicitud;
 import agregador.dominio.Solicitud.SolicitudEliminacion;
-import agregador.dominio.exceptions.SeIngresoValorVacio;
 
-import agregador.service.serviceAUX;
+import agregador.service.SolicitudService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -32,7 +31,7 @@ public class SolicitudesTest {
 
   @Test
   public void siMotivoEstaVacioUnaExcepcionEsLanzada() {
-    Assertions.assertThrows(SeIngresoValorVacio.class, () -> new SolicitudEliminacion("Ejemplo", ""));
+    Assertions.assertThrows(RuntimeException.class, () -> new SolicitudEliminacion("Ejemplo", ""));
   }
 
   // === REQUERIMIENTO 6 - PRIMERA ENTREGA ===
@@ -58,7 +57,7 @@ public class SolicitudesTest {
   @Test
   public void seRechazaSolicitudPorSpam() {
     SolicitudEliminacion solicitud = new SolicitudEliminacion("Accidente Falta #345", "Muy falso");
-    serviceAUX service = new serviceAUX(null, null, detectorDeSpam);
+    SolicitudService service = new SolicitudService(null,  detectorDeSpam);
 
     when(detectorDeSpam.esSpam("Muy falso")).thenReturn(true);
 
@@ -70,7 +69,7 @@ public class SolicitudesTest {
   @Test
   public void noSeRechazaSolicitudQueNoEsSpam() {
     SolicitudEliminacion solicitud = new SolicitudEliminacion("Accidente Falta #345", "Algo falso");
-    serviceAUX service = new serviceAUX(null, null, detectorDeSpam);
+    SolicitudService service = new SolicitudService(null, detectorDeSpam);
 
     when(detectorDeSpam.esSpam(anyString()))
         .thenAnswer(invocacion -> {

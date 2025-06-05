@@ -6,17 +6,17 @@ import fuenteDinamica.repositorio.RepositorioFuenteDinamica;
 import globalDtos.HechoDto;
 
 
-public class FuenteDinamica {
+public class FuenteDinamicaService {
   RepositorioFuenteDinamica r;
 
-  public FuenteDinamica(RepositorioFuenteDinamica rNew) {
+  public FuenteDinamicaService(RepositorioFuenteDinamica rNew) {
     this.r = rNew;
   }
-  public void crearHecho(HechoDto nuevoHecho){
+  public void crearHecho(HechoDto nuevoHecho) {
     r.agregar(nuevoHecho);
   }
 
-  public List<HechoDto> obtenerHechos(){
+  public List<HechoDto> obtenerHechos() {
     return r.obtenerHechos();
   }
 }

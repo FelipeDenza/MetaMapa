@@ -28,7 +28,7 @@ public class FuenteDemo implements Fuente {
     List<HechoDto> hechos = new ArrayList<HechoDto>();
     Map<String, Object> hechoAParsear =  conexion.siguienteHecho(urlConexion, ultimaConsulta ); // En lugar de hacerlo en el while lo asigna afuera para primera vez
 
-    while(hechoAParsear != null){ // Cambie el while porque habia un tema con preguntar el isEmpty sobre un posible NULL
+    while(hechoAParsear != null){
         HechoDto nuevoHecho = adaptador.adaptar(hechoAParsear);
       // Agrega a los hechos el nuevo hecho que resulta de parsear el mapa
       hechos.add(nuevoHecho);

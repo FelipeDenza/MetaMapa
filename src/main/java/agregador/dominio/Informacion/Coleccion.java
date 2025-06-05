@@ -3,7 +3,6 @@ package agregador.dominio.Informacion;
 import agregador.dominio.Criterio.CriterioPertenencia;
 
 
-
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -16,10 +15,10 @@ public class Coleccion {
   private Fuente fuente;
   private List<CriterioPertenencia> criterios;
 
-  public Coleccion(String handle,String titulo, String descripcion, Fuente fuente,
+  public Coleccion(String handle, String titulo, String descripcion, Fuente fuente,
                    List<CriterioPertenencia> criterios) {
-    //revisar
-    if (!handle.matches("[a-zA-Z0-9]")) throw new RuntimeException("wrong handle");
+    if (criterios == null || criterios.isEmpty())  throw new RuntimeException("Sin criterios");
+    if (!handle.matches("^[a-zA-Z0-9]+$")) throw new RuntimeException("wrong handle");
     this.handle = handle;
     this.titulo = titulo;
     this.descripcion = descripcion;
@@ -27,13 +26,27 @@ public class Coleccion {
     this.criterios = criterios;
   }
 
-  private List<Hecho> filtrarPorCriterio(Stream<Hecho> listaHechos){
-    return listaHechos.
-        filter(h -> criterios.stream().allMatch(c -> c.aplicaA(h))).toList();
+  private List<Hecho> filtrarPorCriterio(List<Hecho> listaHechos) {
+    return listaHechos.stream()
+        .filter(h -> criterios.stream().allMatch(c -> c.aplicaA(h))).toList();
   }
 
+  private List<Hecho> filtrarBloqueados(List<Hecho> listaHechos, List<String> bloqueados) {
+    if (bloqueados == null || bloqueados.isEmpty()) return listaHechos;
+
+    return listaHechos.stream()
+        .filter(h -> !bloqueados.contains(h.getTitulo()))
+        .toList();
+
+  }
+
+  private List<Hecho> hechos() {
+    return fuente.leerHechos();
+  }
+
+
   public List<Hecho> obtenerHechos(List<String> bloqueados) {
-    return filtrarPorCriterio(fuente.leerHechos().stream().filter(h->bloqueados.contains(h.getTitulo())));
+    return filtrarBloqueados(filtrarPorCriterio(hechos()), bloqueados);
   }
 
 }

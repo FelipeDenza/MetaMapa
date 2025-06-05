@@ -12,7 +12,7 @@ public class SolicitudEliminacion {
         this.motivo = motivo;
 
         if(motivo.isEmpty() || tituloHecho.isEmpty()){
-            throw new SeIngresoValorVacio();
+            throw new RuntimeException("El titulo ni Motivo no puede ser vacio");
         }
 
         this.estado = EstadoSolicitud.PENDIENTE;

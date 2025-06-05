@@ -28,6 +28,17 @@ public class Hecho {
     this.titulo = titulo;
   }
 
+  @Override
+  public String toString() {
+    return "Hecho{" +
+        "titulo='" + titulo + '\'' +
+        ", descripcion='" + descripcion + '\'' +
+        ", categoria='" + categoria + '\'' +
+        ", ubicacion=" + ubicacion +
+        '}';
+  }
+
+
   public String getTitulo() {
     return titulo;
   }

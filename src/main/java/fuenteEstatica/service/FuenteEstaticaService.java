@@ -1,6 +1,6 @@
 package fuenteEstatica.service;
 
-public class FuenteEstatica {
+public class FuenteEstaticaService {
 //  ScannerCSV scanner = new ScannerCSV();
 //
 //  public List<HechoDto> leerHechos(String rutaArchivo){

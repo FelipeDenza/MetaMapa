@@ -1,17 +1,23 @@
 package agregador.dominio.Informacion;
 
 public class Ubicacion {
-  public int longitud;
-  public int latitud;
+  public double longitud;
+  public double latitud;
   public String pais;
 
-  public Ubicacion(int longitud, int latitud) {
+  public Ubicacion(double longitud, double latitud) {
     this.longitud = longitud;
     this.latitud = latitud;
     // this.pais = ubicarPais(longitud,latitud);
 
   }
-
+  @Override
+  public String toString() {
+    return "Ubicacion{" +
+        "latitud=" + latitud +
+        ", longitud=" + longitud +
+        '}';
+  }
   //private String ubicarPais(int longitud, int latitud) {
   //en base a la latitud y logintud retorna el pais
   //}
