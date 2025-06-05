@@ -5,12 +5,18 @@ import agregador.dominio.Criterio.Criterio;
 import agregador.dominio.Criterio.CriterioListaHechos;
 import agregador.dominio.Criterio.CriterioPorCategoria;
 import agregador.dominio.Criterio.CriterioPorFecha;
+import agregador.dominio.Criterio.CriterioVacio;
 import agregador.dominio.Informacion.Coleccion;
 import agregador.dominio.Informacion.Hecho;
 
 
 import agregador.dominio.Informacion.Ubicacion;
 import agregador.dominio.Informacion.Fuente;
+import agregador.dominio.Solicitud.DetectorDeSpam;
+import agregador.repositorio.RepositorioSolicitudes;
+import agregador.repositorio.RepositrioColecciones;
+import agregador.service.ColeccionService;
+import agregador.service.SolicitudService;
 import fuenteEstatica.dominio.FuenteEstatica;
 import fuenteEstatica.dominio.adaptador.AdaptadorDesastresNaturales;
 import fuenteProxy.dominio.demo.FuenteDemo;
@@ -61,25 +67,27 @@ public class ColeccionTest {
 //          assertTrue(hechos.stream().noneMatch(h -> h.getFechaDelSuceso().getYear() != 2025));
   }
 
+  @Test
+  public void comoVisualizadorDeseoNavegarTodosLosHechosDeUnaColeccion() {
+    Fuente fuenteMock = new StubFuente();
 
+    CriterioVacio criterioVacio = new CriterioVacio();
+    Coleccion coleccion = new Coleccion(
+        "1",
+        "Coleccion prueba",
+        "Solo incendios",
+        fuenteMock,
+        List.of(criterioVacio)
+    );
+    RepositrioColecciones repoC = new RepositrioColecciones();
+    repoC.agregar(coleccion);
+    SolicitudService SS = new SolicitudService(new RepositorioSolicitudes(),null);
+    ColeccionService CS = new ColeccionService(repoC,SS);
+    assertEquals(CS.navegarColeccion(coleccion).size(),fuenteMock.leerHechos().size());
+    assertEquals(CS.navegarColeccion(coleccion),fuenteMock.leerHechos());
 
-   /*     @Test
-        public void comoVisualizadorDeseoNavegarTodosLosHechosDeUnaColeccion() {
-          Fuente fuenteMock = new StubFuente();
+  }
 
-          CriterioPorCategoria criterio = new CriterioPorCategoria("Incendio");
-          Coleccion coleccion = new Coleccion(
-              "1",
-              "Coleccion prueba",
-              "Solo incendios",
-              fuenteMock,
-              List.of(criterio)
-          );
-          RepositorioColeccion repoC = new RepositorioColeccion();
-          repoC.agregar(coleccion);
-          assertEquals(coleccion.obtenerHechos(),fuenteMock.leerHechos().stream().filter(h-> criterios.stream().allMatch(c -> c.aplicaA(h))).toList(););
-
-        }*/
 
 
 
