@@ -14,35 +14,54 @@ public class AdaptadorDesastresNaturales implements AdaptadorCsv {
 
   @Override
   public char separador() {
-    return ',';
+    return ';';
   }
+
   @Override
   public HechoDto adaptar(Map<String, String> fila) {
+    //System.out.println("Claves del mapa: " + fila.keySet());
     try {
-      String latStr = fila.get("lat");
-      String lonStr = fila.get("lng");
-      String fechaStr = fila.get("fecha");
+      String latStr = fila.getOrDefault("latitude", "").trim();
+      String lonStr = fila.getOrDefault("longitude", "").trim();
+      String pais = fila.getOrDefault("country", "País no especificado").trim();
+      String anioStr = fila.getOrDefault("start year", "").trim();
+      String mesStr = fila.getOrDefault("start month", "").trim();
+      String diaStr = fila.getOrDefault("start day", "").trim();
 
-      if (!Validador.esNumero(latStr) || !Validador.esNumero(lonStr) || fechaStr == null || fechaStr.isBlank()) {
-        System.out.println("Fila con datos faltantes: " + fila);
-        return null;
+      UbicacionDto ubicacion;
+      LocalDate fecha;
+
+      if (latStr.isBlank() || lonStr.isBlank()) {
+        ubicacion = new UbicacionDto(0, 0); // se podria poner el pais y sacalo por ahi
+      } else {
+        int lat = (int) Double.parseDouble(latStr);
+        int lon = (int) Double.parseDouble(lonStr);
+        ubicacion = new UbicacionDto(lat, lon);
       }
 
+      if(anioStr.isBlank() || mesStr.isBlank() || diaStr.isBlank()){
+        fecha = null;
+      } else {
+        int anio = Integer.parseInt(anioStr);
+        int mes = mesStr.isBlank() ? 1 : Integer.parseInt(mesStr);
+        int dia = diaStr.isBlank() ? 1 : Integer.parseInt(diaStr);
+        fecha = LocalDate.of(anio, mes, dia);
+      }
 
-      double lat = Double.parseDouble(latStr.trim());
-      double lon = Double.parseDouble(lonStr.trim());
-      LocalDate fecha = FechaParser.parsear(fila.get("fecha"));
-      String titulo = "Evento en " + fila.getOrDefault("municipio", "Zona desconocida");
-      String descripcion = fila.getOrDefault("causa_desc", "Sin descripción");
-      String categoria = fila.getOrDefault("causa", "Otro");
+      String tipo = fila.getOrDefault("disaster type", "Tipo no especificado").trim();
+      String subtipo = fila.getOrDefault("disaster subtype", "Subtipo no especificado").trim();
+      String lugar = fila.getOrDefault("location", "Ubicación no especificada").trim();
+      String muertes = fila.getOrDefault("total deaths", "No informado").trim();
 
-      return new HechoDto(fecha, new UbicacionDto(lat, lon), categoria, descripcion, titulo);
+      String titulo = "Desastre en " + pais + " - " + tipo;
+      String descripcion = "Ubicación: " + lugar + ", Subtipo: " + subtipo + ", Muertes: " + muertes;
+      String categoria = tipo;
+
+      return new HechoDto(fecha, ubicacion, categoria, descripcion, titulo);
 
     } catch (Exception e) {
-      System.out.println("Error adaptando fila: " + fila);
+      //System.out.println("Error adaptando fila: " + fila.get("disno.")); se llena la consola...
       return null;
     }
   }
-
-
 }

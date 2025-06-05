@@ -7,7 +7,7 @@ import globalDtos.UbicacionDto;
 import java.time.LocalDate;
 import java.util.Map;
 
-public class AdaptarStandar  implements AdaptadorCsv {
+public class AdaptarStandard implements AdaptadorCsv {
 
   @Override
   public HechoDto adaptar(Map<String, String> fila) {

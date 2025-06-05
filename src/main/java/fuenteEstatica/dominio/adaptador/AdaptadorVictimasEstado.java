@@ -8,10 +8,12 @@ import java.util.Map;
 
 // FIAJRSE
 public class AdaptadorVictimasEstado implements AdaptadorCsv {
+
   @Override
   public char separador() {
     return ';';
   }
+
   @Override
   public HechoDto adaptar(Map<String, String> fila) {
     return new HechoDto(
