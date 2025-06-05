@@ -14,6 +14,10 @@ public class RepositorioFuenteDinamica {
     hechosSubidos.add(hechoNuevo);
   }
 
+  public List<HechoDto> obtenerHechos() {
+    return hechosSubidos;
+  }
+
 
 
 }

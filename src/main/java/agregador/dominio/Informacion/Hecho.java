@@ -60,14 +60,4 @@ public class Hecho {
     return descripcion;
   }
 
-  /*
-  public boolean esIdentico(HechoDto hecho) {
-    return hecho.getTitulo().equals(this.titulo)
-        && hecho.getDescripcion().equals(this.descripcion)
-        && hecho.getCategoria().equals(this.categoria)
-        && hecho.getUbicacion().getLatitud() == this.ubicacion.getLatitud()
-        && hecho.getUbicacion().getLongitud() == this.ubicacion.getLongitud();
-  }
-   */
-
 }

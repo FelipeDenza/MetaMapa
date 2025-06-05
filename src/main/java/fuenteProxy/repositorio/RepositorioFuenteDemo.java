@@ -13,6 +13,4 @@ public class RepositorioFuenteDemo {
     hechosFuenteDemo.add(hechoNuevo);
   }
 
-  //agregar metodo para mostrar los hechos -> lo pide el req2
-
 }

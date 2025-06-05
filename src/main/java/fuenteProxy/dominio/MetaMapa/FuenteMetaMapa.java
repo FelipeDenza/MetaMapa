@@ -14,6 +14,6 @@ public class FuenteMetaMapa implements Fuente {
 
   @Override
   public List<HechoDto> leerHechos() {
-    return externo.obtenerHechos();
+    return externo.getHechos();
   }
 }
