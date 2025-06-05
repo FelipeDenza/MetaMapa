@@ -3,7 +3,7 @@ package agregador;
 
 import fuenteEstatica.dominio.adaptador.AdaptadorDesastresNaturales;
 import fuenteEstatica.dominio.adaptador.AdaptadorMuertesViales;
-import fuenteEstatica.dominio.adaptador.AdaptarStandar;
+import fuenteEstatica.dominio.adaptador.AdaptarStandard;
 import fuenteEstatica.dominio.Fuente;
 import fuenteEstatica.dominio.FuenteEstatica;
 import globalDtos.HechoDto;
@@ -14,7 +14,7 @@ public class Main {
 
    // TODO: Tests de las fuentes
     Fuente fuenteEstaticaStandar = new FuenteEstatica(
-        "src/test/resources/hechos.csv", new AdaptarStandar()
+        "src/test/resources/hechos.csv", new AdaptarStandard()
     );
 
     List<HechoDto> hechosStandar = fuenteEstaticaStandar.leerHechos();

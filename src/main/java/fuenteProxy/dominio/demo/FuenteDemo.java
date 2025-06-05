@@ -24,6 +24,7 @@ public class FuenteDemo implements Fuente {
   public List<HechoDto> leerHechos(){
     List<HechoDto> hechos = new ArrayList<HechoDto>();
     Map<String, Object> hechoAParsear =  conexion.siguienteHecho(urlConexion, ultimaConsulta ); // En lugar de hacerlo en el while lo asigna afuera para primera vez
+
     while(hechoAParsear != null){ // Cambie el while porque habia un tema con preguntar el isEmpty sobre un posible NULL
       // Parsea los datos
       LocalDate fecha = (LocalDate)(hechoAParsear.get("fecha"));
@@ -38,6 +39,7 @@ public class FuenteDemo implements Fuente {
       // Cuando agrega ese pide el proximo y vuelve a iterar
       hechoAParsear = conexion.siguienteHecho(urlConexion, ultimaConsulta);
     }
+
     ultimaConsulta = LocalDateTime.now();
     return hechos;
   }

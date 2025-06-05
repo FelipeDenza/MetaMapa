@@ -6,6 +6,7 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
@@ -28,7 +29,10 @@ public class ScannerCSV {
         for (int i = 0; i < headers.length && i < fila.length; i++) {
           datos.put(headers[i].trim().toLowerCase(), fila[i].trim());
         }
-        hechos.add(adaptador.adaptar(datos));
+        HechoDto hechoACargar = adaptador.adaptar(datos);
+        if(hechoACargar != null) {
+          hechos.add(hechoACargar);
+        }
       }
     } catch (IOException e) {
       throw new RuntimeException("Error leyendo CSV", e);

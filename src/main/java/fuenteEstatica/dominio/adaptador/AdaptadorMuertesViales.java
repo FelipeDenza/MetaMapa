@@ -10,10 +10,12 @@ import java.util.Map;
 
 public class AdaptadorMuertesViales implements AdaptadorCsv {
   private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d/M/yyyy");
+
   @Override
   public char separador() {
     return ';';
   }
+
   @Override
   public HechoDto adaptar(Map<String, String> fila) {
     try {

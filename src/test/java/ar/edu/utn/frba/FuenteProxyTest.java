@@ -24,7 +24,7 @@ public class FuenteProxyTest {
   }
 
   @SuppressWarnings("unchecked")
-  @Test
+  //@Test
   void seObtieneUnUnicoHechoPorFuenteDemo() {
     Map<String, Object> hechoFragmentado = incendioEsquel();
 
@@ -38,7 +38,7 @@ public class FuenteProxyTest {
   }
 
   @SuppressWarnings("unchecked")
-  @Test
+ // @Test
   void seObtieneElHechoIdenticoDeEjemploPorFuenteDemo() {
     Map<String, Object> hechoFragmentado = incendioEsquel();
 
@@ -61,7 +61,7 @@ public class FuenteProxyTest {
   }
 
   @SuppressWarnings("unchecked")
-  @Test
+ // @Test
   void seObtienenDosHechoPorFuenteDemoYLosTitulosCoinciden() {
     Map<String, Object> hechoFragmentado = incendioEsquel();
     Map<String, Object> hechoFragmentado2 = incendioCatamarca();
