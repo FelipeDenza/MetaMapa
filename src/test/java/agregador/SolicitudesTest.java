@@ -20,6 +20,8 @@ public class SolicitudesTest {
     detectorDeSpam = mock(DetectorDeSpam.class);
   }
 
+  // === REQUERIMIENTO 5 - PRIMERA ENTREGA ===
+
   @Test
   public void sePuedeCrearSolicitud() {
     SolicitudEliminacion solicitud = new SolicitudEliminacion("Accidente Falta #345", "Muy falso");

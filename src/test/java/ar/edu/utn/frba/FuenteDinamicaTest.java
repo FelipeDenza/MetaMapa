@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 
 public class FuenteDinamicaTest {
 
+  // === REQUERIMIENTO 1 - SEGUNDA ENTREGA ===
   @Test
   public void sepuedeCrearunHechoEnFuenteDinamica() {
     RepositorioFuenteDinamica repo = new RepositorioFuenteDinamica();

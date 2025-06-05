@@ -26,15 +26,19 @@ public class AdaptadorMuertesViales implements AdaptadorCsv {
       if (!Validador.esNumero(latStr) || !Validador.esNumero(lonStr) || fechaStr == null || fechaStr.isBlank()) {
         return null;
       }
-      String titulo = "Muerte en " + fila.getOrDefault("provincia_nombre", "desconocido");
-      String descripcion = "Víctima: " + fila.getOrDefault("victima_sexo", "N/A");
+
+      String provincia = fila.getOrDefault("provincia_nombre", "desconocido");
+      String id_hecho = fila.getOrDefault("id_hecho", "desconocido");
+      String registroInvolucrado = fila.getOrDefault("tipo_persona_id", "desconocido");
+      String titulo = "Muerte en " + provincia + ", identificador: " + id_hecho;
+      String descripcion = "Persona involucrada: " + registroInvolucrado;
       String categoria = fila.getOrDefault("modo_produccion_hecho", "Otro");
 
       double lat = Double.parseDouble(latStr.trim());
       double lon = Double.parseDouble(lonStr.trim());
 
       LocalDate fecha = FechaParser.parsear(fechaStr.trim());
-      return new HechoDto(fecha, new UbicacionDto(lat, lon), categoria, descripcion, titulo);
+      return new HechoDto(fecha, new UbicacionDto(lon, lat), categoria, descripcion, titulo);
 
     } catch (Exception e) {
       throw new RuntimeException("Error al adaptar fila: " + fila + "\n → " + e.getMessage());

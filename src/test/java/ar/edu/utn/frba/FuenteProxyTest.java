@@ -24,6 +24,8 @@ public class FuenteProxyTest {
     conexion = mock(Conexion.class);
   }
 
+  // === REQUERIMIENTO 2 - SEGUNDA ENTREGA ===
+
   @SuppressWarnings("unchecked")
   @Test
   void seObtieneUnUnicoHechoPorFuenteDemo() {
