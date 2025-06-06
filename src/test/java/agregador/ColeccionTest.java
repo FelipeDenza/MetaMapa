@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 import java.util.Map;
+import java.util.Objects;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -83,13 +84,11 @@ public class ColeccionTest {
     repoC.agregar(coleccion);
     SolicitudService SS = new SolicitudService(new RepositorioSolicitudes(),null);
     ColeccionService CS = new ColeccionService(repoC,SS);
+
     assertEquals(CS.navegarColeccion(coleccion).size(),fuenteMock.leerHechos().size());
     assertEquals(CS.navegarColeccion(coleccion),fuenteMock.leerHechos());
 
   }
-
-
-
 
 //        @Test
 //        public void testHechoBloqueadoPorSolicitud() {
