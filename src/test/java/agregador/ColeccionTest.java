@@ -33,6 +33,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -42,6 +43,48 @@ import static org.mockito.Mockito.when;
 
 public class ColeccionTest {
 
+  // === REQUERIMIENTO 1 - PRIMERA ENTREGA ===
+  @Test
+  public void comoAdministradorDeseoCrearUnaColeccion() {
+    Fuente fuenteMock = Mockito.mock(Fuente.class);
+    CriterioVacio criterioVacio = new CriterioVacio();
+
+    Coleccion coleccion = new Coleccion(
+        "1",
+        "Coleccion Prueba",
+        "Coleccion de prueba",
+        fuenteMock,
+        List.of(criterioVacio)
+    );
+
+    assertEquals("1", coleccion.getHandle());
+    assertEquals("Coleccion Prueba", coleccion.getTitulo());
+    assertEquals("Coleccion de prueba", coleccion.getDescripcion());
+  }
+
+  // === REQUERIMIENTO 3 - PRIMERA ENTREGA ===
+  @Test
+  public void comoVisualizadorDeseoNavegarTodosLosHechosDeUnaColeccion() {
+    Fuente fuenteMock = new StubFuente();
+
+    CriterioVacio criterioVacio = new CriterioVacio();
+    Coleccion coleccion = new Coleccion(
+        "1",
+        "Coleccion prueba",
+        "Solo incendios",
+        fuenteMock,
+        List.of(criterioVacio)
+    );
+    RepositrioColecciones repoC = new RepositrioColecciones();
+    repoC.agregar(coleccion);
+    SolicitudService SS = new SolicitudService(new RepositorioSolicitudes(),null);
+    ColeccionService CS = new ColeccionService(repoC,SS);
+
+    assertEquals(CS.navegarColeccion(coleccion).size(),fuenteMock.leerHechos().size());
+    assertEquals(CS.navegarColeccion(coleccion),fuenteMock.leerHechos());
+  }
+
+  // === REQUERIMIENTO 4 - PRIMERA ENTREGA ===
   @Test
   public void testFiltradoPorCategoriaYFecha() {
     Fuente fuenteMock = new StubFuente();
@@ -64,33 +107,42 @@ public class ColeccionTest {
     System.out.println(hechos);
 
     assertEquals(2, hechos.size());
-//          assertTrue(hechos.stream().allMatch(h -> h.getCategoria().equalsIgnoreCase("Incendio")));
-//          assertTrue(hechos.stream().noneMatch(h -> h.getFechaDelSuceso().getYear() != 2025));
   }
 
   @Test
-  public void comoVisualizadorDeseoNavegarTodosLosHechosDeUnaColeccion() {
+  public void testFiltroPorTituloContiene_Misiones() {
+    // Setup: hechos de prueba
     Fuente fuenteMock = new StubFuente();
 
-    CriterioVacio criterioVacio = new CriterioVacio();
+    CriterioPorCategoria criterio = new CriterioPorCategoria(
+        "Inundación");
+
+    CriterioPorFecha criterioPorFecha = new CriterioPorFecha(
+        LocalDate.of(2025, 1, 1),
+        LocalDate.of(2025, 12, 31));
+
     Coleccion coleccion = new Coleccion(
-        "1",
-        "Coleccion prueba",
-        "Solo incendios",
+        "w2343242",
+        "Colección bloqueada",
+        "Prueba con bloqueos",
         fuenteMock,
-        List.of(criterioVacio)
-    );
-    RepositrioColecciones repoC = new RepositrioColecciones();
-    repoC.agregar(coleccion);
-    SolicitudService SS = new SolicitudService(new RepositorioSolicitudes(),null);
-    ColeccionService CS = new ColeccionService(repoC,SS);
+        List.of(criterioPorFecha, criterio));
 
-    assertEquals(CS.navegarColeccion(coleccion).size(),fuenteMock.leerHechos().size());
-    assertEquals(CS.navegarColeccion(coleccion),fuenteMock.leerHechos());
 
+    Criterio filtro = h -> h.getTitulo().toLowerCase().contains("Agua");
+    CriterioListaHechos filtroPersonalizado = new CriterioListaHechos(filtro);
+
+
+    List<Hecho> hechos = coleccion.obtenerHechos(List.of());
+    // Aplicar el filtro
+    List<Hecho> filtrados = filtroPersonalizado.aplicarSobre(hechos);
+    System.out.println(hechos);
+    // Verificar resultados
+    assertEquals(1, filtrados.size());
+//    assertEquals("Incendio en Misiones", filtrados.get(0).getTitulo());
   }
 
-//        @Test
+  //        @Test
 //        public void testHechoBloqueadoPorSolicitud() {
 //                FuenteEstatica fuente = new FuenteEstatica("src/test/resources/hechos.csv");
 //
@@ -126,39 +178,6 @@ public class ColeccionTest {
 //                 assertEquals(1, hechos.size());
 //                assertEquals("Incendio en Cordoba", hechos.get(0).getTitulo());
 //        }
-
-  @Test
-  public void testFiltroPorTituloContiene_Misiones() {
-    // Setup: hechos de prueba
-    Fuente fuenteMock = new StubFuente();
-
-    CriterioPorCategoria criterio = new CriterioPorCategoria(
-        "Inundación");
-
-    CriterioPorFecha criterioPorFecha = new CriterioPorFecha(
-        LocalDate.of(2025, 1, 1),
-        LocalDate.of(2025, 12, 31));
-
-    Coleccion coleccion = new Coleccion(
-        "w2343242",
-        "Colección bloqueada",
-        "Prueba con bloqueos",
-        fuenteMock,
-        List.of(criterioPorFecha, criterio));
-
-
-    Criterio filtro = h -> h.getTitulo().toLowerCase().contains("Agua");
-    CriterioListaHechos filtroPersonalizado = new CriterioListaHechos(filtro);
-
-
-    List<Hecho> hechos = coleccion.obtenerHechos(List.of());
-    // Aplicar el filtro
-    List<Hecho> filtrados = filtroPersonalizado.aplicarSobre(hechos);
-    System.out.println(hechos);
-    // Verificar resultados
-    assertEquals(1, filtrados.size());
-//    assertEquals("Incendio en Misiones", filtrados.get(0).getTitulo());
-  }
 
   public class StubFuente implements Fuente {
     @Override

@@ -26,6 +26,18 @@ public class Coleccion {
     this.criterios = criterios;
   }
 
+  public String getHandle() {
+    return this.handle;
+  }
+
+  public String getTitulo() {
+    return this.titulo;
+  }
+
+  public String getDescripcion() {
+    return this.descripcion;
+  }
+
   private List<Hecho> filtrarPorCriterio(List<Hecho> listaHechos) {
     return listaHechos.stream()
         .filter(h -> criterios.stream().allMatch(c -> c.aplicaA(h))).toList();
