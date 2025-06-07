@@ -26,7 +26,6 @@ public class FuenteProxyTest {
 
   // === REQUERIMIENTO 2 - SEGUNDA ENTREGA ===
 
-  @SuppressWarnings("unchecked")
   @Test
   void seObtieneUnUnicoHechoPorFuenteDemo() {
     Map<String, Object> hechoFragmentado = incendioEsquel();
