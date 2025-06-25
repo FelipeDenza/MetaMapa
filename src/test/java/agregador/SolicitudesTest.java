@@ -1,10 +1,10 @@
 package agregador;
 
-import agregador.dominio.Solicitud.DetectorDeSpam;
-import agregador.dominio.Solicitud.EstadoSolicitud;
-import agregador.dominio.Solicitud.SolicitudEliminacion;
+import dominio.Solicitud.DetectorDeSpam;
+import dominio.Solicitud.EstadoSolicitud;
+import dominio.Solicitud.SolicitudEliminacion;
 
-import agregador.service.SolicitudService;
+import service.SolicitudService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

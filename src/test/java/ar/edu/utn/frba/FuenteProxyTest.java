@@ -1,10 +1,10 @@
 package ar.edu.utn.frba;
 
-import fuenteProxy.dominio.demo.Conexion;
-import fuenteProxy.dominio.demo.FuenteDemo;
-import fuenteProxy.dominio.demo.adapter.AdaptadorSistemaExternoEjemplo;
-import globalDtos.HechoDto;
-import globalDtos.UbicacionDto;
+import fuenteProxy.demo.Conexion;
+import fuenteProxy.demo.FuenteDemo;
+import fuenteProxy.demo.adapter.AdaptadorSistemaExternoEjemplo;
+import dominio.Informacion.Hecho;
+import dominio.Informacion.Ubicacion;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
@@ -36,7 +36,7 @@ public class FuenteProxyTest {
         .thenReturn(hechoFragmentado, (Map<String, Object>) null);
 
     FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion, adaptador);
-    List<HechoDto> hechos = fuenteDemo.leerHechos();
+    List<Hecho> hechos = fuenteDemo.leerHechos();
 
     Assertions.assertEquals(1, hechos.size());
   }
@@ -51,15 +51,15 @@ public class FuenteProxyTest {
         .thenReturn(hechoFragmentado, (Map<String, Object>) null);
 
     FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion, adaptador);
-    List<HechoDto> hechos = fuenteDemo.leerHechos();
+    List<Hecho> hechos = fuenteDemo.leerHechos();
 
-    HechoDto hechoDto = hechos.get(0);
+    Hecho hechoDto = hechos.get(0);
 
     Assertions.assertEquals("Incendio Esquel", hechoDto.getTitulo());
     Assertions.assertEquals("Criminal incendio un bosque en Esquel", hechoDto.getDescripcion());
     Assertions.assertEquals("Incendio intencional", hechoDto.getCategoria());
 
-    UbicacionDto ubicacionHecho = hechoDto.getUbicacion();
+    Ubicacion ubicacionHecho = hechoDto.getUbicacion();
 
     Assertions.assertEquals(1111, ubicacionHecho.getLatitud());
     Assertions.assertEquals(2222, ubicacionHecho.getLongitud());
@@ -76,7 +76,7 @@ public class FuenteProxyTest {
         .thenReturn(hechoFragmentado, hechoFragmentado2, null);
 
     FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion,adaptador);
-    List<HechoDto> hechos = fuenteDemo.leerHechos();
+    List<Hecho> hechos = fuenteDemo.leerHechos();
 
     Assertions.assertEquals(2, hechos.size());
 

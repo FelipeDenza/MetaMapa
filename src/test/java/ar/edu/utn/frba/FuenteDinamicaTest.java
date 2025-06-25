@@ -1,8 +1,8 @@
 package ar.edu.utn.frba;
-import globalDtos.HechoDto;
-import globalDtos.UbicacionDto;
-import fuenteDinamica.repositorio.RepositorioFuenteDinamica;
-import fuenteDinamica.service.FuenteDinamicaService;
+import dominio.Informacion.Ubicacion;
+import dominio.Informacion.Hecho;
+import fuenteDinamica.RepositorioFuenteDinamica;
+import fuenteDinamica.FuenteDinamica;
 import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.Assertions;
@@ -14,12 +14,12 @@ public class FuenteDinamicaTest {
   @Test
   public void sepuedeCrearunHechoEnFuenteDinamica() {
     RepositorioFuenteDinamica repo = new RepositorioFuenteDinamica();
-    FuenteDinamicaService fuente = new FuenteDinamicaService(repo);
+    FuenteDinamica fuente = new FuenteDinamica(repo);
 
-    HechoDto hecho = new HechoDto(LocalDate.of(2025, 5, 1), new UbicacionDto(123,123), "Cat", "Big cat", "CATT");
+    Hecho hecho = new Hecho(LocalDate.of(2025, 5, 1), new Ubicacion(123,123), "Cat", "Big cat", "CATT");
     fuente.crearHecho(hecho);
 
-    List<HechoDto> hechosDeFuenteDinamica = fuente.obtenerHechos();
+    List<Hecho> hechosDeFuenteDinamica = fuente.leerHechos();
 
     Assertions.assertEquals(List.of(hecho),hechosDeFuenteDinamica);
   }
