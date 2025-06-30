@@ -5,7 +5,7 @@ public class SolicitudEliminacion {
     private String motivo;
     private EstadoSolicitud estado;
 
-    public SolicitudEliminacion(String tituloHecho, String motivo) {
+  public SolicitudEliminacion(String tituloHecho, String motivo, DetectorDeSpam detectorDeSpam) {
         this.tituloHecho = tituloHecho;
         this.motivo = motivo;
 
@@ -13,7 +13,17 @@ public class SolicitudEliminacion {
             throw new RuntimeException("El titulo ni Motivo no puede ser vacio");
         }
 
-        this.estado = EstadoSolicitud.PENDIENTE;
+        /*
+        if(motivo.length() < 500) {
+            throw new RuntimeException("El motivo debe contener al menos 500 caracteres");
+        }
+        */
+
+        if(detectorDeSpam != null && detectorDeSpam.esSpam(motivo)) {
+            this.rechazar();
+        } else {
+            this.estado = EstadoSolicitud.PENDIENTE;
+        }
     }
 
     public void aceptar() {

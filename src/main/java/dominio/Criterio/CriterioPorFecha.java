@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 import dominio.Informacion.Hecho;
 
-public class CriterioPorFecha implements CriterioPertenencia {
+public class CriterioPorFecha implements Criterio {
     private LocalDate desde;
     private LocalDate hasta;
 
@@ -14,7 +14,7 @@ public class CriterioPorFecha implements CriterioPertenencia {
     }
 
     @Override
-    public boolean aplicaA(Hecho hecho) {
+    public boolean aplica(Hecho hecho) {
         LocalDate fecha = hecho.getFechaDelSuceso();
         return (fecha.isEqual(desde) || fecha.isAfter(desde)) &&
                (fecha.isEqual(hasta) || fecha.isBefore(hasta));

@@ -3,21 +3,21 @@ package service;
 import dominio.Criterio.Criterio;
 import dominio.Informacion.Coleccion;
 import dominio.Informacion.Hecho;
-import repositorios.RepositrioColecciones;
+import repositorios.RepositorioColecciones;
 import java.util.List;
 import java.util.stream.Collectors;
 
 public class ColeccionService {
-  RepositrioColecciones repositrioColecciones;
+  RepositorioColecciones repositorioColecciones;
   SolicitudService solicitudService;
 
-  public ColeccionService(RepositrioColecciones repositrioColecciones, SolicitudService solicitudService) {
-    this.repositrioColecciones = repositrioColecciones;
+  public ColeccionService(RepositorioColecciones repositrioColecciones, SolicitudService solicitudService) {
+    this.repositorioColecciones = repositrioColecciones;
     this.solicitudService = solicitudService;
   }
 
   public void crearColeccion(Coleccion nuevaColeccion){
-    repositrioColecciones.agregar(nuevaColeccion);
+    repositorioColecciones.agregar(nuevaColeccion);
   }
 
   public List<Hecho> navegarColeccion(Coleccion coleccionANavegar){
@@ -29,6 +29,5 @@ public class ColeccionService {
         .filter(h-> filtros.stream().allMatch(f-> f.aplica(h)))
         .collect(Collectors.toList());
   }
-
 
 }
