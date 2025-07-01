@@ -45,7 +45,6 @@ public class ColeccionTest {
     );
 
     List<Hecho> hechos = coleccion.obtenerHechos();
-    System.out.println(hechos);
 
     assertEquals(2, hechos.size());
 //          assertTrue(hechos.stream().allMatch(h -> h.getCategoria().equalsIgnoreCase("Incendio")));

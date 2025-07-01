@@ -18,8 +18,19 @@ public class RepositorioFuenteDinamica {
   }
 
   public List<Hecho> obtenerHechos() {
-    return hechosSubidos.stream().filter(hD->hD.getEstado()!= EstadoHechoDinamico.RECHAZADO)
-        .map(HechoDinamico::getHecho).collect(Collectors.toList());
+    return hechosSubidos.stream().
+        filter(hD->hD.getEstado()!= EstadoHechoDinamico.RECHAZADO)
+        .map(HechoDinamico::getHecho)
+        .collect(Collectors.toList());
+  }
+
+  public List<HechoDinamico> obtenerHechosDinamico() {
+    return hechosSubidos.stream().
+        filter(hD->hD.getEstado()!= EstadoHechoDinamico.RECHAZADO)
+        .collect(Collectors.toList());
+  }
+  public boolean estaHecho(HechoDinamico h) {
+    return hechosSubidos.contains(h);
   }
 
   public List<HechoDinamico> getHechosSubidos() {

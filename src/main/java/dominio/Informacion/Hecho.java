@@ -61,6 +61,15 @@ public class Hecho {
     return Objects.hash(normalizar(titulo), normalizar(descripcion), normalizar(categoria));
   }
 
+  public void editarTitulo(String titulo) {
+    this.titulo = titulo;
+  }
+
+  public void editarDescripcion(String descripcion) {
+    this.descripcion = descripcion;
+  }
+
+
   public String getTitulo() {
     return titulo;
   }

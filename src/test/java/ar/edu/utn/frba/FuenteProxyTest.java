@@ -12,6 +12,7 @@ import fuenteProxy.demo.adapter.AdaptadorSistemaExternoEjemplo;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -43,8 +44,8 @@ public class FuenteProxyTest {
 
     when(conexion.siguienteHecho(eq("https://incendios.com.ar/intencionales"), any()))
         .thenReturn(hechoFragmentado, (Map<String, Object>) null);
-
-    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion, adaptador);
+    LocalDateTime fecha  = LocalDateTime.now();
+    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion, adaptador, fecha);
     List<Hecho> hechos = fuenteDemo.leerHechos();
 
     Assertions.assertEquals(1, hechos.size());
@@ -58,8 +59,8 @@ public class FuenteProxyTest {
 
     when(conexion.siguienteHecho(eq("https://incendios.com.ar/intencionales"), any()))
         .thenReturn(hechoFragmentado, (Map<String, Object>) null);
-
-    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion, adaptador);
+    LocalDateTime fecha  = LocalDateTime.now();
+    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion, adaptador, fecha);
     List<Hecho> hechos = fuenteDemo.leerHechos();
 
     Hecho hechoDto = hechos.get(0);
@@ -83,8 +84,9 @@ public class FuenteProxyTest {
 
     when(conexion.siguienteHecho(eq("https://incendios.com.ar/intencionales"), any()))
         .thenReturn(hechoFragmentado, hechoFragmentado2, null);
+    LocalDateTime fecha  = LocalDateTime.now();
 
-    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion,adaptador);
+    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion,adaptador, fecha);
     List<Hecho> hechos = fuenteDemo.leerHechos();
 
     Assertions.assertEquals(2, hechos.size());

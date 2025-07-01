@@ -11,14 +11,15 @@ import dominio.Informacion.Hecho;
 public class FuenteDemo implements Fuente {
   Conexion conexion;
   String urlConexion;
-  private LocalDateTime ultimaConsulta = LocalDateTime.now().minusHours(1);
+  private LocalDateTime ultimaConsulta;
   private final List<Hecho> hechosCargados = new ArrayList<>();
   private AdaptadorFuenteDemo adaptador;
 
-  public FuenteDemo(String urlConexion, Conexion conexion,AdaptadorFuenteDemo adaptador) {
+  public FuenteDemo(String urlConexion, Conexion conexion,AdaptadorFuenteDemo adaptador, LocalDateTime ultimaConsulta) {
     this.urlConexion = urlConexion;
     this.conexion = conexion;
     this.adaptador = adaptador;
+    this.ultimaConsulta = ultimaConsulta;
   }
 
   public List<Hecho> leerHechos(){
