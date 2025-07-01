@@ -2,24 +2,29 @@ package fuenteDinamica;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
+import dominio.Informacion.EstadoHechoDinamico;
 import dominio.Informacion.Hecho;
+import dominio.Informacion.HechoDinamico;
 
 
 public class RepositorioFuenteDinamica {
-  List<Hecho> hechosSubidos = new ArrayList<Hecho>();
+  List<HechoDinamico> hechosSubidos = new ArrayList<HechoDinamico>();
 
 
-  public void agregar(Hecho hechoNuevo) {
+  public void agregar(HechoDinamico hechoNuevo) {
     hechosSubidos.add(hechoNuevo);
   }
 
   public List<Hecho> obtenerHechos() {
-    return hechosSubidos;
+    return hechosSubidos.stream().filter(hD->hD.getEstado()!= EstadoHechoDinamico.RECHAZADO)
+        .map(HechoDinamico::getHecho).collect(Collectors.toList());
   }
 
-
-
+  public List<HechoDinamico> getHechosSubidos() {
+    return hechosSubidos;
+  }
 }
 
 
