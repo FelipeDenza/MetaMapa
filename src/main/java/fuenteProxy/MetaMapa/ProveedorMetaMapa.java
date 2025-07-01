@@ -7,7 +7,7 @@ import java.util.List;
 
 //Interfaz SALIENTE -> Consume datos de otras instancias de MetaMapa
 public interface ProveedorMetaMapa {
-  List<Hecho> getHechos();
-  List<Hecho> hechosPorColeccion();
+  String getHechos();
+  String hechosPorColeccion();
   void crearSolicitud();
 }

@@ -1,11 +1,18 @@
 package ar.edu.utn.frba;
 
+import dominio.Informacion.Coleccion;
+import dominio.Informacion.Fuente;
+import fuenteDinamica.FuenteDinamica;
+import fuenteDinamica.RepositorioFuenteDinamica;
+import fuenteProxy.MetaMapa.FuenteMetaMapa;
+import fuenteProxy.MetaMapa.ProveedorMetaMapa;
 import fuenteProxy.demo.Conexion;
 import fuenteProxy.demo.FuenteDemo;
 import fuenteProxy.demo.adapter.AdaptadorSistemaExternoEjemplo;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,10 +25,12 @@ import static org.mockito.Mockito.*;
 public class FuenteProxyTest {
 
   private Conexion conexion;
+  private ProveedorMetaMapa proveedor;
 
   @BeforeEach
   void initConexion() {
     conexion = mock(Conexion.class);
+    proveedor = mock(ProveedorMetaMapa.class);
   }
 
   // === REQUERIMIENTO 2 - SEGUNDA ENTREGA ===
@@ -84,6 +93,23 @@ public class FuenteProxyTest {
     Assertions.assertEquals("Incendio Catamarca", hechos.get(1).getTitulo());
   }
 
+  @Test
+  public void seRecibenHechoDeOtroMetamapa() {
+    Fuente fuenteMeta = new FuenteMetaMapa(proveedor);
+    Coleccion coleccion = new Coleccion (
+        "handle",
+        "Prueba",
+        "Coleccion de Prueba",
+        fuenteMeta,
+        List.of(),
+        null
+    );
+
+    when(proveedor.getHechos()).thenReturn(jsonHechosPrueba());
+
+    Assertions.assertEquals(hechosPrueba(), coleccion.obtenerHechos());
+  }
+
   private Map<String, Object> incendioEsquel() {
     Map<String, Object> hechoFragmentado = new HashMap<String, Object>();
     LocalDate fecha = LocalDate.now();
@@ -107,5 +133,52 @@ public class FuenteProxyTest {
     hechoFragmentado.put("fecha", fecha);
     return hechoFragmentado;
   };
+
+  private List<Hecho> hechosPrueba() {
+    List<Hecho> hechos = new ArrayList<>();
+    hechos.add(new Hecho(LocalDate.of(2024, 6, 5), new Ubicacion(654, 456), "Incendio", "Incendio forestal con 3 muertos y 100 hectareas afectadas. Ocurrido en Bariloche.", "Incendio forestal Bariloche 2024"));
+    hechos.add(new Hecho(LocalDate.of(2023, 6, 15), new Ubicacion(654, 456), "Incendio", "Incendio forestal con 2 muertos y 2 mil hectareas afectadas. Ocurrido en Bariloche.", "Incendio forestal Bariloche 2023"));
+    hechos.add(new Hecho(LocalDate.of(2022, 6, 5), new Ubicacion(654, 456), "Incendio", "Incendio forestal con 2 muertos y 200 hectareas afectadas. Ocurrido en Bariloche.", "Incendio forestal Bariloche 2022"));
+    hechos.add(new Hecho(LocalDate.of(2024, 8, 25), new Ubicacion(654, 456), "Incendio", "Incendio forestal con 3 muertos y 30 mil hectareas afectadas. Ocurrido en Esquel.", "Incendio forestal Esquel 2024"));
+    return hechos;
+  }
+
+  private String jsonHechosPrueba() {
+    return """
+        [
+          {
+            "fecha": "2024-06-05",
+            "longitud": 654,
+            "latitud": 456,
+            "categoria": "Incendio",
+            "descripcion": "Incendio forestal con 3 muertos y 100 hectareas afectadas. Ocurrido en Bariloche.",
+            "titulo": "Incendio forestal Bariloche 2024"
+          },
+          {
+            "fecha": "2023-06-15",
+            "longitud": 654,
+            "latitud": 456,
+            "categoria": "Incendio",
+            "descripcion": "Incendio forestal con 2 muertos y 2 mil hectareas afectadas. Ocurrido en Bariloche.",
+            "titulo": "Incendio forestal Bariloche 2023"
+          },
+          {
+            "fecha": "2022-06-05",
+            "longitud": 654,
+            "latitud": 456,
+            "categoria": "Incendio",
+            "descripcion": "Incendio forestal con 2 muertos y 200 hectareas afectadas. Ocurrido en Bariloche.",
+            "titulo": "Incendio forestal Bariloche 2022"
+          },
+          {
+            "fecha": "2024-08-25",
+            "longitud": 654,
+            "latitud": 456,
+            "categoria": "Incendio",
+            "descripcion": "Incendio forestal con 3 muertos y 30 mil hectareas afectadas. Ocurrido en Esquel.",
+            "titulo": "Incendio forestal Esquel 2024"
+          }
+        ]""";
+  }
 
 }
