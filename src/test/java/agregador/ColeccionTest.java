@@ -40,10 +40,11 @@ public class ColeccionTest {
         "Colección prueba",
         "Solo incendios en 2025",
         fuenteMock,
-        List.of(criterioPorCategoria, criterioPorFecha)
+        List.of(criterioPorCategoria, criterioPorFecha),
+        null
     );
 
-    List<Hecho> hechos = coleccion.obtenerHechos(List.of());
+    List<Hecho> hechos = coleccion.obtenerHechos();
     System.out.println(hechos);
 
     assertEquals(2, hechos.size());
@@ -60,11 +61,12 @@ public class ColeccionTest {
         "Coleccion prueba",
         "Solo incendios",
         fuenteMock,
-        List.of()
+        List.of(),
+        null
     );
 
-    assertEquals(coleccion.obtenerHechos(null).size(),fuenteMock.leerHechos().size());
-    assertEquals(coleccion.obtenerHechos(null),fuenteMock.leerHechos());
+    assertEquals(coleccion.obtenerHechos().size(),fuenteMock.leerHechos().size());
+    assertEquals(coleccion.obtenerHechos(),fuenteMock.leerHechos());
   }
 
   @Test
@@ -80,12 +82,14 @@ public class ColeccionTest {
         "Colección bloqueada",
         "Prueba con bloqueos",
         fuenteMock,
-        List.of(criterio));
+        List.of(criterio),
+        null
+    );
 
     Hecho h =  new Hecho(LocalDate.of(2025, 6, 1), new Ubicacion(-40, -40), "Inundación", "Otra categoría", "Agua");
 
-    assertEquals(1, coleccion.obtenerHechos(null).size());
-    assertEquals(h, coleccion.obtenerHechos(null).get(0));
+    assertEquals(1, coleccion.obtenerHechos().size());
+    assertEquals(h, coleccion.obtenerHechos().get(0));
 
 //    assertEquals("Incendio en Misiones", filtrados.get(0).getTitulo());
   }

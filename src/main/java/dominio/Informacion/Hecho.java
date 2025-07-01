@@ -3,7 +3,7 @@ package dominio.Informacion;
 import dominio.Informacion.Ubicacion;
 import java.time.LocalDate;
 import java.util.Objects;
-
+import java.util.stream.Collectors;
 
 
 public class Hecho {
@@ -28,7 +28,12 @@ public class Hecho {
     this.titulo = titulo;
   }
 
-
+  private String normalizar(String texto) {
+    if (texto == null) return null;
+    return texto.chars()
+        .mapToObj(c -> (c >= 32 && c <= 126 && "áéíóúÁÉÍÓÚñÑüÜ".indexOf(c) == -1) ? String.valueOf((char)c) : "x")
+        .collect(Collectors.joining());
+  }
 
   @Override
   public String toString() {
@@ -39,19 +44,21 @@ public class Hecho {
         ", ubicacion=" + ubicacion +
         '}';
   }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) return true;
     if (o == null || this.getClass() != o.getClass()) return false;
     Hecho hecho = (Hecho) o;
-    return Objects.equals(this.titulo, hecho.titulo) &&
-        Objects.equals(this.descripcion, hecho.descripcion) &&
-        Objects.equals(this.categoria, hecho.categoria);
+
+    return normalizar(titulo).equals(normalizar(hecho.titulo)) &&
+        normalizar(descripcion).equals(normalizar(hecho.descripcion)) &&
+        normalizar(categoria).equals(normalizar(hecho.categoria));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(titulo, descripcion, categoria, ubicacion);
+    return Objects.hash(normalizar(titulo), normalizar(descripcion), normalizar(categoria));
   }
 
   public String getTitulo() {

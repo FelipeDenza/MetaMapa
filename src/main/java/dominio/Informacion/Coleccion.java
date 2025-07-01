@@ -3,6 +3,7 @@ package dominio.Informacion;
 import dominio.Criterio.Criterio;
 import java.util.List;
 import java.util.stream.Collectors;
+import repositorios.RepositorioSolicitudes;
 
 public class Coleccion {
   private String handle;
@@ -10,16 +11,19 @@ public class Coleccion {
   private String descripcion;
   private Fuente fuente;
   private List<Criterio> criteriosPertenencia;
+  private RepositorioSolicitudes hechosBloqueados;
 
   public Coleccion(String handle, String titulo, String descripcion, Fuente fuente,
-                   List<Criterio> criterios) {
+                   List<Criterio> criterios, RepositorioSolicitudes hechosBloqueados) {
     if (criterios == null)  throw new RuntimeException("Sin lista de criterios");
     if (!handle.matches("^[a-zA-Z0-9]+$")) throw new RuntimeException("wrong handle");
+
     this.handle = handle;
     this.titulo = titulo;
     this.descripcion = descripcion;
     this.fuente = fuente;
     this.criteriosPertenencia = criterios;
+    this.hechosBloqueados = hechosBloqueados;
   }
 
   public String getHandle() {
@@ -51,19 +55,18 @@ public class Coleccion {
   }
 
   private List<Hecho> hechos() {
-    return fuente.leerHechos();
+    return filtrarPorCriterio(fuente.leerHechos(), criteriosPertenencia);
   }
 
-  public List<Hecho> obtenerHechos(List<String> bloqueados) {
-    if(bloqueados == null || bloqueados.isEmpty()) {
-      return filtrarPorCriterio(hechos(), this.criteriosPertenencia);
-    }
+  public List<Hecho> obtenerHechos() {
+    if(hechosBloqueados == null) return hechos();
 
-    return filtrarBloqueados(filtrarPorCriterio(hechos(), this.criteriosPertenencia), bloqueados);
+    List<String> bloqueados = hechosBloqueados.getTitulosBloqueados();
+    return filtrarBloqueados(hechos(), bloqueados);
   }
 
-  public List<Hecho> obtenerHechosConFiltro(List<String> bloqueados, List<Criterio> filtros) {
-    return filtrarPorCriterio(this.obtenerHechos(bloqueados), filtros);
+  public List<Hecho> obtenerHechosConFiltro(List<Criterio> filtros) {
+    return filtrarPorCriterio(this.obtenerHechos(), filtros);
   }
 
 }

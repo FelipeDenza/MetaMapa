@@ -79,12 +79,13 @@ public class SolicitudesTest {
         "Colección de prueba",
         "Prueba con bloqueos",
         fuenteMock,
-        List.of()
+        List.of(),
+        repositorioSolicitudes
     );
 
     assertFalse(repositorioSolicitudes.getTitulosBloqueados().isEmpty(), "No se bloqueo ningun hecho");
     assertFalse(
-        coleccion.obtenerHechos(repositorioSolicitudes.getTitulosBloqueados()).stream()
+        coleccion.obtenerHechos().stream()
             .anyMatch(hecho -> "Muerte en Neuquén, identificador: 13075".equals(hecho.getTitulo())),
         "El hecho bloqueado aún está presente en la colección"
     );
@@ -96,7 +97,7 @@ public class SolicitudesTest {
 
     when(detectorDeSpam.esSpam("Muy falso")).thenReturn(true);
 
-    SolicitudEliminacion solicitud = new SolicitudEliminacion("Accidente Falta #345", "Muy falso", null);
+    SolicitudEliminacion solicitud = new SolicitudEliminacion("Accidente Falta #345", "Muy falso", detectorDeSpam);
 
     Assertions.assertEquals(EstadoSolicitud.RECHAZADA, solicitud.getEstado());
   }

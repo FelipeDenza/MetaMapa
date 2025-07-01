@@ -27,7 +27,7 @@ public class FuenteEstaticaTest {
     List<Hecho> hechosPreCargados = primerosHechosStandard();
 
     IntStream.range(0, Math.min(hechosPreCargados.size(), hechosArchivo.size()))
-        .forEach(i -> Assertions.assertTrue(esElMismoHecho(hechosPreCargados.get(i), hechosArchivo.get(i))));
+        .forEach(i -> Assertions.assertEquals(hechosPreCargados.get(i), hechosArchivo.get(i)));
   }
 
   @Test
@@ -39,7 +39,7 @@ public class FuenteEstaticaTest {
     List<Hecho> hechosPreCargados = primerosHechosValidosDesastresNaturales();
 
     IntStream.range(0, Math.min(hechosPreCargados.size(), hechosArchivo.size()))
-        .forEach(i -> Assertions.assertTrue(esElMismoHecho(hechosPreCargados.get(i), hechosArchivo.get(i))));
+        .forEach(i -> Assertions.assertEquals(hechosPreCargados.get(i), hechosArchivo.get(i)));
   }
 
   @Test
@@ -51,14 +51,8 @@ public class FuenteEstaticaTest {
     List<Hecho> hechosPreCargados = primerosHechosValidosMuertesViales();
 
     IntStream.range(0, Math.min(hechosPreCargados.size(), hechosArchivo.size()))
-        .forEach(i -> Assertions.assertTrue(esElMismoHecho(hechosPreCargados.get(i), hechosArchivo.get(i))));
+        .forEach(i -> Assertions.assertEquals(hechosPreCargados.get(i), hechosArchivo.get(i)));
 
-  }
-
-  private boolean esElMismoHecho(Hecho h1, Hecho h2) {
-    return Objects.equals(h1.getCategoria(), h2.getCategoria())
-        && Objects.equals(h1.getDescripcion(), h2.getDescripcion())
-        && Objects.equals(h1.getTitulo(), h2.getTitulo());
   }
 
   private List<Hecho> primerosHechosStandard() {

@@ -21,11 +21,11 @@ public class ColeccionService {
   }
 
   public List<Hecho> navegarColeccion(Coleccion coleccionANavegar){
-    return coleccionANavegar.obtenerHechos(this.solicitudService.obtenerTitulosBloqueados());
+    return coleccionANavegar.obtenerHechos();
   }
 
   public List<Hecho> navegarColeccionConFiltro(Coleccion coleccionANavegar,List<Criterio> filtros){
-    return coleccionANavegar.obtenerHechos(this.solicitudService.obtenerTitulosBloqueados()).stream()
+    return coleccionANavegar.obtenerHechos().stream()
         .filter(h-> filtros.stream().allMatch(f-> f.aplica(h)))
         .collect(Collectors.toList());
   }
