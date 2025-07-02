@@ -3,6 +3,7 @@ package fuenteProxy.MetaMapa;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion;
+import dominio.Solicitud.SolicitudEliminacion;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.IntStream;
@@ -19,6 +20,27 @@ public class FuenteMetaMapa implements Fuente {
   @Override
   public List<Hecho> leerHechos() {
     String jsonStr = externo.getHechos();
+    return pasarJsonStrAListaHechos(jsonStr);
+  }
+
+  public List<Hecho> leerHechosDe(String handle) {
+    String jsonStr = externo.hechosPorColeccion(handle);
+    return pasarJsonStrAListaHechos(jsonStr);
+  }
+
+  public void subirSolicitud(SolicitudEliminacion solicitud) {
+      JSONObject solicitudJson = new JSONObject();
+
+      solicitudJson.put("tituloHecho", solicitud.getTituloHecho());
+      solicitudJson.put("motivo", solicitud.getMotivo());
+      solicitudJson.put("estado", solicitud.getEstado());
+
+      String json = solicitudJson.toString();
+
+      externo.crearSolicitud(json);
+  }
+
+  private List<Hecho> pasarJsonStrAListaHechos(String jsonStr) {
     JSONArray arrayJson = new JSONArray(jsonStr);
 
     return IntStream.range(0, arrayJson.length())
