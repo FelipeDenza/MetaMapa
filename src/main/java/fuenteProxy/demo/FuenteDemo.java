@@ -7,6 +7,9 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.List;
 import dominio.Informacion.Hecho;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 public class FuenteDemo implements Fuente {
   Conexion conexion;
@@ -14,22 +17,26 @@ public class FuenteDemo implements Fuente {
   private LocalDateTime ultimaConsulta;
   private final List<Hecho> hechosCargados = new ArrayList<>();
   private AdaptadorFuenteDemo adaptador;
+  private ScheduledExecutorService scheduler;
 
-  public FuenteDemo(String urlConexion, Conexion conexion,AdaptadorFuenteDemo adaptador, LocalDateTime ultimaConsulta) {
+  public FuenteDemo(String urlConexion, Conexion conexion, AdaptadorFuenteDemo adaptador) {
     this.urlConexion = urlConexion;
     this.conexion = conexion;
     this.adaptador = adaptador;
-    this.ultimaConsulta = ultimaConsulta;
+    this.ultimaConsulta = null;
+
+    iniciarTareaPeriodica();
   }
 
   public List<Hecho> leerHechos(){
-    List<Hecho> hechos = new ArrayList<Hecho>();
-    Map<String, Object> hechoAParsear =  conexion.siguienteHecho(urlConexion, ultimaConsulta ); // En lugar de hacerlo en el while lo asigna afuera para primera vez
+    return hechosCargados;
+  }
+
+  private void actualizarHechos() {
+    Map<String, Object> hechoAParsear =  conexion.siguienteHecho(urlConexion, ultimaConsulta); // En lugar de hacerlo en el while lo asigna afuera para primera vez
 
     while(hechoAParsear != null){
-        Hecho nuevoHecho = adaptador.adaptar(hechoAParsear);
-      // Agrega a los hechos el nuevo hecho que resulta de parsear el mapa
-      hechos.add(nuevoHecho);
+      Hecho nuevoHecho = adaptador.adaptar(hechoAParsear);
       hechosCargados.add(nuevoHecho);
 
       // Cuando agrega ese pide el proximo y vuelve a iterar
@@ -37,11 +44,16 @@ public class FuenteDemo implements Fuente {
     }
 
     ultimaConsulta = LocalDateTime.now();
-    return hechos;
   }
 
-  public List<Hecho> getHechosCargados() {
-    return hechosCargados;
-  }
+  private void iniciarTareaPeriodica() {
+    if (scheduler != null && !scheduler.isShutdown()) {
+      scheduler.shutdownNow();
+    }
 
+    scheduler = Executors.newScheduledThreadPool(1);
+    Runnable tarea = this::actualizarHechos;
+
+    scheduler.scheduleAtFixedRate(tarea, 0, 60, TimeUnit.MINUTES);
+  }
 }

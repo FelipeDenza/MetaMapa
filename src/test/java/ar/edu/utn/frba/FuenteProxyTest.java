@@ -44,8 +44,7 @@ public class FuenteProxyTest {
 
     when(conexion.siguienteHecho(eq("https://incendios.com.ar/intencionales"), any()))
         .thenReturn(hechoFragmentado, (Map<String, Object>) null);
-    LocalDateTime fecha  = LocalDateTime.now();
-    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion, adaptador, fecha);
+    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion, adaptador);
     List<Hecho> hechos = fuenteDemo.leerHechos();
 
     Assertions.assertEquals(1, hechos.size());
@@ -59,8 +58,7 @@ public class FuenteProxyTest {
 
     when(conexion.siguienteHecho(eq("https://incendios.com.ar/intencionales"), any()))
         .thenReturn(hechoFragmentado, (Map<String, Object>) null);
-    LocalDateTime fecha  = LocalDateTime.now();
-    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion, adaptador, fecha);
+    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion, adaptador);
     List<Hecho> hechos = fuenteDemo.leerHechos();
 
     Hecho hechoDto = hechos.get(0);
@@ -84,9 +82,8 @@ public class FuenteProxyTest {
 
     when(conexion.siguienteHecho(eq("https://incendios.com.ar/intencionales"), any()))
         .thenReturn(hechoFragmentado, hechoFragmentado2, null);
-    LocalDateTime fecha  = LocalDateTime.now();
 
-    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion,adaptador, fecha);
+    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion,adaptador);
     List<Hecho> hechos = fuenteDemo.leerHechos();
 
     Assertions.assertEquals(2, hechos.size());
