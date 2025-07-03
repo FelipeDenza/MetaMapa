@@ -11,10 +11,21 @@ import java.util.stream.Collectors;
 
 
 public class FuenteDinamica implements Fuente {
+  private String nombre;
   RepositorioFuenteDinamica r;
 
-  public FuenteDinamica(RepositorioFuenteDinamica rNew) {
+  public FuenteDinamica(String nombre,RepositorioFuenteDinamica rNew) {
     this.r = rNew;
+    this.nombre = nombre;
+  }
+
+  @Override
+  public String getNombre() {
+    return nombre;
+  }
+  @Override
+  public boolean esExterna() {
+    return false;
   }
 
   public void crearHecho(Hecho hecho, Contribuyente contribuyente, LocalDateTime fecha) {

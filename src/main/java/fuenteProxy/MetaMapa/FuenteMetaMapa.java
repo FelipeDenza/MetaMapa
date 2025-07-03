@@ -12,9 +12,20 @@ import org.json.JSONObject;
 
 public class FuenteMetaMapa implements Fuente {
   private final ProveedorMetaMapa externo;
+  private final String nombre;
 
-  public FuenteMetaMapa(ProveedorMetaMapa externo) {
+  public FuenteMetaMapa(String nombre,ProveedorMetaMapa externo) {
     this.externo = externo;
+    this.nombre = nombre;
+  }
+
+  @Override
+  public String getNombre() {
+    return nombre;
+  }
+  @Override
+  public boolean esExterna() {
+    return true;
   }
 
   @Override

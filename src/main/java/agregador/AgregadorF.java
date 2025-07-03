@@ -2,13 +2,14 @@ package agregador;
 
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
+import java.util.Collection;
 import java.util.List;
 
 
 public class AgregadorF {
   private static AgregadorF instancia;
-  private Concenso concenso;
-  private List<Fuente> FuentesProxy; //agregar fuentes proxy cuando se construyen
+  private List<Fuente> fuentesProxy; //agregar fuentes proxy cuando se construyen
+  private String directorioRepo = "c://"
 
   public AgregadorF() {
     this.instancia = new AgregadorF();
@@ -19,22 +20,27 @@ public class AgregadorF {
     return instancia;
   }
 
-  public List<Hecho> LeerFuentes(List<Fuente> fuentes){
-    return fuentes.forEach(LeerFuente);
+  public List<Hecho> LeerDeFuentes(List<Fuente> fuentes,Concenso concenso){
+    return fuentes.stream().map(this::LeerFuente).toList()
+        .stream().flatMap(Collection::stream).toList();
   }
 
   private List<Hecho> LeerFuente(Fuente fuente){
-    if (fuente.tipo() == esExterna){
-      return BUSCAReNlOCALES();
+    if (fuente.esExterna()){
+      return BUSCAReNlOCALES(fuente.getNombre());
     }
     return fuente.leerHechos();
   }
-  public List<Hechos> BUSCAReNlOCALES(String nombreFuente){
+  public List<Hecho> BUSCAReNlOCALES(String nombreFuente){
     //leerJson
   }
-  public List<Hechos> meterEnRepositorio(){
-    //leerfuentes
-    //escribir hechos
+  public void iniciarTareaPRogramada(){
+    meterEnRepositorio();
+  }
+  public void meterEnRepositorio(){
+    List<Hecho> lH = fuentesProxy.stream().map(this::LeerFuente).toList()
+        .stream().flatMap(Collection::stream).toList();
+    //escribir josno
   }
 
 }

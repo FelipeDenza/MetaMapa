@@ -14,12 +14,23 @@ public class FuenteEstatica implements Fuente {
   private final AdaptadorCsv adaptador;
   private final ScannerCSV scanner;
 
-  public FuenteEstatica(String rutaArchivo, AdaptadorCsv adaptador) {
+  private String nombre;
+  public FuenteEstatica(String nombre,String rutaArchivo, AdaptadorCsv adaptador) {
     this.rutaArchivo = rutaArchivo;
     this.adaptador = adaptador;
     this.scanner = new ScannerCSV();
+    this.nombre = nombre;
   }
 
+  @Override
+  public String getNombre() {
+    return nombre;
+  }
+
+  @Override
+  public boolean esExterna() {
+    return false;
+  }
   public List<Hecho> leerHechos() {
 
     return scanner.scannear(rutaArchivo, adaptador)

@@ -13,6 +13,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 public class FuenteDemo implements Fuente {
+  private String nombre;
   Conexion conexion;
   String urlConexion;
   private LocalDateTime ultimaConsulta;
@@ -20,15 +21,24 @@ public class FuenteDemo implements Fuente {
   private AdaptadorFuenteDemo adaptador;
   private ScheduledExecutorService scheduler;
 
-  public FuenteDemo(String urlConexion, Conexion conexion, AdaptadorFuenteDemo adaptador) {
+  public FuenteDemo(String nombre,String urlConexion, Conexion conexion, AdaptadorFuenteDemo adaptador) {
     this.urlConexion = urlConexion;
     this.conexion = conexion;
     this.adaptador = adaptador;
     this.ultimaConsulta = null;
+    this.nombre = nombre;
     iniciarTareaPeriodica();
 
   }
 
+  @Override
+  public String getNombre() {
+    return nombre;
+  }
+  @Override
+  public boolean esExterna() {
+    return true;
+  }
   public List<Hecho> leerHechos(){
     return hechosCargados;
   }

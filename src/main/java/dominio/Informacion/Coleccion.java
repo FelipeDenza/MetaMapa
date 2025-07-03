@@ -1,5 +1,7 @@
 package dominio.Informacion;
 
+import agregador.AgregadorF;
+import agregador.Concenso;
 import dominio.Criterio.Criterio;
 import java.util.Comparator;
 import java.util.List;
@@ -10,23 +12,30 @@ public class Coleccion {
   private String handle;
   private String titulo;
   private String descripcion;
-  private Fuente fuente;
+  private List<Fuente> fuentes;
   private List<Criterio> criteriosPertenencia;
   private RepositorioSolicitudes hechosBloqueados;
+  Concenso concenso;
 
-
-  public Coleccion(String handle, String titulo, String descripcion, Fuente fuente,
-                   List<Criterio> criterios, RepositorioSolicitudes hechosBloqueados) {
+  public Coleccion(String handle, String titulo, String descripcion, List<Fuente> fuentes,
+                   List<Criterio> criterios, RepositorioSolicitudes hechosBloqueados, Concenso concenso) {
     if (criterios == null)  throw new RuntimeException("Sin lista de criterios");
     if (!handle.matches("^[a-zA-Z0-9]+$")) throw new RuntimeException("wrong handle");
 
     this.handle = handle;
     this.titulo = titulo;
     this.descripcion = descripcion;
-    this.fuente = fuente;
+    this.fuentes = fuentes;
     this.criteriosPertenencia = criterios;
     this.hechosBloqueados = hechosBloqueados;
+    this.concenso = concenso;
 
+  }
+  public void  agregarFuente(Fuente fuente){
+    fuentes.add(fuente);
+  }
+  public void cambiarConcenso(Concenso concensoNuevo){
+    this.concenso=concensoNuevo;
   }
 
   public String getHandle() {
@@ -43,7 +52,6 @@ public class Coleccion {
 
   private List<Hecho> filtrarPorCriterio(List<Hecho> listaHechos, List<Criterio> criterios) {
     if(criterios.isEmpty()) return listaHechos;
-    listaHechos.stream().sorted(Comparator.comparing(Hecho::getTitulo));
     return listaHechos.stream()
         .filter(h -> criterios.stream().allMatch(c -> c.aplica(h))).toList();
   }
@@ -58,7 +66,7 @@ public class Coleccion {
   }
 
   private List<Hecho> hechos() {
-    return filtrarPorCriterio(fuente.leerHechos(), criteriosPertenencia);
+    return filtrarPorCriterio(AgregadorF.getInstancia().LeerDeFuentes(fuentes,concenso), criteriosPertenencia);
   }
 
   public List<Hecho> obtenerHechos() {
