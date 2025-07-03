@@ -9,17 +9,24 @@ public class HechoDinamico {
   EstadoHechoDinamico estado;
   private LocalDateTime fecha;
   private String comentario;
-  //  private final Contribuyente autor;
-  private Contribuyente contribuyente;
-//  private List<HistorialEstados> historialEstados;
+  //PREGUNTAR VVV
+  private Contribuyente autor;
+  private String nombreContribuyente;
 
-
-  public HechoDinamico(Hecho h,  Contribuyente contribuyente, LocalDateTime fecha){
+  public HechoDinamico(Hecho h,  String nombreContribuyente, LocalDateTime fecha){
     this.hecho = h;
     this.estado = EstadoHechoDinamico.AEVALUAR;
     this.fecha = fecha;
-    this.contribuyente = contribuyente;
+    this.nombreContribuyente = nombreContribuyente;
   }
+
+  public HechoDinamico(Hecho h,  Contribuyente autor, LocalDateTime fecha){
+    this.hecho = h;
+    this.estado = EstadoHechoDinamico.AEVALUAR;
+    this.fecha = fecha;
+    this.autor = autor;
+  }
+ //priguntar AAAAAAAAAAAAAAAAAAAAAAA
 
   public Hecho getHecho() {
     return hecho;
@@ -46,12 +53,13 @@ public class HechoDinamico {
     cambiarEstado(EstadoHechoDinamico.RECHAZADO);
     this.comentario = comentarios;
   }
-
-//  public void modificarHecho(Hecho hecho) {
-//    this.hecho = hecho;
-//    this.estado = EstadoHechoDinamico.AEVALUAR;
-//  }
-
+/// /preguntar vvvvv
+   public void modificarHecho(Hecho hecho) {
+     if (this.estado != EstadoHechoDinamico.ANONIMO){
+       this.hecho = hecho;
+       this.estado = EstadoHechoDinamico.AEVALUAR;
+     }
+   }
   public void editarTitulo(String titulo) {
     if (puedeEditar()) {
       throw new UnsupportedOperationException("No se puede editar el solicitud");
@@ -60,7 +68,6 @@ public class HechoDinamico {
     hecho.editarTitulo(titulo);
 
   }
-
   public void editarDescripcion(String descripcion) {
     if (!puedeEditar()) {
       throw new UnsupportedOperationException("No se puede editar el solicitud");
@@ -69,12 +76,9 @@ public class HechoDinamico {
     hecho.editarDescripcion(descripcion);
 
   }
-
-
   public boolean puedeEditar() {
-    // Si ya esta aceptada no se puede editar, ya que se deberia revisar devuelta
-    // es anonima deberia ser en el futuro el contribuyente y etc
-    return !contribuyente.puedeEditar() &&
+
+    return !autor.puedeEditar() &&
         fecha.plusDays(7).isAfter(LocalDateTime.now()) &&
         (estado == EstadoHechoDinamico.AEVALUAR || estado == EstadoHechoDinamico.AMODIFICAR);
   }

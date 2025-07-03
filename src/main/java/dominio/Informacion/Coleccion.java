@@ -1,6 +1,7 @@
 package dominio.Informacion;
 
 import dominio.Criterio.Criterio;
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 import repositorios.RepositorioSolicitudes;
@@ -13,6 +14,7 @@ public class Coleccion {
   private List<Criterio> criteriosPertenencia;
   private RepositorioSolicitudes hechosBloqueados;
 
+
   public Coleccion(String handle, String titulo, String descripcion, Fuente fuente,
                    List<Criterio> criterios, RepositorioSolicitudes hechosBloqueados) {
     if (criterios == null)  throw new RuntimeException("Sin lista de criterios");
@@ -24,6 +26,7 @@ public class Coleccion {
     this.fuente = fuente;
     this.criteriosPertenencia = criterios;
     this.hechosBloqueados = hechosBloqueados;
+
   }
 
   public String getHandle() {
@@ -40,7 +43,7 @@ public class Coleccion {
 
   private List<Hecho> filtrarPorCriterio(List<Hecho> listaHechos, List<Criterio> criterios) {
     if(criterios.isEmpty()) return listaHechos;
-
+    listaHechos.stream().sorted(Comparator.comparing(Hecho::getTitulo));
     return listaHechos.stream()
         .filter(h -> criterios.stream().allMatch(c -> c.aplica(h))).toList();
   }

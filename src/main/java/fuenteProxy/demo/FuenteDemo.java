@@ -1,5 +1,6 @@
 package fuenteProxy.demo;
 
+import agregador.AgregadorF;
 import dominio.Informacion.Fuente;
 import fuenteProxy.demo.adapter.AdaptadorFuenteDemo;
 import java.time.LocalDateTime;
@@ -24,8 +25,8 @@ public class FuenteDemo implements Fuente {
     this.conexion = conexion;
     this.adaptador = adaptador;
     this.ultimaConsulta = null;
-
     iniciarTareaPeriodica();
+
   }
 
   public List<Hecho> leerHechos(){
