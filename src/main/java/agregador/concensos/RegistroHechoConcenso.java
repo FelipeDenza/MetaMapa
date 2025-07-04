@@ -1,4 +1,4 @@
-package agregador;
+package agregador.concensos;
 
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;

@@ -1,5 +1,6 @@
-package agregador;
+package agregador.concensos;
 
+import agregador.Concenso;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
 import java.util.HashMap;
@@ -7,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public abstract class ConcensoPadre implements Concenso{
+public abstract class ConcensoPadre implements Concenso {
   protected Map<String, List<RegistroHechoConcenso>> tablaConcenso = new HashMap<String, List<RegistroHechoConcenso>>();
   protected int cantidadFuentesTotales;
 
