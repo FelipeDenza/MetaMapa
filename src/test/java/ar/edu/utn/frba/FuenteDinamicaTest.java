@@ -45,7 +45,7 @@ public class FuenteDinamicaTest {
         "Incendio en Misiones"
     );
     RepositorioFuenteDinamica repo = new RepositorioFuenteDinamica();
-    FuenteDinamica fuente = new FuenteDinamica(repo);
+    FuenteDinamica fuente = new FuenteDinamica("fuenteDinamica", repo);
     LocalDateTime fecha  = LocalDateTime.now();
     fuente.crearHecho(hecho, anonimo, fecha);
 
@@ -69,7 +69,7 @@ public class FuenteDinamicaTest {
     );
 
     RepositorioFuenteDinamica repo = new RepositorioFuenteDinamica();
-    FuenteDinamica fuente = new FuenteDinamica(repo);
+    FuenteDinamica fuente = new FuenteDinamica("fuenteDinamica",repo);
     LocalDateTime fecha  = LocalDateTime.now();
     fuente.crearHecho(hecho, anonimo, fecha);
 
@@ -100,7 +100,7 @@ public class FuenteDinamicaTest {
     );
 
     RepositorioFuenteDinamica repo = new RepositorioFuenteDinamica();
-    FuenteDinamica fuente = new FuenteDinamica(repo);
+    FuenteDinamica fuente = new FuenteDinamica("fuenteDinamica",repo);
     LocalDateTime fecha  =LocalDateTime.now().minusDays(10);;
     fuente.crearHecho(hecho, identificado, fecha);
 

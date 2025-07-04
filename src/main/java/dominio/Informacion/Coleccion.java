@@ -31,9 +31,11 @@ public class Coleccion {
     this.concenso = concenso;
 
   }
+
   public void  agregarFuente(Fuente fuente){
     fuentes.add(fuente);
   }
+
   public void cambiarConcenso(Concenso concensoNuevo){
     this.concenso=concensoNuevo;
   }
@@ -48,6 +50,10 @@ public class Coleccion {
 
   public String getDescripcion() {
     return this.descripcion;
+  }
+
+  public Concenso getConcenso() {
+    return concenso;
   }
 
   private List<Hecho> filtrarPorCriterio(List<Hecho> listaHechos, List<Criterio> criterios) {
@@ -65,19 +71,31 @@ public class Coleccion {
 
   }
 
-  private List<Hecho> hechos() {
+  private List<Hecho> hechosCurado() {
     return filtrarPorCriterio(AgregadorF.getInstancia().LeerDeFuentes(fuentes,concenso), criteriosPertenencia);
   }
 
-  public List<Hecho> obtenerHechos() {
-    if(hechosBloqueados == null) return hechos();
-
-    List<String> bloqueados = hechosBloqueados.getTitulosBloqueados();
-    return filtrarBloqueados(hechos(), bloqueados);
+  private List<Hecho> hechosIrrestricta() {
+    return filtrarPorCriterio(AgregadorF.getInstancia().LeerDeFuentes(fuentes,null), criteriosPertenencia);
   }
 
-  public List<Hecho> obtenerHechosConFiltro(List<Criterio> filtros) {
-    return filtrarPorCriterio(this.obtenerHechos(), filtros);
+  public List<Hecho> obtenerHechos(boolean recorrerCurado) {
+    List<Hecho> hechos;
+
+    if(recorrerCurado) {
+      hechos = hechosCurado();
+    } else {
+      hechos = hechosIrrestricta();
+    }
+
+    if(hechosBloqueados == null) return hechos;
+
+    List<String> bloqueados = hechosBloqueados.getTitulosBloqueados();
+    return filtrarBloqueados(hechos, bloqueados);
+  }
+
+  public List<Hecho> obtenerHechosConFiltro(boolean recorrerCurado, List<Criterio> filtros) {
+    return filtrarPorCriterio(this.obtenerHechos(recorrerCurado), filtros);
   }
 
 }

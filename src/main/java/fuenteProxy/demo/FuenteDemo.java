@@ -43,6 +43,9 @@ public class FuenteDemo implements Fuente {
     return hechosCargados;
   }
 
+  public LocalDateTime getUltimaConsulta() {
+    return ultimaConsulta;
+  }
   private void actualizarHechos() {
     Map<String, Object> hechoAParsear =  conexion.siguienteHecho(urlConexion, ultimaConsulta); // En lugar de hacerlo en el while lo asigna afuera para primera vez
 

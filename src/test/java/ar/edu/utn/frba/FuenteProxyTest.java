@@ -1,5 +1,6 @@
 package ar.edu.utn.frba;
 
+import agregador.Concenso;
 import dominio.Informacion.Coleccion;
 import dominio.Informacion.Fuente;
 import fuenteDinamica.FuenteDinamica;
@@ -44,7 +45,7 @@ public class FuenteProxyTest {
 
     when(conexion.siguienteHecho(eq("https://incendios.com.ar/intencionales"), any()))
         .thenReturn(hechoFragmentado, (Map<String, Object>) null);
-    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion, adaptador);
+    FuenteDemo fuenteDemo = new FuenteDemo("FuenteDemo","https://incendios.com.ar/intencionales", conexion, adaptador);
     List<Hecho> hechos = fuenteDemo.leerHechos();
 
     Assertions.assertEquals(1, hechos.size());
@@ -58,7 +59,7 @@ public class FuenteProxyTest {
 
     when(conexion.siguienteHecho(eq("https://incendios.com.ar/intencionales"), any()))
         .thenReturn(hechoFragmentado, (Map<String, Object>) null);
-    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion, adaptador);
+    FuenteDemo fuenteDemo = new FuenteDemo("FuenteDemo","https://incendios.com.ar/intencionales", conexion, adaptador);
     List<Hecho> hechos = fuenteDemo.leerHechos();
 
     Hecho hechoDto = hechos.get(0);
@@ -73,6 +74,26 @@ public class FuenteProxyTest {
     Assertions.assertEquals(2222, ubicacionHecho.getLongitud());
   }
 
+  @Test
+  void porCadaLlamadaASistemasExternosSeGuardanLosDatosYNoSeVuelveALlamar() {
+    Map<String, Object> hechoFragmentado = incendioEsquel();
+    AdaptadorSistemaExternoEjemplo adaptador = new AdaptadorSistemaExternoEjemplo();
+
+    when(conexion.siguienteHecho(eq("https://incendios.com.ar/intencionales"), any()))
+        .thenReturn(hechoFragmentado, (Map<String, Object>) null);
+
+    FuenteDemo fuenteDemo = new FuenteDemo("FuenteDemo","https://incendios.com.ar/intencionales", conexion, adaptador);
+    List<Hecho> hechos = fuenteDemo.leerHechos();
+
+    LocalDateTime ultimaConsulta = fuenteDemo.getUltimaConsulta();
+    Hecho hechoDto = hechos.get(0);
+
+    List<Hecho> hechos2 = fuenteDemo.leerHechos();
+
+    Assertions.assertEquals(ultimaConsulta,fuenteDemo.getUltimaConsulta());
+
+  }
+
   @SuppressWarnings("unchecked")
  @Test
   void seObtienenDosHechoPorFuenteDemoYLosTitulosCoinciden() {
@@ -83,7 +104,7 @@ public class FuenteProxyTest {
     when(conexion.siguienteHecho(eq("https://incendios.com.ar/intencionales"), any()))
         .thenReturn(hechoFragmentado, hechoFragmentado2, null);
 
-    FuenteDemo fuenteDemo = new FuenteDemo("https://incendios.com.ar/intencionales", conexion,adaptador);
+    FuenteDemo fuenteDemo = new FuenteDemo("FuenteDemo", "https://incendios.com.ar/intencionales", conexion,adaptador);
     List<Hecho> hechos = fuenteDemo.leerHechos();
 
     Assertions.assertEquals(2, hechos.size());
@@ -94,19 +115,20 @@ public class FuenteProxyTest {
 
   @Test
   public void seRecibenHechoDeOtroMetamapa() {
-    Fuente fuenteMeta = new FuenteMetaMapa(proveedor);
+    Fuente fuenteMeta = new FuenteMetaMapa("FuenteMM",proveedor);
     Coleccion coleccion = new Coleccion (
         "handle",
         "Prueba",
         "Coleccion de Prueba",
-        fuenteMeta,
+        List.of(fuenteMeta),
         List.of(),
-        null
+        null,
+        new StubConcenso()
     );
 
     when(proveedor.getHechos()).thenReturn(jsonHechosPrueba());
 
-    Assertions.assertEquals(hechosPrueba(), coleccion.obtenerHechos());
+    Assertions.assertEquals(hechosPrueba(), coleccion.obtenerHechos(true));
   }
 
   private Map<String, Object> incendioEsquel() {
@@ -178,6 +200,35 @@ public class FuenteProxyTest {
             "titulo": "Incendio forestal Esquel 2024"
           }
         ]""";
+  }
+
+  public class StubConcenso implements Concenso {
+
+    @Override
+    public void setCantidadFuentesTotales(int cantidadFuentesTotales) {
+      // No hace nada, es un stub
+    }
+
+    @Override
+    public void agregarHechos(List<Hecho> hechos, Fuente fuente) {
+      // No hace nada, es un stub
+    }
+
+    @Override
+    public void liberarTabla() {
+      // No hace nada, es un stub
+    }
+
+    @Override
+    public List<Hecho> devolverHechosConcensuados() {
+      // Para test: simplemente devolver todos los hechos como si estuvieran consensuados
+      return List.of(
+          new Hecho(LocalDate.of(2025, 1, 15), new Ubicacion(-10, -10), "Incendio", "Incendio en bosque", "Fuego 1"),
+          new Hecho(LocalDate.of(2025, 5, 5), new Ubicacion(-20, -20), "Incendio", "Otro incendio", "Fuego 2"),
+          new Hecho(LocalDate.of(2024, 3, 10), new Ubicacion(-30, -30), "Incendio", "Año anterior", "Fuego 3"),
+          new Hecho(LocalDate.of(2025, 6, 1), new Ubicacion(-40, -40), "Inundación", "Otra categoría", "Agua")
+      );
+    }
   }
 
 }

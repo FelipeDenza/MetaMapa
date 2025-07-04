@@ -6,7 +6,7 @@ import fuenteEstatica.FuenteEstatica;
 import dominio.Informacion.Hecho;
 import java.util.List;
 
-public class Main {
+/*public class Main {
   public static void main(String[] args) {
 
    // TODO: Tests de las fuentes
@@ -31,4 +31,4 @@ public class Main {
     List<Hecho> hechos = fuenteEstaticaMuertes.leerHechos();
     hechos.forEach(System.out::println);
   }
-}
+}*/

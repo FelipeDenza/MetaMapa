@@ -2,6 +2,7 @@ package agregador;
 
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
+import java.util.stream.Collectors;
 import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -23,6 +24,12 @@ public class AgregadorF {
   }
 
   public List<Hecho> LeerDeFuentes(List<Fuente> fuentes,Concenso concenso){
+    if (concenso == null){
+      return fuentes.stream()
+          .flatMap(f -> leerFuente(f).stream())
+          .collect(Collectors.toList());
+    }
+
     concenso.setCantidadFuentesTotales(fuentes.size());
 
     for (Fuente fuente : fuentes){
@@ -48,8 +55,9 @@ public class AgregadorF {
   }
 
   public List<Hecho> buscarEnLocales(String nombreFuente){
-    return copiasLocales.stream().filter(h->h.getProvenienteDe()==nombreFuente).toList();
+    return copiasLocales.stream().filter(h->h.getProvenienteDe() == nombreFuente).toList();
   }
+
   public void meterEnRepositorio(){
     List<Hecho> lH = fuentesProxy.stream().map(Fuente::leerHechos).toList()
         .stream().flatMap(Collection::stream).toList();

@@ -12,7 +12,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import repositorios.RepositorioSolicitudes;
-import service.SolicitudService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -78,14 +77,15 @@ public class SolicitudesTest {
         "w2343242",
         "Colección de prueba",
         "Prueba con bloqueos",
-        fuenteMock,
+        List.of(fuenteMock),
         List.of(),
-        repositorioSolicitudes
+        repositorioSolicitudes,
+        new StubConcenso()
     );
 
     assertFalse(repositorioSolicitudes.getTitulosBloqueados().isEmpty(), "No se bloqueo ningun hecho");
     assertFalse(
-        coleccion.obtenerHechos().stream()
+        coleccion.obtenerHechos(true).stream()
             .anyMatch(hecho -> "Muerte en Neuquén, identificador: 13075".equals(hecho.getTitulo())),
         "El hecho bloqueado aún está presente en la colección"
     );
@@ -129,7 +129,48 @@ public class SolicitudesTest {
       hechos.add(new Hecho(LocalDate.of(2017, 1, 20), new Ubicacion(-69.0, -39.0), "Vuelco-Despistes", "Persona involucrada: Víctima idRegistro 16631", "Muerte en Neuquén, identificador: 13077"));
       return hechos;
     }
+
+    @Override
+    public boolean esExterna() {
+      return false;
+    }
+
+    @Override
+    public String getNombre() {
+      return "StubFuente";
+    }
   }
+
+  public static class StubConcenso implements Concenso {
+
+    @Override
+    public void setCantidadFuentesTotales(int cantidadFuentesTotales) {
+      // No hace nada, es un stub
+    }
+
+    @Override
+    public void agregarHechos(List<Hecho> hechos, Fuente fuente) {
+      // No hace nada, es un stub
+    }
+
+    @Override
+    public void liberarTabla() {
+      // No hace nada, es un stub
+    }
+
+    @Override
+    public List<Hecho> devolverHechosConcensuados() {
+      // Para test: simplemente devolver todos los hechos como si estuvieran consensuados
+      return List.of(
+          new Hecho(LocalDate.of(2025, 1, 15), new Ubicacion(-10, -10), "Incendio", "Incendio en bosque", "Fuego 1"),
+          new Hecho(LocalDate.of(2025, 5, 5), new Ubicacion(-20, -20), "Incendio", "Otro incendio", "Fuego 2"),
+          new Hecho(LocalDate.of(2024, 3, 10), new Ubicacion(-30, -30), "Incendio", "Año anterior", "Fuego 3"),
+          new Hecho(LocalDate.of(2025, 6, 1), new Ubicacion(-40, -40), "Inundación", "Otra categoría", "Agua")
+      );
+    }
+  }
+
+
 }
 
 

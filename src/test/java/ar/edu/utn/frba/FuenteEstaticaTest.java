@@ -7,6 +7,7 @@ import fuenteEstatica.adaptador.AdaptadorMuertesViales;
 import fuenteEstatica.adaptador.AdaptarStandard;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion;
+import fuenteEstatica.utils.ScannerCSV;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +22,7 @@ public class FuenteEstaticaTest {
   @Test
   public void sePuedeImportarArchivoFormatoStandard() {
     AdaptadorCsv adaptadorCsv = new AdaptarStandard();
-    FuenteEstatica fuente = new FuenteEstatica("src/test/resources/fuentePrueba1.cvs", adaptadorCsv);
+    FuenteEstatica fuente = new FuenteEstatica("fuenteEstatica","src/test/resources/fuentePrueba1.cvs", adaptadorCsv);
 
     List<Hecho> hechosArchivo = fuente.leerHechos();
     List<Hecho> hechosPreCargados = primerosHechosStandard();
@@ -33,7 +34,7 @@ public class FuenteEstaticaTest {
   @Test
   public void sePuedeImportarArchivoDesastresNaturales() {
     AdaptadorCsv adaptadorCsv = new AdaptadorDesastresNaturales();
-    FuenteEstatica fuente = new FuenteEstatica("src/test/resources/desastres_naturales.csv", adaptadorCsv);
+    FuenteEstatica fuente = new FuenteEstatica("fuenteEstatica", "src/test/resources/desastres_naturales.csv", adaptadorCsv);
 
     List<Hecho> hechosArchivo = fuente.leerHechos();
     List<Hecho> hechosPreCargados = primerosHechosValidosDesastresNaturales();
@@ -45,7 +46,7 @@ public class FuenteEstaticaTest {
   @Test
   public void sePuedenImportarArchivoMuertesViales() {
     AdaptadorCsv adaptadorCsv = new AdaptadorMuertesViales();
-    FuenteEstatica fuente = new FuenteEstatica("src/test/resources/muertes_viales.csv", adaptadorCsv);
+    FuenteEstatica fuente = new FuenteEstatica("fuenteEstatica", "src/test/resources/muertes_viales.csv", adaptadorCsv);
 
     List<Hecho> hechosArchivo = fuente.leerHechos();
     List<Hecho> hechosPreCargados = primerosHechosValidosMuertesViales();
