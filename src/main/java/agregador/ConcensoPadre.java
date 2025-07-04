@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public abstract class ConcensoPadre implements Concenso{
-  protected Map<String, RegistroTablaConcenso> tablaConcenso = new HashMap<String, RegistroTablaConcenso>();
+  protected Map<String, List<RegistroHechoConcenso>> tablaConcenso = new HashMap<String, List<RegistroHechoConcenso>>();
   protected int cantidadFuentesTotales;
 
   public void setCantidadFuentesTotales(int cantidadFuentesTotales) {
@@ -23,16 +23,23 @@ public abstract class ConcensoPadre implements Concenso{
     String titulo = hecho.getTitulo();
 
     if (tablaConcenso.containsKey(titulo)) {
-      RegistroTablaConcenso reg = tablaConcenso.get(titulo);
+      List<RegistroHechoConcenso> registrosConMismoTitulo = tablaConcenso.get(titulo);
 
-      reg.agregarMismoTitulo(fuente);
-      if(reg.tieneLosMismosAtributos(hecho)) {
-        reg.agregarMismoAtributo(fuente);
+      RegistroHechoConcenso mismoRegistro = registrosConMismoTitulo.stream()
+          .filter(r -> r.tieneLosMismosAtributos(hecho))
+          .findFirst()
+          .orElse(null);
+
+      if (mismoRegistro == null) {
+        RegistroHechoConcenso registro = new RegistroHechoConcenso(hecho, fuente);
+        registrosConMismoTitulo.add(registro);
+      } else {
+        mismoRegistro.agregarFuente(fuente);
       }
 
     } else {
-      RegistroTablaConcenso reg = new RegistroTablaConcenso(hecho, fuente);
-      tablaConcenso.put(titulo, reg);
+      RegistroHechoConcenso reg = new RegistroHechoConcenso(hecho, fuente);
+      tablaConcenso.put(titulo, List.of(reg));
     }
   }
 
@@ -41,11 +48,16 @@ public abstract class ConcensoPadre implements Concenso{
   }
 
   public List<Hecho> devolverHechosConcensuados() {
-    return tablaConcenso.values().stream()
-        .filter(this::esConcensuado)
-        .map(RegistroTablaConcenso::getHecho)
+    return tablaConcenso.entrySet().stream()
+        .flatMap(entry -> {
+          List<RegistroHechoConcenso> lista = entry.getValue();
+          int cantidadConIgualTitulo = lista.size();
+          return lista.stream()
+              .filter(registro -> esConcensuado(registro, cantidadConIgualTitulo))
+              .map(RegistroHechoConcenso::getHecho);
+        })
         .collect(Collectors.toList());
   }
 
-  protected abstract boolean esConcensuado(RegistroTablaConcenso registro);
+  protected abstract boolean esConcensuado(RegistroHechoConcenso registro, int cantidadMismoTitulo);
 }

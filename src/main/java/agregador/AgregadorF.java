@@ -24,6 +24,8 @@ public class AgregadorF {
   }
 
   public List<Hecho> LeerDeFuentes(List<Fuente> fuentes,Concenso concenso){
+    concenso.setCantidadFuentesTotales(fuentes.size());
+
     for (Fuente fuente : fuentes){
       concenso.agregarHechos(leerFuente(fuente), fuente);
     }

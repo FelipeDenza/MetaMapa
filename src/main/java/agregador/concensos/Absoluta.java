@@ -1,13 +1,13 @@
 package agregador.concensos;
 
 import agregador.ConcensoPadre;
-import agregador.RegistroTablaConcenso;
+import agregador.RegistroHechoConcenso;
 
 public class Absoluta extends ConcensoPadre {
 
   @Override
-  protected boolean esConcensuado(RegistroTablaConcenso registro){
-    int cantidadSeRepiteElMismoHecho = registro.cantidadFuentesMismoAtributo();
+  protected boolean esConcensuado(RegistroHechoConcenso registro, int cantidadMismoTitulo){
+    int cantidadSeRepiteElMismoHecho = registro.cantidadHechosIguales();
 
     return cantidadSeRepiteElMismoHecho == cantidadFuentesTotales;
   }
