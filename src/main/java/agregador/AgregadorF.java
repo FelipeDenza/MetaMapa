@@ -9,14 +9,13 @@ import java.util.List;
 
 
 public class AgregadorF {
-  private static AgregadorF instancia;
+  private static final AgregadorF instancia = new AgregadorF();
   private List<Hecho> copiasLocales = new ArrayList<>();
   private List<Fuente> fuentesProxy = new ArrayList<>(); //agregar fuentes proxy cuando se construyen
   //private String directorioRepo = "c://";
 
   public AgregadorF() {
-    this.instancia = new AgregadorF();
-    iniciarTareaPRogramada();
+    iniciarTareaProgramada();
   }
 
   public static AgregadorF getInstancia() {
@@ -44,7 +43,7 @@ public class AgregadorF {
     return fuente.leerHechos();
   }
 
-  public void iniciarTareaPRogramada(){
+  public void iniciarTareaProgramada(){
     meterEnRepositorio();
   }
 

@@ -51,13 +51,12 @@ public abstract class ConcensoPadre implements Concenso{
     return tablaConcenso.entrySet().stream()
         .flatMap(entry -> {
           List<RegistroHechoConcenso> lista = entry.getValue();
-          int cantidadConIgualTitulo = lista.size();
           return lista.stream()
-              .filter(registro -> esConcensuado(registro, cantidadConIgualTitulo))
+              .filter(registro -> esConcensuado(registro, lista))
               .map(RegistroHechoConcenso::getHecho);
         })
         .collect(Collectors.toList());
   }
 
-  protected abstract boolean esConcensuado(RegistroHechoConcenso registro, int cantidadMismoTitulo);
+  protected abstract boolean esConcensuado(RegistroHechoConcenso registro, List<RegistroHechoConcenso> listaRegistros);
 }

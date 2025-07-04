@@ -31,4 +31,12 @@ public class RegistroHechoConcenso {
   public Hecho getHecho() {
     return hecho;
   }
+
+  public List<Fuente> getFuentes() {
+    return mismosAtributos;
+  }
+
+  public boolean tieneFuenteDistintaA(List<Fuente> fuentesAComparar) {
+    return mismosAtributos.stream().anyMatch(f -> !fuentesAComparar.contains(f));
+  }
 }
