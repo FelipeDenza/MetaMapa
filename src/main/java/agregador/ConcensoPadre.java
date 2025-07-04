@@ -15,7 +15,11 @@ public abstract class ConcensoPadre implements Concenso{
     this.cantidadFuentesTotales = cantidadFuentesTotales;
   }
 
-  public void agregarHecho(Hecho hecho, Fuente fuente) {
+  public void agregarHechos(List<Hecho> hechos, Fuente fuente) {
+    hechos.forEach(hecho -> agregarHecho(hecho, fuente));
+  }
+
+  private void agregarHecho(Hecho hecho, Fuente fuente) {
     String titulo = hecho.getTitulo();
 
     if (tablaConcenso.containsKey(titulo)) {

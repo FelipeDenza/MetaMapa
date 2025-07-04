@@ -24,16 +24,24 @@ public class AgregadorF {
   }
 
   public List<Hecho> LeerDeFuentes(List<Fuente> fuentes,Concenso concenso){
-    return fuentes.stream().map(this::LeerFuente).toList()
-        .stream().flatMap(Collection::stream).toList();
+    for (Fuente fuente : fuentes){
+      concenso.agregarHechos(leerFuente(fuente), fuente);
+    }
+
+    List<Hecho> hechosConsensuados = concenso.devolverHechosConcensuados();
+    concenso.liberarTabla();
+
+    return hechosConsensuados;
   }
 
-  private List<Hecho> LeerFuente(Fuente fuente){
+  private List<Hecho> leerFuente(Fuente fuente){
     if (fuente.esExterna()){
       return buscarEnLocales(fuente.getNombre());
     }
+
     return fuente.leerHechos();
   }
+
   public void iniciarTareaPRogramada(){
     meterEnRepositorio();
   }

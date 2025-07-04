@@ -7,8 +7,8 @@ import java.util.List;
 
 public class RegistroTablaConcenso {
   private final Hecho hecho;
-  private final List<Fuente> mismoTitulo = new ArrayList<Fuente>();;
-  private final List<Fuente> mismosAtributos = new ArrayList<Fuente>();;
+  private final List<Fuente> mismoTitulo = new ArrayList<Fuente>();
+  private final List<Fuente> mismosAtributos = new ArrayList<Fuente>();
 
   RegistroTablaConcenso(Hecho hecho, Fuente primeraFuente) {
     this.hecho = hecho;
