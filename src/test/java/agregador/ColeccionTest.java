@@ -12,8 +12,6 @@ import dominio.Informacion.Fuente;
 import java.util.ArrayList;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Assertions;
-import repositorios.RepositorioSolicitudes;
-import repositorios.RepositorioColecciones;
 import java.time.LocalDate;
 import java.util.List;
 

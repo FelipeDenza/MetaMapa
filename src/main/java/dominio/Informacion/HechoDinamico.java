@@ -1,8 +1,7 @@
 package dominio.Informacion;
 
-import dominio.contribuyente.Contribuyente;
+import dominio.contribuyentePreg.Contribuyente;
 import java.time.LocalDateTime;
-import java.util.List;
 
 public class HechoDinamico {
   Hecho hecho;

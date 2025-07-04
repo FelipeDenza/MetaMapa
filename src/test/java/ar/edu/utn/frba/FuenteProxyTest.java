@@ -82,6 +82,8 @@ public class FuenteProxyTest {
     when(conexion.siguienteHecho(eq("https://incendios.com.ar/intencionales"), any()))
         .thenReturn(hechoFragmentado, (Map<String, Object>) null);
 
+
+
     FuenteDemo fuenteDemo = new FuenteDemo("FuenteDemo","https://incendios.com.ar/intencionales", conexion, adaptador);
     List<Hecho> hechos = fuenteDemo.leerHechos();
 
@@ -222,12 +224,12 @@ public class FuenteProxyTest {
     @Override
     public List<Hecho> devolverHechosConcensuados() {
       // Para test: simplemente devolver todos los hechos como si estuvieran consensuados
-      return List.of(
-          new Hecho(LocalDate.of(2025, 1, 15), new Ubicacion(-10, -10), "Incendio", "Incendio en bosque", "Fuego 1"),
-          new Hecho(LocalDate.of(2025, 5, 5), new Ubicacion(-20, -20), "Incendio", "Otro incendio", "Fuego 2"),
-          new Hecho(LocalDate.of(2024, 3, 10), new Ubicacion(-30, -30), "Incendio", "Año anterior", "Fuego 3"),
-          new Hecho(LocalDate.of(2025, 6, 1), new Ubicacion(-40, -40), "Inundación", "Otra categoría", "Agua")
-      );
+      List<Hecho> hechos = new ArrayList<>();
+      hechos.add(new Hecho(LocalDate.of(2024, 6, 5), new Ubicacion(654, 456), "Incendio", "Incendio forestal con 3 muertos y 100 hectareas afectadas. Ocurrido en Bariloche.", "Incendio forestal Bariloche 2024"));
+      hechos.add(new Hecho(LocalDate.of(2023, 6, 15), new Ubicacion(654, 456), "Incendio", "Incendio forestal con 2 muertos y 2 mil hectareas afectadas. Ocurrido en Bariloche.", "Incendio forestal Bariloche 2023"));
+      hechos.add(new Hecho(LocalDate.of(2022, 6, 5), new Ubicacion(654, 456), "Incendio", "Incendio forestal con 2 muertos y 200 hectareas afectadas. Ocurrido en Bariloche.", "Incendio forestal Bariloche 2022"));
+      hechos.add(new Hecho(LocalDate.of(2024, 8, 25), new Ubicacion(654, 456), "Incendio", "Incendio forestal con 3 muertos y 30 mil hectareas afectadas. Ocurrido en Esquel.", "Incendio forestal Esquel 2024"));
+      return hechos;
     }
   }
 

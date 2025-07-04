@@ -5,14 +5,13 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import dominio.Informacion.HechoDinamico;
 import dominio.Informacion.Ubicacion;
 import dominio.Informacion.Hecho;
-import dominio.contribuyente.ContribuyenteAnonimo;
-import dominio.contribuyente.ContribuyenteIdentificado;
+import dominio.contribuyentePreg.ContribuyenteAnonimo;
+import dominio.contribuyentePreg.ContribuyenteIdentificado;
 import fuenteDinamica.RepositorioFuenteDinamica;
 import fuenteDinamica.FuenteDinamica;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class FuenteDinamicaTest {

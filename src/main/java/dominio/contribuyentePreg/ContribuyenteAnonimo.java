@@ -1,4 +1,4 @@
-package dominio.contribuyente;
+package dominio.contribuyentePreg;
 
 public class ContribuyenteAnonimo extends Contribuyente {
 

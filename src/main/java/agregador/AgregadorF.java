@@ -35,10 +35,8 @@ public class AgregadorF {
     for (Fuente fuente : fuentes){
       concenso.agregarHechos(leerFuente(fuente), fuente);
     }
-
     List<Hecho> hechosConsensuados = concenso.devolverHechosConcensuados();
     concenso.liberarTabla();
-
     return hechosConsensuados;
   }
 
@@ -46,7 +44,6 @@ public class AgregadorF {
     if (fuente.esExterna()){
       return buscarEnLocales(fuente.getNombre());
     }
-
     return fuente.leerHechos();
   }
 

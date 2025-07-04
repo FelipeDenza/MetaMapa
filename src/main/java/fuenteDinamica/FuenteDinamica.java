@@ -1,13 +1,11 @@
 package fuenteDinamica;
 
-import dominio.contribuyente.Contribuyente;
+import dominio.contribuyentePreg.Contribuyente;
 import java.time.LocalDateTime;
 import java.util.List;
-import dominio.Informacion.EstadoHechoDinamico;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.HechoDinamico;
-import java.util.stream.Collectors;
 
 
 public class FuenteDinamica implements Fuente {
