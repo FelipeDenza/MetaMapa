@@ -4,19 +4,29 @@ import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion;
 import dominio.Solicitud.SolicitudEliminacion;
+import jakarta.ws.rs.client.ClientBuilder;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.IntStream;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-public class FuenteMetaMapa implements Fuente {
-  private final ProveedorMetaMapa externo;
-  private final String nombre;
+import jakarta.ws.rs.client.Client;
+import jakarta.ws.rs.client.ClientBuilder;
+import jakarta.ws.rs.client.Entity;
+import jakarta.ws.rs.client.WebTarget;
+import jakarta.ws.rs.core.MediaType;
 
-  public FuenteMetaMapa(String nombre,ProveedorMetaMapa externo) {
-    this.externo = externo;
+public class FuenteMetaMapa implements Fuente {
+  private final String nombre;
+  private final String baseUrl;
+  private final Client client;
+
+  public FuenteMetaMapa(String nombre,String baseUrl) {
     this.nombre = nombre;
+    this.baseUrl = baseUrl;
+    this.client = ClientBuilder.newClient();
   }
 
   @Override
@@ -30,12 +40,19 @@ public class FuenteMetaMapa implements Fuente {
 
   @Override
   public List<Hecho> leerHechos() {
-    String jsonStr = externo.getHechos();
+    String jsonStr = client.target(baseUrl)
+                     .path("/hechos")
+                     .request(MediaType.APPLICATION_JSON)
+                     .get(String.class);
     return pasarJsonStrAListaHechos(jsonStr);
   }
 
   public List<Hecho> leerHechosDe(String handle) {
-    String jsonStr = externo.hechosPorColeccion(handle);
+    String jsonStr = client.target(baseUrl)
+                     .path("/colecciones")
+                     .path(handle)
+                     .request(MediaType.APPLICATION_JSON)
+                     .get(String.class);
     return pasarJsonStrAListaHechos(jsonStr);
   }
 
@@ -46,9 +63,10 @@ public class FuenteMetaMapa implements Fuente {
       solicitudJson.put("motivo", solicitud.getMotivo());
       solicitudJson.put("estado", solicitud.getEstado());
 
-      String json = solicitudJson.toString();
-
-      externo.crearSolicitud(json);
+      client.target(baseUrl)
+            .path("/solicitudes")
+            .request(MediaType.APPLICATION_JSON)
+            .post(Entity.json(solicitudJson.toString()));
   }
 
   private List<Hecho> pasarJsonStrAListaHechos(String jsonStr) {
@@ -65,7 +83,13 @@ public class FuenteMetaMapa implements Fuente {
   private Hecho jsonAHecho(JSONObject obj) {
     LocalDate fecha = LocalDate.parse(obj.getString("fecha"));
     Ubicacion ubicacion = new Ubicacion(obj.getInt("longitud"), obj.getInt("latitud"));
-    return new Hecho (fecha, ubicacion, obj.getString("categoria"), obj.getString("descripcion"), obj.getString("titulo"));
+    return new Hecho (
+        fecha,
+        ubicacion,
+        obj.getString("categoria"),
+        obj.getString("descripcion"),
+        obj.getString("titulo")
+    );
   }
 }
 

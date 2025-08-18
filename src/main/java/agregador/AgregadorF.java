@@ -15,9 +15,7 @@ public class AgregadorF {
   private List<Fuente> fuentesProxy = new ArrayList<>(); //agregar fuentes proxy cuando se construyen
   //private String directorioRepo = "c://";
 
-  public AgregadorF() {
-    iniciarTareaProgramada();
-  }
+  public AgregadorF() {}
 
   public static AgregadorF getInstancia() {
     return instancia;
@@ -45,10 +43,6 @@ public class AgregadorF {
       return buscarEnLocales(fuente.getNombre());
     }
     return fuente.leerHechos();
-  }
-
-  public void iniciarTareaProgramada(){
-    meterEnRepositorio();
   }
 
   public List<Hecho> buscarEnLocales(String nombreFuente){
