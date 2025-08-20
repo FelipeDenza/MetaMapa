@@ -6,6 +6,7 @@ import dominio.Informacion.Ubicacion;
 import dominio.Solicitud.SolicitudEliminacion;
 import jakarta.ws.rs.client.ClientBuilder;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -22,6 +23,7 @@ public class FuenteMetaMapa implements Fuente {
   private final String nombre;
   private final String baseUrl;
   private final Client client;
+  private List<Hecho> copiasLocales= new ArrayList<>();
 
   public FuenteMetaMapa(String nombre,String baseUrl) {
     this.nombre = nombre;
@@ -40,11 +42,15 @@ public class FuenteMetaMapa implements Fuente {
 
   @Override
   public List<Hecho> leerHechos() {
+    return copiasLocales;
+  }
+
+  public List<Hecho> actualizarHechos() {
     String jsonStr = client.target(baseUrl)
                      .path("/hechos")
                      .request(MediaType.APPLICATION_JSON)
                      .get(String.class);
-    return pasarJsonStrAListaHechos(jsonStr);
+    copiasLocales = pasarJsonStrAListaHechos(jsonStr);
   }
 
   public List<Hecho> leerHechosDe(String handle) {

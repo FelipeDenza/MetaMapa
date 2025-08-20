@@ -31,6 +31,8 @@ public class FuenteEstatica implements Fuente {
   public boolean esExterna() {
     return false;
   }
+
+  @Override
   public List<Hecho> leerHechos() {
 
     return scanner.scannear(rutaArchivo, adaptador)

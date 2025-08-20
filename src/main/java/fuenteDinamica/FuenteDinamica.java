@@ -1,5 +1,6 @@
 package fuenteDinamica;
 
+import agregador.Concenso;
 import dominio.contribuyentePreg.Contribuyente;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -30,6 +31,7 @@ public class FuenteDinamica implements Fuente {
     r.agregar(new HechoDinamico(hecho, contribuyente, fecha));
   }
 
+  @Override
   public List<Hecho> leerHechos() {
     return r.obtenerHechos();
   }

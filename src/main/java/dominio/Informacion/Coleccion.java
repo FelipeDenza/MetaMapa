@@ -12,12 +12,12 @@ public class Coleccion {
   private String handle;
   private String titulo;
   private String descripcion;
-  private List<Fuente> fuentes;
+  private Fuente fuente;
   private List<Criterio> criteriosPertenencia;
   private RepositorioSolicitudes hechosBloqueados;
   Concenso concenso;
 
-  public Coleccion(String handle, String titulo, String descripcion, List<Fuente> fuentes,
+  public Coleccion(String handle, String titulo, String descripcion, Fuente fuente,
                    List<Criterio> criterios, RepositorioSolicitudes hechosBloqueados, Concenso concenso) {
     if (criterios == null)  throw new RuntimeException("Sin lista de criterios");
     if (!handle.matches("^[a-zA-Z0-9]+$")) throw new RuntimeException("wrong handle");
@@ -25,15 +25,11 @@ public class Coleccion {
     this.handle = handle;
     this.titulo = titulo;
     this.descripcion = descripcion;
-    this.fuentes = fuentes;
+    this.fuente = fuente;
     this.criteriosPertenencia = criterios;
     this.hechosBloqueados = hechosBloqueados;
     this.concenso = concenso;
 
-  }
-
-  public void  agregarFuente(Fuente fuente){
-    fuentes.add(fuente);
   }
 
   public void cambiarConcenso(Concenso concensoNuevo){
@@ -72,11 +68,20 @@ public class Coleccion {
   }
 
   private List<Hecho> hechosCurado() {
-    return filtrarPorCriterio(AgregadorF.getInstancia().LeerDeFuentes(fuentes,concenso), criteriosPertenencia);
+    List<Hecho> hechosTotales = filtrarPorCriterio(fuente.leerHechos(), criteriosPertenencia);
+
+    concenso.setCantidadFuentesTotales(fuentesProxy.size());
+
+    for (Fuente fuente : fuentesProxy){
+      concenso.agregarHechos(leerFuente(fuente,concenso), fuente);
+    }
+    List<Hecho> hechosConsensuados = concenso.devolverHechosConcensuados();
+    concenso.liberarTabla();
+    return hechosConsensuados;
   }
 
   private List<Hecho> hechosIrrestricta() {
-    return filtrarPorCriterio(AgregadorF.getInstancia().LeerDeFuentes(fuentes,null), criteriosPertenencia);
+    return filtrarPorCriterio(fuente.leerHechos(), criteriosPertenencia);
   }
 
   public List<Hecho> obtenerHechos(boolean recorrerCurado) {

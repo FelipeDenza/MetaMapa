@@ -3,56 +3,31 @@ package agregador;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
 import java.util.stream.Collectors;
-import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
 
-public class AgregadorF {
-  private static final AgregadorF instancia = new AgregadorF();
-  private List<Hecho> copiasLocales = new ArrayList<>();
-  private List<Fuente> fuentesProxy = new ArrayList<>(); //agregar fuentes proxy cuando se construyen
-  //private String directorioRepo = "c://";
+public class AgregadorF implements Fuente{
+  private List<Fuente> fuentes = new ArrayList<>(); //agregar fuentes proxy cuando se construyen
 
   public AgregadorF() {}
 
-  public static AgregadorF getInstancia() {
-    return instancia;
-  }
+  @Override
+  public boolean esExterna() {return false;}
 
-  public List<Hecho> LeerDeFuentes(List<Fuente> fuentes,Concenso concenso){
-    if (concenso == null){
+  @Override
+  public String getNombre() {return "Agregador";}
+
+  @Override
+  public List<Hecho> leerHechos(){
       return fuentes.stream()
           .flatMap(f -> leerFuente(f).stream())
           .collect(Collectors.toList());
-    }
-
-    concenso.setCantidadFuentesTotales(fuentes.size());
-
-    for (Fuente fuente : fuentes){
-      concenso.agregarHechos(leerFuente(fuente), fuente);
-    }
-    List<Hecho> hechosConsensuados = concenso.devolverHechosConcensuados();
-    concenso.liberarTabla();
-    return hechosConsensuados;
+      //agregar si faltan mas hechos
   }
 
   private List<Hecho> leerFuente(Fuente fuente){
-    if (fuente.esExterna()){
-      return buscarEnLocales(fuente.getNombre());
-    }
     return fuente.leerHechos();
   }
-
-  public List<Hecho> buscarEnLocales(String nombreFuente){
-    return copiasLocales.stream().filter(h->h.getProvenienteDe() == nombreFuente).toList();
-  }
-
-  public void meterEnRepositorio(){
-    List<Hecho> lH = fuentesProxy.stream().map(Fuente::leerHechos).toList()
-        .stream().flatMap(Collection::stream).toList();
-    this.copiasLocales = lH;
-  }
-
 }

@@ -19,15 +19,13 @@ public class FuenteDemo implements Fuente {
   private LocalDateTime ultimaConsulta;
   private final List<Hecho> hechosCargados = new ArrayList<>();
   private AdaptadorFuenteDemo adaptador;
-  private ScheduledExecutorService scheduler;
 
-  public FuenteDemo(String nombre,String urlConexion, Conexion conexion, AdaptadorFuenteDemo adaptador) {
+  public FuenteDemo(String nombre, String urlConexion, Conexion conexion, AdaptadorFuenteDemo adaptador) {
     this.urlConexion = urlConexion;
     this.conexion = conexion;
     this.adaptador = adaptador;
     this.ultimaConsulta = null;
     this.nombre = nombre;
-    iniciarTareaPeriodica();
 
   }
 
@@ -35,21 +33,25 @@ public class FuenteDemo implements Fuente {
   public String getNombre() {
     return nombre;
   }
+
   @Override
   public boolean esExterna() {
     return true;
   }
-  public List<Hecho> leerHechos(){
+
+  @Override
+  public List<Hecho> leerHechos() {
     return hechosCargados;
   }
 
   public LocalDateTime getUltimaConsulta() {
     return ultimaConsulta;
   }
-  private void actualizarHechos() {
-    Map<String, Object> hechoAParsear =  conexion.siguienteHecho(urlConexion, ultimaConsulta); // En lugar de hacerlo en el while lo asigna afuera para primera vez
 
-    while(hechoAParsear != null){
+  private void actualizarHechos() {
+    Map<String, Object> hechoAParsear = conexion.siguienteHecho(urlConexion, ultimaConsulta); // En lugar de hacerlo en el while lo asigna afuera para primera vez
+
+    while (hechoAParsear != null) {
       Hecho nuevoHecho = adaptador.adaptar(hechoAParsear);
       hechosCargados.add(nuevoHecho);
 
@@ -60,14 +62,4 @@ public class FuenteDemo implements Fuente {
     ultimaConsulta = LocalDateTime.now();
   }
 
-  private void iniciarTareaPeriodica() {
-    if (scheduler != null && !scheduler.isShutdown()) {
-      scheduler.shutdownNow();
-    }
-
-    scheduler = Executors.newScheduledThreadPool(1);
-    Runnable tarea = this::actualizarHechos;
-
-    scheduler.scheduleAtFixedRate(tarea, 0, 60, TimeUnit.MINUTES);
-  }
 }

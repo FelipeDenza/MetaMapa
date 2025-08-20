@@ -3,8 +3,7 @@ package dominio.Informacion;
 import dominio.contribuyentePreg.Contribuyente;
 import java.time.LocalDateTime;
 
-public class HechoDinamico {
-  Hecho hecho;
+public class HechoDinamico extends Hecho{
   EstadoHechoDinamico estado;
   private LocalDateTime fecha;
   private String comentario;
@@ -12,24 +11,21 @@ public class HechoDinamico {
   private Contribuyente autor;
   private String nombreContribuyente;
 
-  public HechoDinamico(Hecho h,  String nombreContribuyente, LocalDateTime fecha){
-    this.hecho = h;
-    this.estado = EstadoHechoDinamico.AEVALUAR;
-    this.fecha = fecha;
-    this.nombreContribuyente = nombreContribuyente;
-  }
+  public HechoDinamico(
+      java.time.LocalDate fechaDelSuceso,
+      Ubicacion ubicacion,
+      String categoria,
+      String descripcion,
+      String titulo,
+      Contribuyente autor,
+      LocalDateTime fecha) {
 
-  public HechoDinamico(Hecho h,  Contribuyente autor, LocalDateTime fecha){
-    this.hecho = h;
+    super(fechaDelSuceso, ubicacion, categoria, descripcion, titulo);
     this.estado = EstadoHechoDinamico.AEVALUAR;
     this.fecha = fecha;
     this.autor = autor;
   }
- //priguntar AAAAAAAAAAAAAAAAAAAAAAA
 
-  public Hecho getHecho() {
-    return hecho;
-  }
 
   public EstadoHechoDinamico getEstado() {
     return estado;
@@ -52,27 +48,23 @@ public class HechoDinamico {
     cambiarEstado(EstadoHechoDinamico.RECHAZADO);
     this.comentario = comentarios;
   }
-/// /preguntar vvvvv
-   public void modificarHecho(Hecho hecho) {
-     if (this.estado != EstadoHechoDinamico.ANONIMO){
-       this.hecho = hecho;
-       this.estado = EstadoHechoDinamico.AEVALUAR;
-     }
-   }
+
+   @Override
   public void editarTitulo(String titulo) {
     if (puedeEditar()) {
       throw new UnsupportedOperationException("No se puede editar el solicitud");
 
     }
-    hecho.editarTitulo(titulo);
+    super.editarTitulo(titulo);
 
   }
+  @Override
   public void editarDescripcion(String descripcion) {
     if (!puedeEditar()) {
       throw new UnsupportedOperationException("No se puede editar el solicitud");
 
     }
-    hecho.editarDescripcion(descripcion);
+    super.editarDescripcion(descripcion);
 
   }
   public boolean puedeEditar() {
