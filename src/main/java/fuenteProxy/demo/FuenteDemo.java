@@ -48,7 +48,7 @@ public class FuenteDemo implements Fuente {
     return ultimaConsulta;
   }
 
-  private void actualizarHechos() {
+  public void actualizarHechos() {
     Map<String, Object> hechoAParsear = conexion.siguienteHecho(urlConexion, ultimaConsulta); // En lugar de hacerlo en el while lo asigna afuera para primera vez
 
     while (hechoAParsear != null) {

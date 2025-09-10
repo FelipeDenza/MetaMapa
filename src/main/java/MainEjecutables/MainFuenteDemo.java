@@ -1,8 +1,11 @@
 package MainEjecutables;
 
+import repositorios.RepositorioFuentes;
+
 public class MainFuenteDemo {
   public static void main(String[] args) {
-    // como hago para que el crontab afecte a todos las
-    // fuentes demos a la vez?
+    RepositorioFuentes repositorio = RepositorioFuentes.getInstance();
+
+    repositorio.getRepoDemo().forEach(f-> f.actualizarHechos());
   }
 }

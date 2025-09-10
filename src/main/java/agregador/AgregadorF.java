@@ -9,7 +9,7 @@ import java.util.List;
 
 
 public class AgregadorF implements Fuente{
-  private List<Fuente> fuentes = new ArrayList<>(); //agregar fuentes proxy cuando se construyen
+  private List<Fuente> fuentes = new ArrayList<>();
 
   public AgregadorF() {}
 

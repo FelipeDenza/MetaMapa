@@ -45,12 +45,12 @@ public class FuenteMetaMapa implements Fuente {
     return copiasLocales;
   }
 
-  public List<Hecho> actualizarHechos() {
+  public void actualizarHechos() {
     String jsonStr = client.target(baseUrl)
                      .path("/hechos")
                      .request(MediaType.APPLICATION_JSON)
                      .get(String.class);
-    copiasLocales = pasarJsonStrAListaHechos(jsonStr);
+      copiasLocales.addAll(pasarJsonStrAListaHechos(jsonStr));
   }
 
   public List<Hecho> leerHechosDe(String handle) {
