@@ -1,5 +1,6 @@
 package repositorios;
 
+import dominio.Informacion.Fuente;
 import fuenteProxy.MetaMapa.FuenteMetaMapa;
 import fuenteProxy.demo.FuenteDemo;
 import java.util.List;
@@ -9,6 +10,7 @@ public class RepositorioFuentes {
   private static RepositorioFuentes instance;
   private List<FuenteMetaMapa> repoMetaMapa = new ArrayList<>();
   private List<FuenteDemo> repoDemo = new ArrayList<>();
+  private List<Fuente> fuentes = new ArrayList<>();
 
   private RepositorioFuentes(){}
 
@@ -27,12 +29,20 @@ public class RepositorioFuentes {
     repoDemo.add(fuente);
   }
 
+  public void AgregarFuente(Fuente fuente){
+    fuentes.add(fuente);
+  }
+
   public List<FuenteMetaMapa> getRepoMetaMapa() {
     return repoMetaMapa;
   }
 
   public List<FuenteDemo> getRepoDemo() {
     return repoDemo;
+  }
+
+  public List<Fuente> getFuentes() {
+    return fuentes;
   }
 
 
