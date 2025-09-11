@@ -12,15 +12,16 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
+import javax.persistence.ManyToOne;
 import javax.persistence.Transient;
 
 @Entity
 public class FuenteDemo extends Fuente {
 
-  @Transient
+  @Transient  // ver como persistirlo
   Conexion conexion;
 
-  @Transient
+  @Column
   String urlConexion;
 
   @Column
@@ -30,7 +31,7 @@ public class FuenteDemo extends Fuente {
   @JoinTable(name= "hechos_cargados")
   private  List<Hecho> hechosCargados = new ArrayList<>();
 
-  @Transient
+  @ManyToOne
   private AdaptadorFuenteDemo adaptador;
 
   protected FuenteDemo() {} //constructor vacio para JPA

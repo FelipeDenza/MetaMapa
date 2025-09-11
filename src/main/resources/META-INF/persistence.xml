@@ -8,10 +8,17 @@
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
         <!-- entidades -->
-        <class>fuenteProxy.demo.FuenteDemo</class>
+        <class>dominio.Informacion.Fuente</class>
         <class>fuenteProxy.MetaMapa.FuenteMetaMapa</class>
+        <class>fuenteDinamica.FuenteDinamica</class>
+
+
+        <class>fuenteProxy.demo.FuenteDemo</class>
+        <class>fuenteProxy.demo.adapter.AdaptadorFuenteDemo</class>
+        <class>fuenteProxy.demo.adapter.AdaptadorSistemaExternoEjemplo</class>
 
         <class>dominio.Informacion.Hecho</class>
+        <class>dominio.Informacion.HechoDinamico</class>
 
         <properties>
             <!-- Config conexión -->

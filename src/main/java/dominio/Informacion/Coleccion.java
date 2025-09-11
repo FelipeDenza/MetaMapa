@@ -1,6 +1,6 @@
 package dominio.Informacion;
 
-import agregador.Concenso;
+//import agregador.Concenso;
 import consenso.FiltroConsenso;
 import dominio.Criterio.Criterio;
 import java.util.List;

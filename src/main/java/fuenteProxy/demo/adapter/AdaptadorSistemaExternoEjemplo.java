@@ -2,10 +2,15 @@ package fuenteProxy.demo.adapter;
 
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Map;
 
-public class AdaptadorSistemaExternoEjemplo implements  AdaptadorFuenteDemo {
+import javax.persistence.DiscriminatorValue;
+import javax.persistence.Entity;
+
+@Entity
+@DiscriminatorValue("adaptador_sistema_externo")
+public class AdaptadorSistemaExternoEjemplo extends  AdaptadorFuenteDemo {
 
   // Por cada sistema externo hay que adaptar los datos entrantes para poder convertirlos en
   // hechos
@@ -16,9 +21,9 @@ public class AdaptadorSistemaExternoEjemplo implements  AdaptadorFuenteDemo {
     String titulo = (String) datos.get("titulo");
     String descripcion = (String) datos.get("descripcion");
     String categoria = (String) datos.get("categoria");
-    double latitud = (int) datos.get("latitud");
-    double longitud = (int)datos.get("longitud");
-    LocalDate fecha = (LocalDate)(datos.get("fecha"));
+    double latitud = ((Number) datos.get("latitud")).doubleValue();
+    double longitud = ((Number) datos.get("longitud")).doubleValue();
+    LocalDateTime fecha = (LocalDateTime)(datos.get("fecha"));
 
     return new Hecho(fecha, new Ubicacion(latitud, longitud), categoria, descripcion, titulo);
   }

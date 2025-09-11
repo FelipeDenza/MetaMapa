@@ -7,11 +7,12 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.Inheritance;
 import javax.persistence.InheritanceType;
-import javax.persistence.Transient;
+import javax.persistence.ManyToMany;
+
 
 
 @Entity
-@Inheritance(strategy = InheritanceType.JOINED)
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 public abstract class Fuente {
     @Id
     @GeneratedValue
@@ -23,7 +24,7 @@ public abstract class Fuente {
     @Column
     private Boolean esExterna;
 
-    @Transient
+
     public abstract List<Hecho> leerHechos();
 
     public boolean esExterna(){ return esExterna; }

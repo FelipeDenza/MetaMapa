@@ -15,7 +15,7 @@ import javax.persistence.Transient;
 public class FuenteDinamica extends Fuente {
 
   @Transient
-  RepositorioFuenteDinamica r;
+  RepositorioFuenteDinamica r; //ver
 
   public FuenteDinamica(String nombre,RepositorioFuenteDinamica rNew) {
     this.r = rNew;

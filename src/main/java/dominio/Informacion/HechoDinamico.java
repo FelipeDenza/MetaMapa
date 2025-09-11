@@ -2,13 +2,32 @@ package dominio.Informacion;
 
 import dominio.contribuyentePreg.Contribuyente;
 import java.time.LocalDateTime;
+import javax.persistence.Column;
+import javax.persistence.Embedded;
+import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 
+@Entity
 public class HechoDinamico extends Hecho{
+
+  @Enumerated(EnumType.STRING)
   EstadoHechoDinamico estado;
+
+  @Column
   private LocalDateTime fecha;
+
+  @Column
   private String comentario;
-  private Contribuyente autor;
+
+  @Column
   private String nombreContribuyente;
+
+  @Embedded
+  private Contribuyente autor;
+
+
+  public HechoDinamico(){}
 
   public HechoDinamico(
       java.time.LocalDateTime fechaDelSuceso,

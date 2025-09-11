@@ -1,40 +1,42 @@
 package fuenteDinamica;
 
-import agregador.Concenso;
-import java.util.ArrayList;
+import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import dominio.Informacion.EstadoHechoDinamico;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.HechoDinamico;
 
 
-public class RepositorioFuenteDinamica {
-  List<HechoDinamico> hechosSubidos = new ArrayList<HechoDinamico>();
-
+public class RepositorioFuenteDinamica implements WithSimplePersistenceUnit {
+  private RepositorioFuenteDinamica() {}
 
   public void agregar(HechoDinamico hechoNuevo) {
-    hechosSubidos.add(hechoNuevo);
+    entityManager().persist(hechoNuevo);
   }
 
   public List<Hecho> obtenerHechos() {
-    return hechosSubidos.stream().
-        filter(hD->hD.getEstado()!= EstadoHechoDinamico.RECHAZADO)
-        .collect(Collectors.toList());
+    return entityManager()
+        .createQuery("from HechoDinamico h where h.estado <> :rechazado", Hecho.class)
+        .setParameter("rechazado", EstadoHechoDinamico.RECHAZADO)
+        .getResultList();
   }
 
   public List<HechoDinamico> obtenerHechosDinamico() {
-    return hechosSubidos.stream().
-        filter(hD->hD.getEstado()!= EstadoHechoDinamico.RECHAZADO)
-        .collect(Collectors.toList());
+    return entityManager()
+        .createQuery("from HechoDinamico h where h.estado <> :rechazado", HechoDinamico.class)
+        .setParameter("rechazado", EstadoHechoDinamico.RECHAZADO)
+        .getResultList();
   }
+
   public boolean estaHecho(HechoDinamico h) {
-    return hechosSubidos.contains(h);
+    return entityManager().contains(h);
   }
 
   public List<HechoDinamico> getHechosSubidos() {
-    return hechosSubidos;
+    return entityManager()
+        .createQuery("from HechoDinamico", HechoDinamico.class)
+        .getResultList();
   }
 }
 
