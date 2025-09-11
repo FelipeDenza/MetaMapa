@@ -1,9 +1,14 @@
 package dominio.Informacion;
 
+import javax.persistence.Embeddable;
+
+@Embeddable
 public class Ubicacion {
   public double longitud;
   public double latitud;
   public String pais;
+
+  protected Ubicacion() {}
 
   public Ubicacion(double longitud, double latitud) {
     this.longitud = longitud;

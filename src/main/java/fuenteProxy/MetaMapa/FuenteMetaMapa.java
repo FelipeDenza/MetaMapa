@@ -4,40 +4,41 @@ import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion;
 import dominio.Solicitud.SolicitudEliminacion;
-import jakarta.ws.rs.client.ClientBuilder;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.IntStream;
 
+import javax.persistence.ManyToMany;
+import javax.ws.rs.client.ClientBuilder;
+import javax.ws.rs.client.Client;
+import javax.ws.rs.core.MediaType;
+import java.util.stream.IntStream;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import jakarta.ws.rs.client.Client;
-import jakarta.ws.rs.client.ClientBuilder;
-import jakarta.ws.rs.client.Entity;
-import jakarta.ws.rs.client.WebTarget;
-import jakarta.ws.rs.core.MediaType;
+import javax.persistence.Entity;
+import javax.persistence.Column;
+import javax.persistence.Transient;
 
-public class FuenteMetaMapa implements Fuente {
-  private final String nombre;
-  private final String baseUrl;
-  private final Client client;
+@Entity
+public class FuenteMetaMapa extends Fuente {
+
+  @Column
+  private String baseUrl;
+
+  @Transient
+  private Client client; //ver que hacer
+
+  @ManyToMany
   private List<Hecho> copiasLocales= new ArrayList<>();
 
+  protected FuenteMetaMapa() {} //JPA nesesita un constructor vacio
+
   public FuenteMetaMapa(String nombre,String baseUrl) {
-    this.nombre = nombre;
+    this.setNombre(nombre);
     this.baseUrl = baseUrl;
     this.client = ClientBuilder.newClient();
-  }
-
-  @Override
-  public String getNombre() {
-    return nombre;
-  }
-  @Override
-  public boolean esExterna() {
-    return true;
+    this.setEsExterna(true);
   }
 
   @Override
@@ -47,33 +48,33 @@ public class FuenteMetaMapa implements Fuente {
 
   public void actualizarHechos() {
     String jsonStr = client.target(baseUrl)
-                     .path("/hechos")
-                     .request(MediaType.APPLICATION_JSON)
-                     .get(String.class);
-      copiasLocales.addAll(pasarJsonStrAListaHechos(jsonStr));
+        .path("/hechos")
+        .request(MediaType.APPLICATION_JSON)
+        .get(String.class);
+    copiasLocales.addAll(pasarJsonStrAListaHechos(jsonStr));
   }
 
   public List<Hecho> leerHechosDe(String handle) {
     String jsonStr = client.target(baseUrl)
-                     .path("/colecciones")
-                     .path(handle)
-                     .request(MediaType.APPLICATION_JSON)
-                     .get(String.class);
+        .path("/colecciones")
+        .path(handle)
+        .request(MediaType.APPLICATION_JSON)
+        .get(String.class);
     return pasarJsonStrAListaHechos(jsonStr);
   }
 
   public void subirSolicitud(SolicitudEliminacion solicitud) {
-      JSONObject solicitudJson = new JSONObject();
+    JSONObject solicitudJson = new JSONObject();
 
-      solicitudJson.put("tituloHecho", solicitud.getTituloHecho());
-      solicitudJson.put("motivo", solicitud.getMotivo());
-      solicitudJson.put("estado", solicitud.getEstado());
+    solicitudJson.put("tituloHecho", solicitud.getTituloHecho());
+    solicitudJson.put("motivo", solicitud.getMotivo());
+    solicitudJson.put("estado", solicitud.getEstado());
 
-      client.target(baseUrl)
-            .path("/solicitudes")
-            .request(MediaType.APPLICATION_JSON)
-            .post(Entity.json(solicitudJson.toString()));
-  }
+    client.target(baseUrl)
+        .path("/solicitudes")
+        .request(MediaType.APPLICATION_JSON)
+        .post(javax.ws.rs.client.Entity.json(solicitudJson.toString())); //ponemos el nombre completo de Entity
+  }                                                                       // y no importamos porque sino choca con el entity de la db
 
   private List<Hecho> pasarJsonStrAListaHechos(String jsonStr) {
     JSONArray arrayJson = new JSONArray(jsonStr);
@@ -87,7 +88,7 @@ public class FuenteMetaMapa implements Fuente {
   }
 
   private Hecho jsonAHecho(JSONObject obj) {
-    LocalDate fecha = LocalDate.parse(obj.getString("fecha"));
+    LocalDateTime fecha = LocalDateTime.parse(obj.getString("fecha"));
     Ubicacion ubicacion = new Ubicacion(obj.getInt("longitud"), obj.getInt("latitud"));
     return new Hecho (
         fecha,
@@ -98,5 +99,3 @@ public class FuenteMetaMapa implements Fuente {
     );
   }
 }
-
-

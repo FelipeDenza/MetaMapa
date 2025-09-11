@@ -43,31 +43,26 @@
       <version>20250107</version>
     </dependency>
 
-    <!-- Jakarta RESTful Web Services API -->
+    <!-- Driver MySQL -->
     <dependency>
-      <groupId>jakarta.ws.rs</groupId>
-      <artifactId>jakarta.ws.rs-api</artifactId>
-      <version>3.1.0</version>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
+      <version>8.4.0</version>
     </dependency>
 
-    <!-- Jersey Core for Jakarta RESTful Web Services -->
+    <!-- jpa-extras (para WithSimplePersistenceUnit) -->
     <dependency>
-      <groupId>org.glassfish.jersey.core</groupId>
-      <artifactId>jersey-server</artifactId>
-      <version>3.1.8</version>
+      <groupId>io.github.flbulgarelli</groupId>
+      <artifactId>jpa-extras</artifactId>
+      <version>1.0.0-rc1</version>
     </dependency>
-
     <dependency>
-      <groupId>org.glassfish.jersey.inject</groupId>
-      <artifactId>jersey-hk2</artifactId>
-      <version>3.1.8</version>
-    </dependency>
 
+      <!--  para Rest de fuente meta mapa -->
 
-    <dependency>
-      <groupId>jakarta.json</groupId>
-      <artifactId>jakarta.json-api</artifactId>
-      <version>2.0.0</version>
+      <groupId>javax.ws.rs</groupId>
+      <artifactId>javax.ws.rs-api</artifactId>
+      <version>2.1.1</version>
     </dependency>
   </dependencies>
 
@@ -161,7 +156,7 @@
   <!-- perfiles para generar los distintos .jar (para configurar distintos crontab) -->
   <profiles>
     <profile>
-      <id>main1</id>
+      <id>MainConsenso</id>
       <build>
         <plugins>
           <plugin>
@@ -171,10 +166,10 @@
             <configuration>
               <archive>
                 <manifest>
-                  <mainClass>Main</mainClass>
+                  <mainClass>MainConsenso</mainClass>
                 </manifest>
               </archive>
-              <finalName>ejercicio-main1</finalName>
+              <finalName>main1</finalName>
             </configuration>
           </plugin>
         </plugins>
@@ -182,7 +177,7 @@
     </profile>
 
     <profile>
-      <id>main2</id>
+      <id>MainRepositorioFDemo</id>
       <build>
         <plugins>
           <plugin>
@@ -192,10 +187,10 @@
             <configuration>
               <archive>
                 <manifest>
-                  <mainClass>Main2</mainClass>
+                  <mainClass>MainRepositorioFDemo</mainClass>
                 </manifest>
               </archive>
-              <finalName>ejercicio-main2</finalName>
+              <finalName>main2</finalName>
             </configuration>
           </plugin>
         </plugins>
@@ -203,7 +198,7 @@
     </profile>
 
     <profile>
-      <id>main3</id>
+      <id>MainRepositorioFMetaMapa</id>
       <build>
         <plugins>
           <plugin>
@@ -213,10 +208,10 @@
             <configuration>
               <archive>
                 <manifest>
-                  <mainClass>Main3</mainClass>
+                  <mainClass>MainRepositorioFMetaMapa</mainClass>
                 </manifest>
               </archive>
-              <finalName>ejercicio-main3</finalName>
+              <finalName>main3</finalName>
             </configuration>
           </plugin>
         </plugins>

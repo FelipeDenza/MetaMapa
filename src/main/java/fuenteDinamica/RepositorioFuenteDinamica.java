@@ -21,7 +21,6 @@ public class RepositorioFuenteDinamica {
   public List<Hecho> obtenerHechos() {
     return hechosSubidos.stream().
         filter(hD->hD.getEstado()!= EstadoHechoDinamico.RECHAZADO)
-        .map(HechoDinamico::getHecho)
         .collect(Collectors.toList());
   }
 

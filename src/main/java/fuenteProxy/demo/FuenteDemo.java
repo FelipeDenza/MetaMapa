@@ -1,6 +1,5 @@
 package fuenteProxy.demo;
 
-import agregador.AgregadorF;
 import dominio.Informacion.Fuente;
 import fuenteProxy.demo.adapter.AdaptadorFuenteDemo;
 import java.time.LocalDateTime;
@@ -8,35 +7,41 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.List;
 import dominio.Informacion.Hecho;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 
-public class FuenteDemo implements Fuente {
-  private String nombre;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.JoinTable;
+import javax.persistence.ManyToMany;
+import javax.persistence.Transient;
+
+@Entity
+public class FuenteDemo extends Fuente {
+
+  @Transient
   Conexion conexion;
+
+  @Transient
   String urlConexion;
+
+  @Column
   private LocalDateTime ultimaConsulta;
-  private final List<Hecho> hechosCargados = new ArrayList<>();
+
+  @ManyToMany
+  @JoinTable(name= "hechos_cargados")
+  private  List<Hecho> hechosCargados = new ArrayList<>();
+
+  @Transient
   private AdaptadorFuenteDemo adaptador;
+
+  protected FuenteDemo() {} //constructor vacio para JPA
 
   public FuenteDemo(String nombre, String urlConexion, Conexion conexion, AdaptadorFuenteDemo adaptador) {
     this.urlConexion = urlConexion;
     this.conexion = conexion;
     this.adaptador = adaptador;
     this.ultimaConsulta = null;
-    this.nombre = nombre;
-
-  }
-
-  @Override
-  public String getNombre() {
-    return nombre;
-  }
-
-  @Override
-  public boolean esExterna() {
-    return true;
+    this.setNombre(nombre);
+    this.setEsExterna(true);
   }
 
   @Override

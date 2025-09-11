@@ -7,12 +7,11 @@ public class HechoDinamico extends Hecho{
   EstadoHechoDinamico estado;
   private LocalDateTime fecha;
   private String comentario;
-  //PREGUNTAR VVV
   private Contribuyente autor;
   private String nombreContribuyente;
 
   public HechoDinamico(
-      java.time.LocalDate fechaDelSuceso,
+      java.time.LocalDateTime fechaDelSuceso,
       Ubicacion ubicacion,
       String categoria,
       String descripcion,

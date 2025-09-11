@@ -1,11 +1,10 @@
 package dominio.Informacion;
 
-import agregador.AgregadorF;
 import agregador.Concenso;
+import consenso.FiltroConsenso;
 import dominio.Criterio.Criterio;
-import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
+import repositorios.RepositorioConsensuados;
 import repositorios.RepositorioSolicitudes;
 
 public class Coleccion {
@@ -15,10 +14,10 @@ public class Coleccion {
   private Fuente fuente;
   private List<Criterio> criteriosPertenencia;
   private RepositorioSolicitudes hechosBloqueados;
-  Concenso concenso;
+  FiltroConsenso consenso;
 
   public Coleccion(String handle, String titulo, String descripcion, Fuente fuente,
-                   List<Criterio> criterios, RepositorioSolicitudes hechosBloqueados, Concenso concenso) {
+                   List<Criterio> criterios, RepositorioSolicitudes hechosBloqueados, FiltroConsenso consenso) {
     if (criterios == null)  throw new RuntimeException("Sin lista de criterios");
     if (!handle.matches("^[a-zA-Z0-9]+$")) throw new RuntimeException("wrong handle");
 
@@ -28,12 +27,11 @@ public class Coleccion {
     this.fuente = fuente;
     this.criteriosPertenencia = criterios;
     this.hechosBloqueados = hechosBloqueados;
-    this.concenso = concenso;
-
+    this.consenso = consenso;
   }
 
-  public void cambiarConcenso(Concenso concensoNuevo){
-    this.concenso=concensoNuevo;
+  public void cambiarConcenso(FiltroConsenso concensoNuevo){
+    this.consenso = concensoNuevo;
   }
 
   public String getHandle() {
@@ -48,8 +46,8 @@ public class Coleccion {
     return this.descripcion;
   }
 
-  public Concenso getConcenso() {
-    return concenso;
+  public FiltroConsenso getConsenso() {
+    return consenso;
   }
 
   private List<Hecho> filtrarPorCriterio(List<Hecho> listaHechos, List<Criterio> criterios) {
@@ -68,16 +66,8 @@ public class Coleccion {
   }
 
   private List<Hecho> hechosCurado() {
-    List<Hecho> hechosTotales = filtrarPorCriterio(fuente.leerHechos(), criteriosPertenencia);
-
-    concenso.setCantidadFuentesTotales(fuentesProxy.size());
-
-    for (Fuente fuente : fuentesProxy){
-      concenso.agregarHechos(leerFuente(fuente,concenso), fuente);
-    }
-    List<Hecho> hechosConsensuados = concenso.devolverHechosConcensuados();
-    concenso.liberarTabla();
-    return hechosConsensuados;
+    RepositorioConsensuados repositorio = new RepositorioConsensuados();
+    return consenso.devolverHechosConsensuados(fuente, repositorio);
   }
 
   private List<Hecho> hechosIrrestricta() {

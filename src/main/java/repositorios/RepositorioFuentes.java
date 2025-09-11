@@ -3,12 +3,10 @@ package repositorios;
 import fuenteProxy.MetaMapa.FuenteMetaMapa;
 import fuenteProxy.demo.FuenteDemo;
 import java.util.List;
-import java.util.ArrayList;
+import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 
-public class RepositorioFuentes {
+public class RepositorioFuentes implements WithSimplePersistenceUnit {
   private static RepositorioFuentes instance;
-  private List<FuenteMetaMapa> repoMetaMapa = new ArrayList<>();
-  private List<FuenteDemo> repoDemo = new ArrayList<>();
 
   private RepositorioFuentes(){}
 
@@ -20,20 +18,23 @@ public class RepositorioFuentes {
   }
 
   public void AgregarMetaMapa(FuenteMetaMapa fuente){
-    repoMetaMapa.add(fuente);
+    entityManager().persist(fuente);
   }
 
   public void AgregarDemo(FuenteDemo fuente){
-    repoDemo.add(fuente);
+    entityManager().persist(fuente);
   }
 
-  public List<FuenteMetaMapa> getRepoMetaMapa() {
-    return repoMetaMapa;
+  public List<FuenteMetaMapa> getFuentesMetaMapa() {
+    return entityManager()
+        .createQuery("from FuenteMetaMapa", FuenteMetaMapa.class)
+        .getResultList();
   }
 
-  public List<FuenteDemo> getRepoDemo() {
-    return repoDemo;
+  public List<FuenteDemo> getFuentesDemo() {
+    return entityManager()
+        .createQuery("from FuenteDemo", FuenteDemo.class)
+        .getResultList();
   }
-
 
 }

@@ -1,6 +1,5 @@
 package fuenteDinamica;
 
-import agregador.Concenso;
 import dominio.contribuyentePreg.Contribuyente;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -8,48 +7,48 @@ import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.HechoDinamico;
 
+import javax.persistence.Entity;
+import javax.persistence.Column;
+import javax.persistence.Transient;
 
-public class FuenteDinamica implements Fuente {
-  private String nombre;
+@Entity
+public class FuenteDinamica extends Fuente {
+
+  @Transient
   RepositorioFuenteDinamica r;
 
   public FuenteDinamica(String nombre,RepositorioFuenteDinamica rNew) {
     this.r = rNew;
-    this.nombre = nombre;
+    this.setNombre(nombre);
+    this.setEsExterna(false);
   }
 
-  @Override
-  public String getNombre() {
-    return nombre;
-  }
-  @Override
-  public boolean esExterna() {
-    return false;
-  }
-
-  public void crearHecho(Hecho hecho, Contribuyente contribuyente, LocalDateTime fecha) {
-    r.agregar(new HechoDinamico(hecho, contribuyente, fecha));
-  }
+  protected FuenteDinamica() {} // para JPA
 
   @Override
   public List<Hecho> leerHechos() {
     return r.obtenerHechos();
   }
 
+  @Override
+  public boolean esExterna() {
+    return false;
+  }
+
+  public void crearHecho(Hecho hecho, Contribuyente contribuyente, LocalDateTime fecha) {
+    r.agregar(new HechoDinamico(
+        hecho.getFechaDelSuceso(),
+        hecho.getUbicacion(),
+        hecho.getCategoria(),
+        hecho.getDescripcion(),
+        hecho.getTitulo(),
+        contribuyente,
+        fecha
+    ));
+  }
+
   public List<HechoDinamico> leerHechosDinamicos() {
     return r.obtenerHechosDinamico();
   }
-
-//  public void modificarHechoDinamico(Hecho aModificar,Hecho modificado){
-//    //esto es recontra rebuscado se puede agrupar repositorio y fuente para no tener que hacer estas cosas
-//    //todo
-//    r.getHechosSubidos().stream().filter(hD->hD.getEstado()== EstadoHechoDinamico.AMODIFICAR)
-//        .forEach(hD-> {
-//          if (hD.getHecho() == aModificar) hD.modificarHecho(modificado);
-//        });
-//  }
-//
-
-
 
 }

@@ -2,23 +2,51 @@ package dominio.Informacion;
 
 import dominio.Informacion.Ubicacion;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import javax.persistence.Column;
+import javax.persistence.Embeddable;
+import javax.persistence.Embedded;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
 
+@Entity
 public class Hecho {
 
+  @Id
+  @GeneratedValue
+  private Long id;
+
+  @Column
   private String titulo;
+
+  @Column
   private String descripcion;
-  private String categoria;
-  private Ubicacion ubicacion;
-  private LocalDate fechaDelSuceso;
-  private LocalDate fechaDeCarga; //fecha que se creo el hecho
+
+  @Column
   private String provenienteDe;
 
+  @Column
   private String nombreContribuyente;
 
-  public Hecho(LocalDate fecha, Ubicacion ubicacion,
+  @Column
+  private String categoria;
+
+  @Column
+  private LocalDateTime fechaDelSuceso;
+
+  @Column
+  private LocalDateTime fechaDeCarga; //fecha que se creo el hecho
+
+  @Embedded
+  private Ubicacion ubicacion;
+
+  protected Hecho() {}
+
+  public Hecho(LocalDateTime fecha, Ubicacion ubicacion,
                String categoria, String descripcion, String titulo) {
 
     this.fechaDelSuceso = fecha;
@@ -82,11 +110,11 @@ public class Hecho {
     return provenienteDe;
   }
 
-  public LocalDate getFechaDeCarga() {
+  public LocalDateTime getFechaDeCarga() {
     return fechaDeCarga;
   }
 
-  public LocalDate getFechaDelSuceso() {
+  public LocalDateTime getFechaDelSuceso() {
     return fechaDelSuceso;
   }
 

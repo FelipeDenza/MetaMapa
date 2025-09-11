@@ -5,19 +5,16 @@ import dominio.Informacion.Hecho;
 import java.util.stream.Collectors;
 import java.util.ArrayList;
 import java.util.Collection;
+
 import java.util.List;
 
 
-public class AgregadorF implements Fuente{
+public class AgregadorF extends Fuente{
   private List<Fuente> fuentes = new ArrayList<>();
-
-  public AgregadorF() {}
-
-  @Override
-  public boolean esExterna() {return false;}
-
-  @Override
-  public String getNombre() {return "Agregador";}
+  public AgregadorF() {
+    this.setNombre("Agregador");
+    this.setEsExterna(false);
+  }
 
   @Override
   public List<Hecho> leerHechos(){
