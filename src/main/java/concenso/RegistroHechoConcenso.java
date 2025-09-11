@@ -1,4 +1,4 @@
-package agregador.concensos;
+package concenso;
 
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
@@ -8,6 +8,7 @@ import java.util.List;
 public class RegistroHechoConcenso {
   private final Hecho hecho;
   private final List<Fuente> mismosAtributos = new ArrayList<>();
+  private List<AlgoritmoConcenso> algoritmos = new ArrayList<>();
 
   RegistroHechoConcenso(Hecho hecho, Fuente primeraFuente) {
     this.hecho = hecho;
@@ -39,4 +40,8 @@ public class RegistroHechoConcenso {
   public boolean tieneFuenteDistintaA(List<Fuente> fuentesAComparar) {
     return mismosAtributos.stream().anyMatch(f -> !fuentesAComparar.contains(f));
   }
+
+  public List<AlgoritmoConcenso> getAlgoritmos() { return algoritmos; }
+
+  public void setAlgoritmos(List<AlgoritmoConcenso> algoritmos) { this.algoritmos = algoritmos; }
 }

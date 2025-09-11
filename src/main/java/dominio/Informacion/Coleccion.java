@@ -73,7 +73,7 @@ public class Coleccion {
     concenso.setCantidadFuentesTotales(fuentesProxy.size());
 
     for (Fuente fuente : fuentesProxy){
-      concenso.agregarHechos(leerFuente(fuente,concenso), fuente);
+      concenso.agregarFuente(leerFuente(fuente,concenso), fuente);
     }
     List<Hecho> hechosConsensuados = concenso.devolverHechosConcensuados();
     concenso.liberarTabla();

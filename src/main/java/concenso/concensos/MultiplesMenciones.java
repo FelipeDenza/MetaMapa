@@ -1,11 +1,13 @@
-package agregador.concensos;
+package concenso.concensos;
 
+import concenso.AlgoritmoConcenso;
+import concenso.RegistroHechoConcenso;
 import java.util.List;
 
-public class MultiplesMenciones extends ConcensoPadre {
+public class MultiplesMenciones implements AlgoritmoConcenso {
 
   @Override
-  protected boolean esConcensuado(RegistroHechoConcenso registro, List<RegistroHechoConcenso> listaRegistros){
+  public boolean esConcensuado(concenso.RegistroHechoConcenso registro, List<RegistroHechoConcenso> listaRegistros, int fuentesTotales) {
     int cantidadSeRepiteElMismoHecho = registro.cantidadHechosIguales();
     boolean hayMismoTituloEnOtraFuente = listaRegistros.stream().anyMatch(otroReg -> otroReg.tieneFuenteDistintaA(registro.getFuentes()));
 
