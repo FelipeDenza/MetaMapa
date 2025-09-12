@@ -31,15 +31,12 @@ public class FuenteMetaMapa extends Fuente {
   @Column
   private String baseUrl;
 
-  @Transient
-  private Client client; //ver que hacer
 
   public FuenteMetaMapa() {}
 
   public FuenteMetaMapa(String nombre,String baseUrl) {
     this.setNombre(nombre);
     this.baseUrl = baseUrl;
-    this.client = ClientBuilder.newClient();
     this.setEsExterna(true);
   }
 
@@ -49,7 +46,7 @@ public class FuenteMetaMapa extends Fuente {
     return cache.retornarCacheMetaMapa();
   }
 
-  public void actualizarHechos() {
+  public void actualizarHechos(Client client) {
     CacheProxy cache = CacheProxy.getInstance();
 
     String jsonStr = client.target(baseUrl)
@@ -59,7 +56,7 @@ public class FuenteMetaMapa extends Fuente {
     cache.retornarCacheMetaMapa().addAll(pasarJsonStrAListaHechos(jsonStr));
   }
 
-  public List<Hecho> leerHechosDe(String handle) {
+  public List<Hecho> leerHechosDe(String handle, Client client) {
     String jsonStr = client.target(baseUrl)
         .path("/colecciones")
         .path(handle)
@@ -68,7 +65,7 @@ public class FuenteMetaMapa extends Fuente {
     return pasarJsonStrAListaHechos(jsonStr);
   }
 
-  public void subirSolicitud(SolicitudEliminacion solicitud) {
+  public void subirSolicitud(SolicitudEliminacion solicitud, Client client) {
     JSONObject solicitudJson = new JSONObject();
 
     solicitudJson.put("tituloHecho", solicitud.getTituloHecho());
