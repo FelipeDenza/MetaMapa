@@ -4,6 +4,7 @@ import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion;
 import dominio.Solicitud.SolicitudEliminacion;
+import fuenteProxy.CacheProxy;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,9 +34,6 @@ public class FuenteMetaMapa extends Fuente {
   @Transient
   private Client client; //ver que hacer
 
-  @Transient
-  private List<Hecho> copiasLocales= new ArrayList<>();
-
   public FuenteMetaMapa() {}
 
   public FuenteMetaMapa(String nombre,String baseUrl) {
@@ -47,15 +45,18 @@ public class FuenteMetaMapa extends Fuente {
 
   @Override
   public List<Hecho> leerHechos() {
-    return copiasLocales;
+    CacheProxy cache = CacheProxy.getInstance();
+    return cache.retornarCacheMetaMapa();
   }
 
   public void actualizarHechos() {
+    CacheProxy cache = CacheProxy.getInstance();
+
     String jsonStr = client.target(baseUrl)
         .path("/hechos")
         .request(MediaType.APPLICATION_JSON)
         .get(String.class);
-    copiasLocales.addAll(pasarJsonStrAListaHechos(jsonStr));
+    cache.retornarCacheMetaMapa().addAll(pasarJsonStrAListaHechos(jsonStr));
   }
 
   public List<Hecho> leerHechosDe(String handle) {

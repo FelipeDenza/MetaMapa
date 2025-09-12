@@ -2,10 +2,24 @@ package fuenteProxy.demo;
 
 import java.time.LocalDateTime;
 import java.util.Map;
+import javax.persistence.ElementCollection;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.Inheritance;
+import javax.persistence.InheritanceType;
 
-public interface Conexion {
+
+@Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+public abstract class  Conexion {
+
+  @Id
+  @GeneratedValue
+  private long id;
+
   //localdate puede ser null
   //asumimos que empieza en el primer hecho
   //asumimos que respeta el orden de nuestros hechos
-  Map<String, Object> siguienteHecho(String url, LocalDateTime fechaUltimaConsulta );
+  public abstract Map<String, Object> siguienteHecho(String url, LocalDateTime fechaUltimaConsulta );
 }

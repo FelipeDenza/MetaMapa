@@ -4,8 +4,10 @@ import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion;
 import java.time.LocalDateTime;
 import java.util.Map;
+import javax.persistence.Entity;
 
-public class AdaptadorSistemaExternoEjemplo implements  AdaptadorFuenteDemo {
+@Entity
+public class AdaptadorSistemaExternoEjemplo extends  AdaptadorFuenteDemo {
 
   // Por cada sistema externo hay que adaptar los datos entrantes para poder convertirlos en
   // hechos
