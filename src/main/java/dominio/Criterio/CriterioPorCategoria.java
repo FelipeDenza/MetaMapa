@@ -2,8 +2,14 @@ package dominio.Criterio;
 
 
 import dominio.Informacion.Hecho;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.MapKeyClass;
 
-public class CriterioPorCategoria implements Criterio {
+@Entity
+public class CriterioPorCategoria extends Criterio {
+
+    @Column
     private String categoria;
 
     public CriterioPorCategoria(String categoria) {

@@ -4,7 +4,7 @@ import fuenteEstatica.utils.FechaParser;
 import fuenteEstatica.utils.Validador;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
@@ -37,7 +37,7 @@ public class AdaptadorMuertesViales implements AdaptadorCsv {
       double lat = Double.parseDouble(latStr.trim());
       double lon = Double.parseDouble(lonStr.trim());
 
-      LocalDate fecha = FechaParser.parsear(fechaStr.trim());
+      LocalDateTime fecha = FechaParser.parsear(fechaStr.trim());
       return new Hecho(fecha, new Ubicacion(lon, lat), categoria, descripcion, titulo);
 
     } catch (Exception e) {

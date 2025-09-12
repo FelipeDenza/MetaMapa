@@ -1,9 +1,29 @@
 package dominio.Solicitud;
 
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+
+@Entity
 public class SolicitudEliminacion {
-    private String tituloHecho;
-    private String motivo;
-    private EstadoSolicitud estado;
+
+  @Id
+  @GeneratedValue
+  private Long id;
+
+  @Column
+  private String tituloHecho;
+
+  @Column
+  private String motivo;
+
+  @Enumerated(EnumType.STRING)
+  private EstadoSolicitud estado;
+
+  public SolicitudEliminacion() {}
 
   public SolicitudEliminacion(String tituloHecho, String motivo, DetectorDeSpam detectorDeSpam) {
         this.tituloHecho = tituloHecho;

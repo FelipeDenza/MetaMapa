@@ -5,6 +5,7 @@ import fuenteEstatica.utils.Validador;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Map;
 
 public class AdaptarStandard implements AdaptadorCsv {
@@ -26,7 +27,7 @@ public class AdaptarStandard implements AdaptadorCsv {
       String titulo = fila.getOrDefault("titulo", "Sin título");
       String descripcion = fila.getOrDefault("descripcion", "");
       String categoria = fila.getOrDefault("categoria", "Otro");
-      LocalDate fecha = FechaParser.parsear(fechaStr.trim());
+      LocalDateTime fecha = FechaParser.parsear(fechaStr.trim());
       return new Hecho(fecha, new Ubicacion(lat, lon), categoria, descripcion, titulo);
     } catch (Exception e) {
       throw new RuntimeException("Error adaptando fila estándar: " + fila, e);

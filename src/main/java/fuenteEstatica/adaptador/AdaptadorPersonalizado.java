@@ -5,6 +5,7 @@ import fuenteEstatica.utils.Validador;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Map;
 
 public class AdaptadorPersonalizado implements AdaptadorCsv {
@@ -65,7 +66,7 @@ public class AdaptadorPersonalizado implements AdaptadorCsv {
 
       double lat = Validador.parsearDoubleSeguro(latStr);
       double lon = Validador.parsearDoubleSeguro(lonStr);
-      LocalDate fecha = FechaParser.parsear(fechaStr);
+      LocalDateTime fecha = FechaParser.parsear(fechaStr);
 
       return new Hecho(fecha, new Ubicacion(lat, lon), categoria, descripcion, titulo);
 

@@ -7,9 +7,13 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 import java.util.List;
+import javax.persistence.Entity;
+import javax.persistence.ManyToMany;
 
-
+@Entity
 public class AgregadorF extends Fuente{
+
+  @ManyToMany
   private List<Fuente> fuentes = new ArrayList<>();
   public AgregadorF() {
     this.setNombre("Agregador");

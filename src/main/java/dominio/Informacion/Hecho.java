@@ -13,35 +13,22 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 
-@Entity
 public class Hecho {
 
-  @Id
-  @GeneratedValue
-  private Long id;
-
-  @Column
   private String titulo;
 
-  @Column
   private String descripcion;
 
-  @Column
   private String provenienteDe;
 
-  @Column
   private String nombreContribuyente;
 
-  @Column
   private String categoria;
 
-  @Column
   private LocalDateTime fechaDelSuceso;
 
-  @Column
   private LocalDateTime fechaDeCarga; //fecha que se creo el hecho
 
-  @Embedded
   private Ubicacion ubicacion;
 
   protected Hecho() {}

@@ -3,13 +3,19 @@ package dominio.Informacion;
 import dominio.contribuyentePreg.Contribuyente;
 import java.time.LocalDateTime;
 import javax.persistence.Column;
-import javax.persistence.Embedded;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.ManyToOne;
 
 @Entity
 public class HechoDinamico extends Hecho{
+
+  @Id
+  @GeneratedValue
+  private Long id;
 
   @Enumerated(EnumType.STRING)
   EstadoHechoDinamico estado;
@@ -23,7 +29,7 @@ public class HechoDinamico extends Hecho{
   @Column
   private String nombreContribuyente;
 
-  @Embedded
+  @ManyToOne
   private Contribuyente autor;
 
 
@@ -67,7 +73,7 @@ public class HechoDinamico extends Hecho{
     this.comentario = comentarios;
   }
 
-   @Override
+  @Override
   public void editarTitulo(String titulo) {
     if (puedeEditar()) {
       throw new UnsupportedOperationException("No se puede editar el solicitud");

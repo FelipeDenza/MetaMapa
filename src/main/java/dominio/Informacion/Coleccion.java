@@ -1,23 +1,48 @@
 package dominio.Informacion;
 
-//import agregador.Concenso;
 import consenso.FiltroConsenso;
 import dominio.Criterio.Criterio;
 import java.util.List;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.ManyToMany;
+import javax.persistence.ManyToOne;
+import javax.persistence.Transient;
 import repositorios.RepositorioConsensuados;
 import repositorios.RepositorioSolicitudes;
 
+
+@Entity
 public class Coleccion {
+
+  @Id
+  @GeneratedValue
+  private Long id;
+
+  @Column
   private String handle;
+
+  @Column
   private String titulo;
+
+  @Column
   private String descripcion;
+
+  @ManyToOne
   private Fuente fuente;
+
+  @ManyToMany
   private List<Criterio> criteriosPertenencia;
-  private RepositorioSolicitudes hechosBloqueados;
-  FiltroConsenso consenso;
+
+  @Transient
+  private FiltroConsenso consenso;
+
+  public Coleccion() {}
 
   public Coleccion(String handle, String titulo, String descripcion, Fuente fuente,
-                   List<Criterio> criterios, RepositorioSolicitudes hechosBloqueados, FiltroConsenso consenso) {
+                   List<Criterio> criterios, FiltroConsenso consenso) {
     if (criterios == null)  throw new RuntimeException("Sin lista de criterios");
     if (!handle.matches("^[a-zA-Z0-9]+$")) throw new RuntimeException("wrong handle");
 
@@ -26,7 +51,6 @@ public class Coleccion {
     this.descripcion = descripcion;
     this.fuente = fuente;
     this.criteriosPertenencia = criterios;
-    this.hechosBloqueados = hechosBloqueados;
     this.consenso = consenso;
   }
 
@@ -76,6 +100,7 @@ public class Coleccion {
 
   public List<Hecho> obtenerHechos(boolean recorrerCurado) {
     List<Hecho> hechos;
+    RepositorioSolicitudes repoSolicitudes = RepositorioSolicitudes.getInstance();
 
     if(recorrerCurado) {
       hechos = hechosCurado();
@@ -83,9 +108,9 @@ public class Coleccion {
       hechos = hechosIrrestricta();
     }
 
-    if(hechosBloqueados == null) return hechos;
+    if(repoSolicitudes == null) return hechos;
 
-    List<String> bloqueados = hechosBloqueados.getTitulosBloqueados();
+    List<String> bloqueados = repoSolicitudes.getTitulosBloqueados();
     return filtrarBloqueados(hechos, bloqueados);
   }
 

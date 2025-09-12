@@ -12,13 +12,18 @@
         <class>fuenteProxy.MetaMapa.FuenteMetaMapa</class>
         <class>fuenteDinamica.FuenteDinamica</class>
 
-
         <class>fuenteProxy.demo.FuenteDemo</class>
         <class>fuenteProxy.demo.adapter.AdaptadorFuenteDemo</class>
         <class>fuenteProxy.demo.adapter.AdaptadorSistemaExternoEjemplo</class>
 
         <class>dominio.Informacion.Hecho</class>
         <class>dominio.Informacion.HechoDinamico</class>
+
+        <class>dominio.Solicitud.SolicitudEliminacion</class>
+        <class>dominio.Informacion.Coleccion</class>
+        <class>dominio.Criterio.Criterio</class>
+        <class>dominio.Criterio.CriterioPorCategoria</class>
+        <class>dominio.Criterio.CriterioPorFecha</class>
 
         <properties>
             <!-- Config conexión -->

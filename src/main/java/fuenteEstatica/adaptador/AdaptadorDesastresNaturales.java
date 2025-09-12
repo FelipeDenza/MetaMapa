@@ -3,6 +3,7 @@ package fuenteEstatica.adaptador;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
@@ -27,7 +28,7 @@ public class AdaptadorDesastresNaturales implements AdaptadorCsv {
       String diaStr = fila.getOrDefault("start day", "").trim();
 
       Ubicacion ubicacion;
-      LocalDate fecha;
+      LocalDateTime fecha;
 
       if (latStr.isBlank() || lonStr.isBlank()) {
         ubicacion = new Ubicacion(0, 0); // se podria poner el pais y sacalo por ahi
@@ -43,7 +44,7 @@ public class AdaptadorDesastresNaturales implements AdaptadorCsv {
         int anio = Integer.parseInt(anioStr);
         int mes = mesStr.isBlank() ? 1 : Integer.parseInt(mesStr);
         int dia = diaStr.isBlank() ? 1 : Integer.parseInt(diaStr);
-        fecha = LocalDate.of(anio, mes, dia);
+        fecha = LocalDateTime.of(anio, mes, dia, 0, 0);
       }
 
       String tipo = fila.getOrDefault("disaster type", "Tipo no especificado").trim();

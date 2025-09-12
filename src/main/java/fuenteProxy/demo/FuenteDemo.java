@@ -7,34 +7,28 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.List;
 import dominio.Informacion.Hecho;
-
-import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.persistence.JoinTable;
-import javax.persistence.ManyToMany;
-import javax.persistence.ManyToOne;
 import javax.persistence.Transient;
 
 @Entity
 public class FuenteDemo extends Fuente {
 
-  @Transient  // ver como persistirlo
+  @Transient
   Conexion conexion;
 
-  @Column
+  @Transient
   String urlConexion;
 
-  @Column
+  @Transient
   private LocalDateTime ultimaConsulta;
 
-  @ManyToMany
-  @JoinTable(name= "hechos_cargados")
+  @Transient
   private  List<Hecho> hechosCargados = new ArrayList<>();
 
-  @ManyToOne
+  @Transient
   private AdaptadorFuenteDemo adaptador;
 
-  protected FuenteDemo() {} //constructor vacio para JPA
+  public FuenteDemo() {}
 
   public FuenteDemo(String nombre, String urlConexion, Conexion conexion, AdaptadorFuenteDemo adaptador) {
     this.urlConexion = urlConexion;

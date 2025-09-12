@@ -41,6 +41,7 @@ public class RegistroHechoConsenso {
     return mismosAtributos.stream().anyMatch(f -> !fuentesAComparar.contains(f));
   }
 
+
   public List<AlgoritmoConsenso> getAlgoritmos() { return algoritmos; }
 
   public void setAlgoritmos(List<AlgoritmoConsenso> algoritmos) { this.algoritmos = algoritmos; }

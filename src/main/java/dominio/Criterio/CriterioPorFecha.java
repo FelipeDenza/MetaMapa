@@ -1,21 +1,30 @@
 package dominio.Criterio;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import dominio.Informacion.Hecho;
+import javax.persistence.Column;
+import javax.persistence.Entity;
 
-public class CriterioPorFecha implements Criterio {
-    private LocalDate desde;
-    private LocalDate hasta;
+@Entity
+public class CriterioPorFecha extends Criterio {
 
-    public CriterioPorFecha(LocalDate desde, LocalDate hasta) {
+    @Column
+    private LocalDateTime desde;
+
+    @Column
+    private LocalDateTime hasta;
+
+    public CriterioPorFecha() {}
+
+    public CriterioPorFecha(LocalDateTime desde, LocalDateTime hasta) {
         this.desde = desde;
         this.hasta = hasta;
     }
 
     @Override
     public boolean aplica(Hecho hecho) {
-        LocalDate fecha = hecho.getFechaDelSuceso();
+        LocalDateTime fecha = hecho.getFechaDelSuceso();
         return (fecha.isEqual(desde) || fecha.isAfter(desde)) &&
                (fecha.isEqual(hasta) || fecha.isBefore(hasta));
     }

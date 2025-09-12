@@ -8,7 +8,11 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.persistence.ManyToMany;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.Transient;
 import javax.ws.rs.client.ClientBuilder;
 import javax.ws.rs.client.Client;
 import javax.ws.rs.core.MediaType;
@@ -16,12 +20,12 @@ import java.util.stream.IntStream;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import javax.persistence.Entity;
-import javax.persistence.Column;
-import javax.persistence.Transient;
-
 @Entity
 public class FuenteMetaMapa extends Fuente {
+
+  @Id
+  @GeneratedValue
+  private Long id;
 
   @Column
   private String baseUrl;
@@ -29,10 +33,10 @@ public class FuenteMetaMapa extends Fuente {
   @Transient
   private Client client; //ver que hacer
 
-  @ManyToMany
+  @Transient
   private List<Hecho> copiasLocales= new ArrayList<>();
 
-  protected FuenteMetaMapa() {} //JPA nesesita un constructor vacio
+  public FuenteMetaMapa() {}
 
   public FuenteMetaMapa(String nombre,String baseUrl) {
     this.setNombre(nombre);
