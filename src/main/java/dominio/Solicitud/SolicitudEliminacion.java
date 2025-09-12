@@ -20,10 +20,15 @@ public class SolicitudEliminacion {
   @Column
   private String motivo;
 
+  @Column
+  private boolean esSpam= false;
+
   @Enumerated(EnumType.STRING)
   private EstadoSolicitud estado;
 
-  public SolicitudEliminacion() {}
+  public SolicitudEliminacion() {this.esSpam = true;}
+
+  public void esSpam(){}
 
   public SolicitudEliminacion(String tituloHecho, String motivo, DetectorDeSpam detectorDeSpam) {
         this.tituloHecho = tituloHecho;
@@ -63,4 +68,6 @@ public class SolicitudEliminacion {
     public String getTituloHecho() { return tituloHecho; }
 
     public String getMotivo() { return motivo; }
+
+
 }

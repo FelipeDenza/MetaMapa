@@ -1,20 +1,16 @@
 package fuenteProxy.MetaMapa;
 
+
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion;
 import dominio.Solicitud.SolicitudEliminacion;
 import fuenteProxy.CacheProxy;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.Transient;
-import javax.ws.rs.client.ClientBuilder;
 import javax.ws.rs.client.Client;
 import javax.ws.rs.core.MediaType;
 import java.util.stream.IntStream;
@@ -24,14 +20,13 @@ import org.json.JSONObject;
 @Entity
 public class FuenteMetaMapa extends Fuente {
 
-  @Id
-  @GeneratedValue
-  private Long id;
-
+  @Column
+  public String baseUrl;
 
   public FuenteMetaMapa() {}
 
   public FuenteMetaMapa(String nombre,String baseUrl) {
+    this.baseUrl = baseUrl;
     this.setNombre(nombre);
     this.setEsExterna(true);
   }
@@ -42,7 +37,7 @@ public class FuenteMetaMapa extends Fuente {
     return cache.retornarCacheMetaMapa();
   }
 
-  public void actualizarHechos(Client client, String baseUrl) {
+  public void actualizarHechos(Client client) {
     CacheProxy cache = CacheProxy.getInstance();
 
     String jsonStr = client.target(baseUrl)
@@ -52,7 +47,7 @@ public class FuenteMetaMapa extends Fuente {
     cache.retornarCacheMetaMapa().addAll(pasarJsonStrAListaHechos(jsonStr));
   }
 
-  public List<Hecho> leerHechosDe(Client client, String baseUrl, String handle) {
+  public List<Hecho> leerHechosDe(Client client, String handle) {
     String jsonStr = client.target(baseUrl)
         .path("/colecciones")
         .path(handle)
@@ -61,7 +56,7 @@ public class FuenteMetaMapa extends Fuente {
     return pasarJsonStrAListaHechos(jsonStr);
   }
 
-  public void subirSolicitud(Client client, String baseUrl, SolicitudEliminacion solicitud) {
+  public void subirSolicitud(Client client, SolicitudEliminacion solicitud) {
     JSONObject solicitudJson = new JSONObject();
 
     solicitudJson.put("tituloHecho", solicitud.getTituloHecho());

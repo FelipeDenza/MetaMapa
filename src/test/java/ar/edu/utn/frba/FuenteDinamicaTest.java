@@ -7,7 +7,6 @@ import dominio.Informacion.Ubicacion;
 import dominio.Informacion.Hecho;
 import dominio.contribuyentePreg.ContribuyenteAnonimo;
 import dominio.contribuyentePreg.ContribuyenteIdentificado;
-import fuenteDinamica.RepositorioFuenteDinamica;
 import fuenteDinamica.FuenteDinamica;
 import java.time.LocalDate;
 import java.time.LocalDateTime;

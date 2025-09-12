@@ -1,11 +1,22 @@
 package dominio.contribuyentePreg;
 
 import java.time.LocalDateTime;
+import javax.persistence.Column;
+import javax.persistence.Entity;
 
+@Entity
 public class ContribuyenteIdentificado extends Contribuyente {
-  private final String nombre;
-  private final Integer edad;
-  private final LocalDateTime fechaAlta;
+
+  @Column
+  private String nombre;
+
+  @Column
+  private Integer edad;
+
+  @Column
+  private LocalDateTime fechaAlta;
+
+  public ContribuyenteIdentificado(){}
 
   public ContribuyenteIdentificado(String nombre, Integer edad) {
     this.nombre = nombre;

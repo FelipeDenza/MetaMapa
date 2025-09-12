@@ -11,7 +11,7 @@ import javax.persistence.Id;
 import javax.persistence.ManyToOne;
 
 @Entity
-public class HechoDinamico extends Hecho{
+public class HechoDinamico extends Hecho {
 
   @Id
   @GeneratedValue
@@ -21,7 +21,10 @@ public class HechoDinamico extends Hecho{
   EstadoHechoDinamico estado;
 
   @Column
-  private LocalDateTime fecha;
+  private String categoria;
+
+  @Column
+  private LocalDateTime fechaDelSuceso;
 
   @Column
   private String comentario;
@@ -46,7 +49,7 @@ public class HechoDinamico extends Hecho{
 
     super(fechaDelSuceso, ubicacion, categoria, descripcion, titulo);
     this.estado = EstadoHechoDinamico.AEVALUAR;
-    this.fecha = fecha;
+    this.fechaDelSuceso = fecha;
     this.autor = autor;
   }
 
@@ -94,8 +97,9 @@ public class HechoDinamico extends Hecho{
   public boolean puedeEditar() {
 
     return !autor.puedeEditar() &&
-        fecha.plusDays(7).isAfter(LocalDateTime.now()) &&
+        fechaDelSuceso.plusDays(7).isAfter(LocalDateTime.now()) &&
         (estado == EstadoHechoDinamico.AEVALUAR || estado == EstadoHechoDinamico.AMODIFICAR);
   }
+
 
 }

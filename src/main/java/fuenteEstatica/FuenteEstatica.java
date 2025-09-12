@@ -2,6 +2,8 @@ package fuenteEstatica;
 
 import dominio.Informacion.Fuente;
 import fuenteEstatica.adaptador.AdaptadorCsv;
+import fuenteEstatica.adaptador.AdaptadorFactory;
+import fuenteEstatica.adaptador.TipoFuenteEstatica;
 import fuenteEstatica.utils.ScannerCSV;
 import dominio.Informacion.Hecho;
 
@@ -9,6 +11,8 @@ import java.util.List;
 import java.util.Objects;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.Transient;
@@ -16,23 +20,17 @@ import javax.persistence.Transient;
 @Entity
 public class FuenteEstatica extends Fuente {
 
-  @Id
-  @GeneratedValue
-  private Long id;
-
   @Column
-  private final String rutaArchivo;
+  private String rutaArchivo;
 
-  @Transient
-  private final AdaptadorCsv adaptador;
+  @Enumerated(EnumType.STRING)
+  private TipoFuenteEstatica tipoFuenteEstatica;
 
-  @Transient
-  private final ScannerCSV scanner;
+  public FuenteEstatica() {}
 
-  public FuenteEstatica(String nombre,String rutaArchivo, AdaptadorCsv adaptador) {
+  public FuenteEstatica(String nombre,String rutaArchivo, TipoFuenteEstatica tipoFuenteEstatica) {
     this.rutaArchivo = rutaArchivo;
-    this.adaptador = adaptador;
-    this.scanner = new ScannerCSV();
+    this.tipoFuenteEstatica = tipoFuenteEstatica;
     this.setNombre(nombre);
     this.setEsExterna(false);
   }
@@ -40,10 +38,15 @@ public class FuenteEstatica extends Fuente {
   @Override
   public List<Hecho> leerHechos() {
 
+    AdaptadorCsv adaptador = AdaptadorFactory.crear(tipoFuenteEstatica);
+
+    ScannerCSV scanner = new ScannerCSV();
+
     return scanner.scannear(rutaArchivo, adaptador)
         .stream()
         .filter(Objects::nonNull)
         .toList();
   }
+
 }
 

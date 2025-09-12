@@ -14,9 +14,6 @@ import java.util.Map;
 
 
 public class ScannerCSV {
-
-  public ScannerCSV() {}
-
   public List<Hecho> scannear(String rutaArchivo, AdaptadorCsv adaptador) {
     List<Hecho> hechos = new ArrayList<>();
 

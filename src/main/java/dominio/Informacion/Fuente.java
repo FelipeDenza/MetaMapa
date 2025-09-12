@@ -1,5 +1,6 @@
 package dominio.Informacion;
 
+import fuenteEstatica.adaptador.AdaptadorCsv;
 import java.util.List;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -8,6 +9,7 @@ import javax.persistence.Id;
 import javax.persistence.Inheritance;
 import javax.persistence.InheritanceType;
 import javax.persistence.ManyToMany;
+
 
 
 
@@ -24,6 +26,8 @@ public abstract class Fuente {
     @Column
     private Boolean esExterna;
 
+    @Column
+    private String url;
 
     public abstract List<Hecho> leerHechos();
 

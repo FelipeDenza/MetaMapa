@@ -2,23 +2,22 @@ package fuenteDinamica;
 
 import dominio.contribuyentePreg.Contribuyente;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.HechoDinamico;
 
 import javax.persistence.Entity;
-import javax.persistence.Column;
-import javax.persistence.Transient;
+import javax.persistence.ManyToMany;
 
 @Entity
 public class FuenteDinamica extends Fuente {
 
-  @Transient
-  RepositorioFuenteDinamica r; //ver
+  @ManyToMany
+  private List<HechoDinamico> hechosDinamicosLocales = new ArrayList<>();
 
-  public FuenteDinamica(String nombre,RepositorioFuenteDinamica rNew) {
-    this.r = rNew;
+  public FuenteDinamica(String nombre) {
     this.setNombre(nombre);
     this.setEsExterna(false);
   }
@@ -27,7 +26,21 @@ public class FuenteDinamica extends Fuente {
 
   @Override
   public List<Hecho> leerHechos() {
-    return r.obtenerHechos();
+    List<Hecho> hechos = new ArrayList<>();
+    for (HechoDinamico h : hechosDinamicosLocales) {
+      Hecho comun = new Hecho(
+          h.getFechaDelSuceso(),
+          h.getUbicacion(),
+          h.getCategoria(),
+          h.getDescripcion(),
+          h.getTitulo()
+      );
+      hechos.add(comun);
+    }
+    return hechos;}
+
+  public List<HechoDinamico> leerHechosDinamicos() {
+    return hechosDinamicosLocales;
   }
 
   @Override
@@ -36,7 +49,7 @@ public class FuenteDinamica extends Fuente {
   }
 
   public void crearHecho(Hecho hecho, Contribuyente contribuyente, LocalDateTime fecha) {
-    r.agregar(new HechoDinamico(
+    new HechoDinamico(
         hecho.getFechaDelSuceso(),
         hecho.getUbicacion(),
         hecho.getCategoria(),
@@ -44,11 +57,7 @@ public class FuenteDinamica extends Fuente {
         hecho.getTitulo(),
         contribuyente,
         fecha
-    ));
-  }
-
-  public List<HechoDinamico> leerHechosDinamicos() {
-    return r.obtenerHechosDinamico();
+    );
   }
 
 }
