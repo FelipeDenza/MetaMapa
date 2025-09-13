@@ -1,17 +1,9 @@
 package dominio.Informacion;
 
-import dominio.Informacion.Ubicacion;
-import java.time.LocalDate;
+import dominio.Informacion.Ubicacion.Ubicacion;
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.stream.Collectors;
-
-import javax.persistence.Column;
-import javax.persistence.Embeddable;
-import javax.persistence.Embedded;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
 
 public class Hecho {
 
@@ -31,7 +23,8 @@ public class Hecho {
 
   private Ubicacion ubicacion;
 
-  protected Hecho() {}
+  protected Hecho() {
+  }
 
   public Hecho(LocalDateTime fecha, Ubicacion ubicacion,
                String categoria, String descripcion, String titulo) {
@@ -46,7 +39,7 @@ public class Hecho {
   private String normalizar(String texto) {
     if (texto == null) return null;
     return texto.chars()
-        .mapToObj(c -> (c >= 32 && c <= 126 && "áéíóúÁÉÍÓÚñÑüÜ".indexOf(c) == -1) ? String.valueOf((char)c) : "x")
+        .mapToObj(c -> (c >= 32 && c <= 126 && "áéíóúÁÉÍÓÚñÑüÜ".indexOf(c) == -1) ? String.valueOf((char) c) : "x")
         .collect(Collectors.joining());
   }
 

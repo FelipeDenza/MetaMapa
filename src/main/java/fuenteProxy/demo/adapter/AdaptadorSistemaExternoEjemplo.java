@@ -1,7 +1,7 @@
 package fuenteProxy.demo.adapter;
 
 import dominio.Informacion.Hecho;
-import dominio.Informacion.Ubicacion;
+import dominio.Informacion.Ubicacion.Ubicacion;
 import java.time.LocalDateTime;
 import java.util.Map;
 import javax.persistence.Entity;

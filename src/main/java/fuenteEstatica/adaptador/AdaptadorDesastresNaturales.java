@@ -1,8 +1,7 @@
 package fuenteEstatica.adaptador;
 
 import dominio.Informacion.Hecho;
-import dominio.Informacion.Ubicacion;
-import java.time.LocalDate;
+import dominio.Informacion.Ubicacion.Ubicacion;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;

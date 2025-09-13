@@ -1,4 +1,5 @@
 package dominio.Criterio;
+
 import dominio.Informacion.Hecho;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -9,14 +10,15 @@ import javax.persistence.InheritanceType;
 
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-public abstract class  Criterio{
+public abstract class Criterio {
 
-    @Id
-    @GeneratedValue
-    private Long id;
+  @Id
+  @GeneratedValue
+  private Long id;
 
-    public Criterio(){}
+  public Criterio() {
+  }
 
-    public abstract boolean aplica(Hecho hecho);
+  public abstract boolean aplica(Hecho hecho);
 }
 

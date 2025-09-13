@@ -3,7 +3,7 @@ package fuenteProxy.MetaMapa;
 
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
-import dominio.Informacion.Ubicacion;
+import dominio.Informacion.Ubicacion.Ubicacion;
 import dominio.Solicitud.SolicitudEliminacion;
 import fuenteProxy.CacheProxy;
 import java.time.LocalDateTime;

@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import dominio.Informacion.Hecho;
-import dominio.Informacion.Ubicacion;
 import java.util.Map;
 
 
@@ -26,7 +25,7 @@ public class ScannerCSV {
           datos.put(headers[i].trim().toLowerCase(), fila[i].trim());
         }
         Hecho hechoACargar = adaptador.adaptar(datos);
-        if(hechoACargar != null) {
+        if (hechoACargar != null) {
           hechos.add(hechoACargar);
         }
       }
@@ -38,18 +37,14 @@ public class ScannerCSV {
   }
 
 
-
-
-
-  private FileReader abrirArchivo(String pathCsv){
+  private FileReader abrirArchivo(String pathCsv) {
     try {
       FileReader file = new FileReader(pathCsv);
       return file;
-    }catch (FileNotFoundException fileNotFoundException){
-      throw new RuntimeException("Error al abrir el archivo "+ fileNotFoundException.getMessage());
+    } catch (FileNotFoundException fileNotFoundException) {
+      throw new RuntimeException("Error al abrir el archivo " + fileNotFoundException.getMessage());
     }
   }
-
 
 
 //  public List<HechoDto> scannear(String rutaArchivo) {

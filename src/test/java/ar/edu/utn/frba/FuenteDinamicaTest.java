@@ -3,7 +3,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import dominio.Informacion.HechoDinamico;
-import dominio.Informacion.Ubicacion;
+import dominio.Informacion.Ubicacion.Ubicacion;
 import dominio.Informacion.Hecho;
 import dominio.contribuyentePreg.ContribuyenteAnonimo;
 import dominio.contribuyentePreg.ContribuyenteIdentificado;

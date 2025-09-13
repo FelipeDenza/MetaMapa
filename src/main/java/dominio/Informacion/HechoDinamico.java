@@ -1,5 +1,7 @@
 package dominio.Informacion;
 
+import dominio.Informacion.Ubicacion.Provincias;
+import dominio.Informacion.Ubicacion.Ubicacion;
 import dominio.contribuyentePreg.Contribuyente;
 import java.time.LocalDateTime;
 import javax.persistence.Column;
@@ -34,6 +36,10 @@ public class HechoDinamico extends Hecho {
 
   @ManyToOne
   private Contribuyente autor;
+
+  @Enumerated(EnumType.STRING)
+  private Provincias provincia;
+  
 
 
   public HechoDinamico(){}

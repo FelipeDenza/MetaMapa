@@ -5,7 +5,7 @@ import dominio.Criterio.CriterioPorCategoria;
 import dominio.Criterio.CriterioPorFecha;
 import dominio.Informacion.Coleccion;
 import dominio.Informacion.Hecho;
-import dominio.Informacion.Ubicacion;
+import dominio.Informacion.Ubicacion.Ubicacion;
 
 
 import dominio.Informacion.Fuente;

@@ -3,7 +3,7 @@ package agregador;
 import dominio.Informacion.Coleccion;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
-import dominio.Informacion.Ubicacion;
+import dominio.Informacion.Ubicacion.Ubicacion;
 import dominio.Solicitud.DetectorDeSpam;
 import dominio.Solicitud.EstadoSolicitud;
 import dominio.Solicitud.SolicitudEliminacion;

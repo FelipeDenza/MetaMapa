@@ -8,7 +8,7 @@ import fuenteProxy.demo.Conexion;
 import fuenteProxy.demo.FuenteDemo;
 import fuenteProxy.demo.adapter.AdaptadorSistemaExternoEjemplo;
 import dominio.Informacion.Hecho;
-import dominio.Informacion.Ubicacion;
+import dominio.Informacion.Ubicacion.Ubicacion;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;

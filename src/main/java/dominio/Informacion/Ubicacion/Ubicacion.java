@@ -1,4 +1,4 @@
-package dominio.Informacion;
+package dominio.Informacion.Ubicacion;
 
 import javax.persistence.Embeddable;
 

@@ -3,7 +3,7 @@ package fuenteEstatica.adaptador;
 import fuenteEstatica.utils.FechaParser;
 import fuenteEstatica.utils.Validador;
 import dominio.Informacion.Hecho;
-import dominio.Informacion.Ubicacion;
+import dominio.Informacion.Ubicacion.Ubicacion;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
