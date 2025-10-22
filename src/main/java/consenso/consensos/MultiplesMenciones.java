@@ -1,6 +1,5 @@
 package consenso.consensos;
 
-import consenso.AlgoritmoConsenso;
 import consenso.FiltroConsenso;
 import consenso.RegistroHechoConsenso;
 import dominio.Informacion.Fuente;
@@ -9,7 +8,7 @@ import java.util.List;
 import repositorios.RepositorioConsensuados;
 
 
-public class MultiplesMenciones implements AlgoritmoConsenso, FiltroConsenso {
+public class MultiplesMenciones extends FiltroConsenso {
 
   @Override
   public boolean esConsensuado(RegistroHechoConsenso registro, List<RegistroHechoConsenso> listaRegistros, int fuentesTotales) {

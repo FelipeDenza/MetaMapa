@@ -15,20 +15,6 @@ import org.junit.jupiter.api.Test;
 
 public class FuenteDinamicaTest {
 
-  // === REQUERIMIENTO 1 - SEGUNDA ENTREGA ===
-//  @Test
-//  public void sepuedeCrearunHechoEnFuenteDinamica() {
-//    RepositorioFuenteDinamica repo = new RepositorioFuenteDinamica();
-//    FuenteDinamica fuente = new FuenteDinamica(repo);
-//
-//    Hecho hecho = new Hecho(LocalDate.of(2025, 5, 1), new Ubicacion(123,123), "Cat", "Big cat", "CATT");
-//    fuente.crearHecho(hecho);
-//
-//    List<Hecho> hechosDeFuenteDinamica = fuente.leerHechos();
-//
-//    Assertions.assertEquals(List.of(hecho),hechosDeFuenteDinamica);
-//  }
-
   @Test
   public void testFuenteDinamicaAnonimo() {
     ContribuyenteAnonimo anonimo = new ContribuyenteAnonimo();
@@ -36,16 +22,17 @@ public class FuenteDinamicaTest {
     Ubicacion ubicacion = new Ubicacion(-27.3627, -55.9008);
 
     Hecho hecho = new Hecho(
-        LocalDate.of(2005, 1, 1),
+        LocalDateTime.of(2005, 1, 1,0,0),
         ubicacion,
         "Incendio forestal",
         "Se detectó un foco de incendio cerca del parque",
         "Incendio en Misiones"
     );
-    RepositorioFuenteDinamica repo = new RepositorioFuenteDinamica();
-    FuenteDinamica fuente = new FuenteDinamica("fuenteDinamica", repo);
+    FuenteDinamica fuente = new FuenteDinamica("fuenteDinamica");
     LocalDateTime fecha  = LocalDateTime.now();
-    fuente.crearHecho(hecho, anonimo, fecha);
+    HechoDinamico hd =  fuente.crearHecho(hecho, anonimo, fecha);
+    fuente.addHechosDinamicos(hd);
+
 
 
 
@@ -59,17 +46,17 @@ public class FuenteDinamicaTest {
     Ubicacion ubicacion = new Ubicacion(-27.3627, -55.9008);
 
     Hecho hecho = new Hecho(
-        LocalDate.of(2005, 1, 1),
+        LocalDateTime.of(2005, 1, 1,0,0),
         ubicacion,
         "Incendio forestal",
         "Se detectó un foco de incendio cerca del parque",
         "Incendio en Misiones"
     );
 
-    RepositorioFuenteDinamica repo = new RepositorioFuenteDinamica();
-    FuenteDinamica fuente = new FuenteDinamica("fuenteDinamica",repo);
+    FuenteDinamica fuente = new FuenteDinamica("fuenteDinamica");
     LocalDateTime fecha  = LocalDateTime.now();
-    fuente.crearHecho(hecho, anonimo, fecha);
+    HechoDinamico hd =  fuente.crearHecho(hecho, anonimo, fecha);
+    fuente.addHechosDinamicos(hd);
 
     List<HechoDinamico> hechoDinamicos = fuente.leerHechosDinamicos();
 
@@ -90,18 +77,18 @@ public class FuenteDinamicaTest {
     Ubicacion ubicacion = new Ubicacion(-27.3627, -55.9008);
 
     Hecho hecho = new Hecho(
-        LocalDate.of(2005, 1, 1),
+        LocalDateTime.of(2005, 1, 1,0,0),
         ubicacion,
         "Incendio forestal",
         "Se detectó un foco de incendio cerca del parque",
         "Incendio en Misiones"
     );
 
-    RepositorioFuenteDinamica repo = new RepositorioFuenteDinamica();
-    FuenteDinamica fuente = new FuenteDinamica("fuenteDinamica",repo);
+    FuenteDinamica fuente = new FuenteDinamica("fuenteDinamica");
     LocalDateTime fecha  =LocalDateTime.now().minusDays(10);;
-    fuente.crearHecho(hecho, identificado, fecha);
+    HechoDinamico hd = fuente.crearHecho(hecho, identificado, fecha);
 
+    fuente.addHechosDinamicos(hd);
 
     List<HechoDinamico> hechoDinamicos = fuente.leerHechosDinamicos();
 
@@ -109,7 +96,7 @@ public class FuenteDinamicaTest {
 
 
     hechoDinamico.editarTitulo("Nuevo título");
-    assertEquals("Nuevo título", hechoDinamico.getHecho().getTitulo());
+    assertEquals("Nuevo título", hechoDinamico.getTitulo());
 
 
   }

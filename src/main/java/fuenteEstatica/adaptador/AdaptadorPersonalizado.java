@@ -4,6 +4,7 @@ import fuenteEstatica.utils.FechaParser;
 import fuenteEstatica.utils.Validador;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion.Ubicacion;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Map;
 
@@ -65,9 +66,10 @@ public class AdaptadorPersonalizado implements AdaptadorCsv {
 
       double lat = Validador.parsearDoubleSeguro(latStr);
       double lon = Validador.parsearDoubleSeguro(lonStr);
-      LocalDateTime fecha = FechaParser.parsear(fechaStr);
+      LocalDate fecha = FechaParser.parsear(fechaStr.trim());
 
-      return new Hecho(fecha, new Ubicacion(lat, lon), categoria, descripcion, titulo);
+      LocalDateTime fechaHecho = fecha.atStartOfDay();
+      return new Hecho(fechaHecho, new Ubicacion(lat, lon), categoria, descripcion, titulo);
 
     } catch (Exception e) {
       System.out.println("Error adaptando fila: " + fila);

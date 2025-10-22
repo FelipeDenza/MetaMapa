@@ -48,8 +48,12 @@ public class FuenteDinamica extends Fuente {
     return false;
   }
 
-  public void crearHecho(Hecho hecho, Contribuyente contribuyente, LocalDateTime fecha) {
-    new HechoDinamico(
+  public void addHechosDinamicos(HechoDinamico h) {
+    hechosDinamicosLocales.add(h);
+  }
+
+  public HechoDinamico crearHecho(Hecho hecho, Contribuyente contribuyente, LocalDateTime fecha) {
+   return new HechoDinamico(
         hecho.getFechaDelSuceso(),
         hecho.getUbicacion(),
         hecho.getCategoria(),
@@ -58,6 +62,8 @@ public class FuenteDinamica extends Fuente {
         contribuyente,
         fecha
     );
+
+
   }
 
 }

@@ -9,7 +9,6 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
-import javax.persistence.Transient;
 import repositorios.RepositorioConsensuados;
 import repositorios.RepositorioSolicitudes;
 
@@ -36,14 +35,14 @@ public class Coleccion {
   @ManyToMany
   private List<Criterio> criteriosPertenencia;
 
-  @Transient
+  @ManyToOne
   private FiltroConsenso consenso;
 
   public Coleccion() {}
 
-  public Coleccion(String handle, String titulo, String descripcion, Fuente fuente,
-                   List<Criterio> criterios, FiltroConsenso consenso) {
-    if (criterios == null)  throw new RuntimeException("Sin lista de criterios");
+  public void crear(String handle, String titulo, String descripcion, Fuente fuente,
+                    List<Criterio> criterios, FiltroConsenso consenso) {
+    if (criterios == null) throw new RuntimeException("Sin lista de criterios");
     if (!handle.matches("^[a-zA-Z0-9]+$")) throw new RuntimeException("wrong handle");
 
     this.handle = handle;
@@ -94,6 +93,8 @@ public class Coleccion {
     return consenso.devolverHechosConsensuados(fuente, repositorio);
   }
 
+
+
   private List<Hecho> hechosIrrestricta() {
     return filtrarPorCriterio(fuente.leerHechos(), criteriosPertenencia);
   }
@@ -111,7 +112,8 @@ public class Coleccion {
     if(repoSolicitudes == null) return hechos;
 
     List<String> bloqueados = repoSolicitudes.getTitulosBloqueados();
-    return filtrarBloqueados(hechos, bloqueados);
+
+    return filtrarPorCriterio( filtrarBloqueados(hechos, bloqueados), this.criteriosPertenencia);
   }
 
   public List<Hecho> obtenerHechosConFiltro(boolean recorrerCurado, List<Criterio> filtros) {

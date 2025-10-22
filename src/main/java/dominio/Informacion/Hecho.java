@@ -4,23 +4,22 @@ import dominio.Informacion.Ubicacion.Ubicacion;
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import javax.persistence.*;
 
+@MappedSuperclass
 public class Hecho {
 
+  @Column
   private String titulo;
-
+  @Column
   private String descripcion;
-
-  private String provenienteDe;
-
-  private String nombreContribuyente;
-
+  @Column
   private String categoria;
-
+  @Column
   private LocalDateTime fechaDelSuceso;
-
+  @Column
   private LocalDateTime fechaDeCarga; //fecha que se creo el hecho
-
+  @Column
   private Ubicacion ubicacion;
 
   protected Hecho() {
@@ -80,14 +79,6 @@ public class Hecho {
 
   public String getTitulo() {
     return titulo;
-  }
-
-  public String getNombreContribuyente() {
-    return nombreContribuyente;
-  }
-
-  public String getProvenienteDe() {
-    return provenienteDe;
   }
 
   public LocalDateTime getFechaDeCarga() {

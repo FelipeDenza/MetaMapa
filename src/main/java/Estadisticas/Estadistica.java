@@ -3,6 +3,7 @@ package Estadisticas;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import javax.persistence.Column;
+import javax.persistence.DiscriminatorColumn;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
@@ -11,6 +12,7 @@ import javax.persistence.InheritanceType;
 
 @Entity
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+@DiscriminatorColumn(name = "tipoEstadistica")
 public abstract class Estadistica {
   @Id
   @GeneratedValue

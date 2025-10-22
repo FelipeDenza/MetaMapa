@@ -8,7 +8,7 @@ import java.util.List;
 public class RegistroHechoConsenso {
   private final Hecho hecho;
   private final List<Fuente> mismosAtributos = new ArrayList<>();
-  private List<AlgoritmoConsenso> algoritmos = new ArrayList<>();
+  private List<FiltroConsenso> algoritmos = new ArrayList<>();
 
   RegistroHechoConsenso(Hecho hecho, Fuente primeraFuente) {
     this.hecho = hecho;
@@ -42,7 +42,7 @@ public class RegistroHechoConsenso {
   }
 
 
-  public List<AlgoritmoConsenso> getAlgoritmos() { return algoritmos; }
+  public List<FiltroConsenso> getAlgoritmos() { return algoritmos; }
 
-  public void setAlgoritmos(List<AlgoritmoConsenso> algoritmos) { this.algoritmos = algoritmos; }
+  public void setAlgoritmos(List<FiltroConsenso> algoritmos) { this.algoritmos = algoritmos; }
 }

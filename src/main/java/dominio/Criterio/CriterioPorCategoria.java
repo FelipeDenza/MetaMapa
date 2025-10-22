@@ -12,6 +12,8 @@ public class CriterioPorCategoria extends Criterio {
     @Column
     private String categoria;
 
+    public CriterioPorCategoria() {}
+
     public CriterioPorCategoria(String categoria) {
         this.categoria = categoria;
     }

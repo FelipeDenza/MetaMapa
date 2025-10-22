@@ -1,5 +1,7 @@
 package agregador;
 
+import consenso.FiltroConsenso;
+import consenso.RegistroHechoConsenso;
 import dominio.Informacion.Coleccion;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
@@ -9,12 +11,15 @@ import dominio.Solicitud.EstadoSolicitud;
 import dominio.Solicitud.SolicitudEliminacion;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import repositorios.RepositorioConsensuados;
 import repositorios.RepositorioSolicitudes;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import testDB.MainTest;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -23,9 +28,10 @@ import static org.mockito.Mockito.*;
 public class SolicitudesTest {
 
   private DetectorDeSpam detectorDeSpam;
-
   @BeforeEach
-  void initDetectorDeSpam() {
+  void setup() throws Exception {
+    MainTest.clearDatabase();
+    MainTest.setupDatabase();
     detectorDeSpam = mock(DetectorDeSpam.class);
   }
 
@@ -66,26 +72,27 @@ public class SolicitudesTest {
 
   @Test
   public void losHechosBloqueadosNoSeMuestran() {
-    RepositorioSolicitudes repositorioSolicitudes = new RepositorioSolicitudes();
+    RepositorioSolicitudes repositorioSolicitudes = RepositorioSolicitudes.getInstance();
     Fuente fuenteMock = new StubFuente();
 
     SolicitudEliminacion solicitud = new SolicitudEliminacion("Muerte en Neuquén, identificador: 13075", "Muy falso", null);
     solicitud.aceptar();
     repositorioSolicitudes.agregar(solicitud);
 
-    Coleccion coleccion = new Coleccion(
+    Coleccion coleccion = new Coleccion();
+    coleccion.crear(
         "w2343242",
         "Colección de prueba",
         "Prueba con bloqueos",
-        List.of(fuenteMock),
+        fuenteMock,
         List.of(),
-        repositorioSolicitudes,
         new StubConcenso()
     );
 
+
     assertFalse(repositorioSolicitudes.getTitulosBloqueados().isEmpty(), "No se bloqueo ningun hecho");
     assertFalse(
-        coleccion.obtenerHechos(true).stream()
+        coleccion.obtenerHechos(false).stream()
             .anyMatch(hecho -> "Muerte en Neuquén, identificador: 13075".equals(hecho.getTitulo())),
         "El hecho bloqueado aún está presente en la colección"
     );
@@ -116,17 +123,17 @@ public class SolicitudesTest {
     Assertions.assertEquals(EstadoSolicitud.PENDIENTE, solicitud.getEstado());
   }
 
-  public static class StubFuente implements Fuente {
+  public static class StubFuente extends Fuente {
     @Override
     public List<Hecho> leerHechos() {
       List<Hecho> hechos = new ArrayList<>();
-      hechos.add(new Hecho(LocalDate.of(2017, 1, 5), new Ubicacion(-68.0, -39.0), "Colisión vehículo-vehículo", "Persona involucrada: Imputado idRegistro 13483", "Muerte en Neuquén, identificador: 13075"));
-      hechos.add(new Hecho(LocalDate.of(2017, 1, 5), new Ubicacion(-68.0, -39.0), "Colisión vehículo-vehículo", "Persona involucrada: Víctima idRegistro 16629", "Muerte en Neuquén, identificador: 13075"));
-      hechos.add(new Hecho(LocalDate.of(2017, 1, 27), new Ubicacion(-68.0, -39.0), "Colisión vehículo-vehículo", "Persona involucrada: Imputado idRegistro 13484", "Muerte en Neuquén, identificador: 13076"));
-      hechos.add(new Hecho(LocalDate.of(2017, 1, 27), new Ubicacion(-68.0, -39.0), "Colisión vehículo-vehículo", "Persona involucrada: Imputado idRegistro 13485", "Muerte en Neuquén, identificador: 13076"));
-      hechos.add(new Hecho(LocalDate.of(2017, 1, 27), new Ubicacion(-68.0, -39.0), "Colisión vehículo-vehículo", "Persona involucrada: Víctima idRegistro 16630", "Muerte en Neuquén, identificador: 13076"));
-      hechos.add(new Hecho(LocalDate.of(2017, 1, 20), new Ubicacion(-69.0, -39.0), "Vuelco-Despistes", "Persona involucrada: Imputado idRegistro 13486", "Muerte en Neuquén, identificador: 13077"));
-      hechos.add(new Hecho(LocalDate.of(2017, 1, 20), new Ubicacion(-69.0, -39.0), "Vuelco-Despistes", "Persona involucrada: Víctima idRegistro 16631", "Muerte en Neuquén, identificador: 13077"));
+      hechos.add(new Hecho(LocalDateTime.of(2017, 1, 5,0,0), new Ubicacion(-68.0, -39.0), "Colisión vehículo-vehículo", "Persona involucrada: Imputado idRegistro 13483", "Muerte en Neuquén, identificador: 13075"));
+      hechos.add(new Hecho(LocalDateTime.of(2017, 1, 5,0,0), new Ubicacion(-68.0, -39.0), "Colisión vehículo-vehículo", "Persona involucrada: Víctima idRegistro 16629", "Muerte en Neuquén, identificador: 13075"));
+      hechos.add(new Hecho(LocalDateTime.of(2017, 1, 27,0,0), new Ubicacion(-68.0, -39.0), "Colisión vehículo-vehículo", "Persona involucrada: Imputado idRegistro 13484", "Muerte en Neuquén, identificador: 13076"));
+      hechos.add(new Hecho(LocalDateTime.of(2017, 1, 27,0,0), new Ubicacion(-68.0, -39.0), "Colisión vehículo-vehículo", "Persona involucrada: Imputado idRegistro 13485", "Muerte en Neuquén, identificador: 13076"));
+      hechos.add(new Hecho(LocalDateTime.of(2017, 1, 27,0,0), new Ubicacion(-68.0, -39.0), "Colisión vehículo-vehículo", "Persona involucrada: Víctima idRegistro 16630", "Muerte en Neuquén, identificador: 13076"));
+      hechos.add(new Hecho(LocalDateTime.of(2017, 1, 20,0,0), new Ubicacion(-69.0, -39.0), "Vuelco-Despistes", "Persona involucrada: Imputado idRegistro 13486", "Muerte en Neuquén, identificador: 13077"));
+      hechos.add(new Hecho(LocalDateTime.of(2017, 1, 20,0,0), new Ubicacion(-69.0, -39.0), "Vuelco-Despistes", "Persona involucrada: Víctima idRegistro 16631", "Muerte en Neuquén, identificador: 13077"));
       return hechos;
     }
 
@@ -141,37 +148,33 @@ public class SolicitudesTest {
     }
   }
 
-  public static class StubConcenso implements Concenso {
+  public class StubConcenso extends FiltroConsenso {
 
-    @Override
-    public void setCantidadFuentesTotales(int cantidadFuentesTotales) {
-      // No hace nada, es un stub
+    public StubConcenso() {}
+    public  boolean esConsensuado(RegistroHechoConsenso registro, List<RegistroHechoConsenso> listaRegistros, int fuentesTotales){
+      return true;
     }
 
-    @Override
-    public void agregarHechos(List<Hecho> hechos, Fuente fuente) {
-      // No hace nada, es un stub
-    }
-
-    @Override
     public void liberarTabla() {
       // No hace nada, es un stub
     }
 
+
     @Override
-    public List<Hecho> devolverHechosConcensuados() {
+    public  List<Hecho> devolverHechosConsensuados(Fuente fuente, RepositorioConsensuados repo){
       // Para test: simplemente devolver todos los hechos como si estuvieran consensuados
       return List.of(
-          new Hecho(LocalDate.of(2025, 1, 15), new Ubicacion(-10, -10), "Incendio", "Incendio en bosque", "Fuego 1"),
-          new Hecho(LocalDate.of(2025, 5, 5), new Ubicacion(-20, -20), "Incendio", "Otro incendio", "Fuego 2"),
-          new Hecho(LocalDate.of(2024, 3, 10), new Ubicacion(-30, -30), "Incendio", "Año anterior", "Fuego 3"),
-          new Hecho(LocalDate.of(2025, 6, 1), new Ubicacion(-40, -40), "Inundación", "Otra categoría", "Agua")
+          new Hecho(LocalDateTime.of(2025, 1, 15,0,0), new Ubicacion(-10, -10), "Incendio", "Incendio en bosque", "Fuego 1"),
+          new Hecho(LocalDateTime.of(2025, 5, 5,0,0), new Ubicacion(-20, -20), "Incendio", "Otro incendio", "Fuego 2"),
+          new Hecho(LocalDateTime.of(2024, 3, 10,0,0), new Ubicacion(-30, -30), "Incendio", "Año anterior", "Fuego 3"),
+          new Hecho(LocalDateTime.of(2025, 6, 1,0,0), new Ubicacion(-40, -40), "Inundación", "Otra categoría", "Agua")
       );
     }
   }
-
-
 }
+
+
+
 
 
 

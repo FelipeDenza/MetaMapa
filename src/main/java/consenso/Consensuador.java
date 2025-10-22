@@ -11,10 +11,10 @@ import repositorios.RepositorioConsensuados;
 public class Consensuador {
     private final Map<String, List<RegistroHechoConsenso>> tablaConsenso = new HashMap<String, List<RegistroHechoConsenso>>();
     private int cantidadFuentesTotales;
-    private List<AlgoritmoConsenso> algoritmosConcenso;
+    private List<FiltroConsenso> algoritmosConcenso;
     private RepositorioConsensuados repositorio;
 
-    public Consensuador(List<AlgoritmoConsenso> algoritmosConcenso, RepositorioConsensuados repositorio) {
+    public Consensuador(List<FiltroConsenso> algoritmosConcenso, RepositorioConsensuados repositorio) {
       this.algoritmosConcenso = algoritmosConcenso;
       this.cantidadFuentesTotales = 0;
       this.repositorio = repositorio;
@@ -23,7 +23,7 @@ public class Consensuador {
   public void actualizarHechosConsensuados(List<Fuente> fuentes) {
     fuentes.forEach( fuente -> { agregarFuente(fuente.leerHechos(), fuente); });
     List<RegistroHechoConsenso> registros = devolverHechosConsensuados();
-    repositorio.actualizarRegistros(registros);
+    repositorio.actualizarRegistros(registros); // Revisar
     liberarTabla();
   }
 
@@ -76,7 +76,7 @@ public class Consensuador {
     return algoritmosConcenso.stream().anyMatch(a -> a.esConsensuado(registro, listaRegistros, cantidadFuentesTotales));
   }
 
-  private List<AlgoritmoConsenso> consensosCumplidos(RegistroHechoConsenso registro, List<RegistroHechoConsenso> listaRegistros) {
+  private List<FiltroConsenso> consensosCumplidos(RegistroHechoConsenso registro, List<RegistroHechoConsenso> listaRegistros) {
       return algoritmosConcenso
           .stream()
           .filter(algoritmoConcenso -> algoritmoConcenso.esConsensuado(registro, listaRegistros, cantidadFuentesTotales))

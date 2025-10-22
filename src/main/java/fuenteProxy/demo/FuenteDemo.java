@@ -28,6 +28,8 @@ public class FuenteDemo extends Fuente {
   @ManyToOne
   private AdaptadorFuenteDemo adaptador;
 
+
+
   public FuenteDemo() {}
 
   public FuenteDemo(String nombre, String urlConexion, Conexion conexion, AdaptadorFuenteDemo adaptador) {
@@ -37,6 +39,7 @@ public class FuenteDemo extends Fuente {
     this.ultimaConsulta = null;
     this.setNombre(nombre);
     this.setEsExterna(true);
+
   }
 
   @Override
@@ -50,7 +53,7 @@ public class FuenteDemo extends Fuente {
   }
 
   public void actualizarHechos() {
-    Map<String, Object> hechoAParsear = conexion.siguienteHecho(urlConexion, ultimaConsulta); // En lugar de hacerlo en el while lo asigna afuera para primera vez
+  Map<String, Object> hechoAParsear = conexion.siguienteHecho(urlConexion, ultimaConsulta); // En lugar de hacerlo en el while lo asigna afuera para primera vez
     CacheProxy cache = CacheProxy.getInstance();
 
     while (hechoAParsear != null) {

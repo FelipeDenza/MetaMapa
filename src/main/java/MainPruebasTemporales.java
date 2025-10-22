@@ -25,4 +25,6 @@ public class MainPruebasTemporales {
       System.out.println("Id=" + f.getId() + ", nombre=" + f.getNombre() + ", ultimaConsulta=" + f.getUltimaConsulta());
     });
   }
+
+
 }

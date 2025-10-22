@@ -4,6 +4,7 @@ import fuenteEstatica.utils.FechaParser;
 import fuenteEstatica.utils.Validador;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion.Ubicacion;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Map;
@@ -37,8 +38,9 @@ public class AdaptadorMuertesViales implements AdaptadorCsv {
       double lat = Double.parseDouble(latStr.trim());
       double lon = Double.parseDouble(lonStr.trim());
 
-      LocalDateTime fecha = FechaParser.parsear(fechaStr.trim());
-      return new Hecho(fecha, new Ubicacion(lon, lat), categoria, descripcion, titulo);
+      LocalDate fecha = FechaParser.parsear(fechaStr.trim());
+      LocalDateTime fechaHecho = fecha.atStartOfDay();
+      return new Hecho(fechaHecho, new Ubicacion(lon, lat), categoria, descripcion, titulo);
 
     } catch (Exception e) {
       throw new RuntimeException("Error al adaptar fila: " + fila + "\n → " + e.getMessage());

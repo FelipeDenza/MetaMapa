@@ -15,10 +15,10 @@ public class FechaParser {
       DateTimeFormatter.ofPattern("dd/MM/yyyy")
   );
 
-  public static LocalDateTime parsear(String fechaStr) {
+  public static LocalDate parsear(String fechaStr) {
     for (DateTimeFormatter f : FORMATOS) {
       try {
-        return LocalDateTime.parse(fechaStr, f);
+        return LocalDate.parse(fechaStr, f);
       } catch (DateTimeParseException ignored) {}
     }
     throw new RuntimeException("Formato de fecha no reconocido: " + fechaStr);

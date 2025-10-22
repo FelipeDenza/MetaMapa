@@ -28,6 +28,10 @@ public class AgregadorF extends Fuente{
       //agregar si faltan mas hechos
   }
 
+  public void addFuente(Fuente fuente){
+    fuentes.add(fuente);
+  }
+
   private List<Hecho> leerFuente(Fuente fuente){
     return fuente.leerHechos();
   }

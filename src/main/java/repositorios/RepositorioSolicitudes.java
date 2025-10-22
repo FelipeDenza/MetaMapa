@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 public class RepositorioSolicitudes implements WithSimplePersistenceUnit {
     private static RepositorioSolicitudes instance;
 
-    private RepositorioSolicitudes() {}
+    public RepositorioSolicitudes() {}
 
     public static RepositorioSolicitudes getInstance() {
         if (instance == null) {
@@ -18,9 +18,25 @@ public class RepositorioSolicitudes implements WithSimplePersistenceUnit {
         return instance;
     }
 
+
     public void agregar(SolicitudEliminacion solicitud) {
-        entityManager().persist(solicitud);
+        try {
+            entityManager().getTransaction().begin();
+
+            entityManager().persist(solicitud);
+
+            entityManager().getTransaction().commit();
+
+        } catch (Exception e) {
+
+            if (entityManager().getTransaction().isActive()) {
+                entityManager().getTransaction().rollback();
+            }
+            throw e;
+        }
     }
+
+
 
     public List<SolicitudEliminacion> getSolicitudes() {
         return entityManager()

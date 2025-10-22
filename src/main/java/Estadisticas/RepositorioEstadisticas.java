@@ -3,9 +3,10 @@ package Estadisticas;
 import dominio.Informacion.Ubicacion.Provincias;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
-import javax.persistence.TypedQuery;
+import javax.persistence.TypedQuery;;
 
 
 public class RepositorioEstadisticas {
@@ -99,5 +100,14 @@ public class RepositorioEstadisticas {
     return query.getSingleResult().intValue();
   }
 
+  //Obtiene las estadisticas mas recientes
+  public <T extends Estadistica> T obtenerMasReciente(Class<T> clase) {
+    List<T> lista = em.createQuery(
+        "SELECT e FROM " + clase.getSimpleName() + " e ORDER BY e.fechaInicio DESC",
+        clase
+    ).setMaxResults(1).getResultList();
+
+    return lista.isEmpty() ? null : lista.get(0);
+  }
 
 }

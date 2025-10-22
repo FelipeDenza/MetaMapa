@@ -10,7 +10,7 @@ import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
-import javax.persistence.ManyToOne;
+import javax.persistence.*;
 
 @Entity
 public class HechoDinamico extends Hecho {
@@ -23,10 +23,7 @@ public class HechoDinamico extends Hecho {
   EstadoHechoDinamico estado;
 
   @Column
-  private String categoria;
-
-  @Column
-  private LocalDateTime fechaDelSuceso;
+  private LocalDateTime fechaCreacion;
 
   @Column
   private String comentario;
@@ -34,7 +31,8 @@ public class HechoDinamico extends Hecho {
   @Column
   private String nombreContribuyente;
 
-  @ManyToOne
+  @ManyToOne(optional = true)
+  @JoinColumn(name = "autor_id", nullable = true)
   private Contribuyente autor;
 
   @Enumerated(EnumType.STRING)
@@ -51,11 +49,11 @@ public class HechoDinamico extends Hecho {
       String descripcion,
       String titulo,
       Contribuyente autor,
-      LocalDateTime fecha) {
+      LocalDateTime fechaCreacion) {
 
     super(fechaDelSuceso, ubicacion, categoria, descripcion, titulo);
+    this.fechaCreacion = fechaCreacion;
     this.estado = EstadoHechoDinamico.AEVALUAR;
-    this.fechaDelSuceso = fecha;
     this.autor = autor;
   }
 
@@ -103,7 +101,7 @@ public class HechoDinamico extends Hecho {
   public boolean puedeEditar() {
 
     return !autor.puedeEditar() &&
-        fechaDelSuceso.plusDays(7).isAfter(LocalDateTime.now()) &&
+        fechaCreacion.plusDays(7).isAfter(LocalDateTime.now()) &&
         (estado == EstadoHechoDinamico.AEVALUAR || estado == EstadoHechoDinamico.AMODIFICAR);
   }
 

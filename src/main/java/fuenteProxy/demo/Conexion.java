@@ -2,6 +2,7 @@ package fuenteProxy.demo;
 
 import java.time.LocalDateTime;
 import java.util.Map;
+import javax.persistence.DiscriminatorColumn;
 import javax.persistence.ElementCollection;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -12,6 +13,7 @@ import javax.persistence.InheritanceType;
 
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "tipoConexion")
 public abstract class  Conexion {
 
   @Id
