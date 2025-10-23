@@ -1,0 +1,68 @@
+<!doctype html>
+ <html lang="en">
+       <head>
+      <!-- Importar archivos javascript -->
+      <!-- Importar archivos css -->
+      <!-- Escribir css -->
+      <link rel="stylesheet" href="assets/main.css">
+      <link rel="stylesheet" href="/assets/main.css">
+         <!-- Required meta tags -->
+         <meta charset="utf-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1">
+
+         <title>MetaMapa</title>
+      </head>
+      <body>
+
+          <header>
+            <h1>MetaMapa</h1>
+            <nav>
+              <ul>
+                <li><a href="/home">Inicio</a></li>
+                <li><a href="/Agregar">Acerca</a></li>
+              </ul>
+            </nav>
+          </header>
+
+
+         <main>
+           <!-- Barra de búsqueda centralizada -->
+           <div class="search-bar">
+             <form action="/home" method="GET">
+               <input type="text" id="searchNombre" name="likeNombre" placeholder="Buscar..." value="{{ likeNombre }}">
+               <button type="submit">Buscar</button>
+             </form>
+           </div>
+       <div class="caja-mapa">
+
+
+
+
+        </div>
+           <!-- Contenido principal -->
+           <div class="container">
+             <h1>MetaMapa de {{ filtroActual }}</h1>
+
+             <h2>Resultados</h2>
+             <ul class="result-list">
+               {{#each capturas}}
+                 <li>
+                   <a href="/hecho/{{this.id}}">
+                     <strong>{{this.titulo}}</strong>
+                   </a>: {{this.descripcion}}
+                 </li>
+               {{/each}}
+             </ul>
+
+           </div>
+
+         </main>
+
+
+          <footer>
+              <small>Grupo 15</small>
+          </footer>
+
+
+      </body>
+   </html>

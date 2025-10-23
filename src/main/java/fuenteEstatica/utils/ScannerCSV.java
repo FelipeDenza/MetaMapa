@@ -1,25 +1,20 @@
 package fuenteEstatica.utils;
 
 import au.com.bytecode.opencsv.CSVReader;
-import fuenteEstatica.dominio.adaptador.AdaptadorCsv;
+import fuenteEstatica.adaptador.AdaptadorCsv;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
-
-import globalDtos.HechoDto;
+import dominio.Informacion.Hecho;
 import java.util.Map;
 
 
 public class ScannerCSV {
-
-  public ScannerCSV() {}
-
-  public List<HechoDto> scannear(String rutaArchivo, AdaptadorCsv adaptador) {
-    List<HechoDto> hechos = new ArrayList<>();
+  public List<Hecho> scannear(String rutaArchivo, AdaptadorCsv adaptador) {
+    List<Hecho> hechos = new ArrayList<>();
 
     try (CSVReader reader = new CSVReader(abrirArchivo(rutaArchivo), adaptador.separador())) {
       String[] headers = reader.readNext();
@@ -29,8 +24,8 @@ public class ScannerCSV {
         for (int i = 0; i < headers.length && i < fila.length; i++) {
           datos.put(headers[i].trim().toLowerCase(), fila[i].trim());
         }
-        HechoDto hechoACargar = adaptador.adaptar(datos);
-        if(hechoACargar != null) {
+        Hecho hechoACargar = adaptador.adaptar(datos);
+        if (hechoACargar != null) {
           hechos.add(hechoACargar);
         }
       }
@@ -42,18 +37,14 @@ public class ScannerCSV {
   }
 
 
-
-
-
-  private FileReader abrirArchivo(String pathCsv){
+  private FileReader abrirArchivo(String pathCsv) {
     try {
       FileReader file = new FileReader(pathCsv);
       return file;
-    }catch (FileNotFoundException fileNotFoundException){
-      throw new RuntimeException("Error al abrir el archivo "+ fileNotFoundException.getMessage());
+    } catch (FileNotFoundException fileNotFoundException) {
+      throw new RuntimeException("Error al abrir el archivo " + fileNotFoundException.getMessage());
     }
   }
-
 
 
 //  public List<HechoDto> scannear(String rutaArchivo) {
