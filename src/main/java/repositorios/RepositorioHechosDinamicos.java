@@ -44,14 +44,21 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
         "WHERE MATCH(titulo, descripcion) " +
         "AGAINST (:termino IN BOOLEAN MODE)";
 
-    // 3. Creamos la Native Query, mapeando los resultados a tu clase HechoDinamico.
     Query query = entityManager().createNativeQuery(sql, HechoDinamico.class);
 
-    // 4. Asignamos el parámetro
     query.setParameter("termino", termino);
 
-    // 5. Devolvemos la lista de resultados
     return query.getResultList();
+  }
+
+  public List<HechoDinamico> buscarTodos() {
+    String sql = "SELECT * FROM hechodinamico";
+    Query query = entityManager().createNativeQuery(sql, HechoDinamico.class);
+    return query.getResultList();
+  }
+
+  public HechoDinamico buscarPorId(Long id) {
+    return entityManager().find(HechoDinamico.class, id);
   }
 
 }

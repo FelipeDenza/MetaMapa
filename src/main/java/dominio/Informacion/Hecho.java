@@ -18,7 +18,7 @@ public class Hecho {
   @Column
   private LocalDateTime fechaDelSuceso;
   @Column
-  private LocalDateTime fechaDeCarga; //fecha que se creo el hecho
+  private LocalDateTime fechaDeCarga; //fecha que se creó el hecho
   @Column
   private Ubicacion ubicacion;
 

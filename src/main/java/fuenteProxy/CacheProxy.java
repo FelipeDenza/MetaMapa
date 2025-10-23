@@ -7,11 +7,12 @@ import java.util.List;
 public class CacheProxy {
   private static CacheProxy instance;
 
-  private List<Hecho> cacheMetaMapa= new ArrayList<>();
+  private List<Hecho> cacheMetaMapa = new ArrayList<>();
 
-  private  List<Hecho> cacheDemo = new ArrayList<>();
+  private List<Hecho> cacheDemo = new ArrayList<>();
 
-  private CacheProxy(){}
+  private CacheProxy() {
+  }
 
   public static CacheProxy getInstance() {
     if (instance == null) {
@@ -20,11 +21,11 @@ public class CacheProxy {
     return instance;
   }
 
-  public List<Hecho> retornarCacheMetaMapa(){
+  public List<Hecho> retornarCacheMetaMapa() {
     return cacheMetaMapa;
   }
 
-  public List<Hecho> retornarCacheDemo(){
+  public List<Hecho> retornarCacheDemo() {
     return cacheDemo;
   }
 

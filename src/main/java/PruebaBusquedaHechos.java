@@ -4,7 +4,6 @@ import dominio.Informacion.Hecho;
 import dominio.Informacion.HechoDinamico;
 import dominio.Informacion.Ubicacion.Ubicacion;
 import dominio.contribuyentePreg.ContribuyenteAnonimo;
-import dominio.contribuyentePreg.ContribuyenteIdentificado;
 import fuenteDinamica.FuenteDinamica;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -12,22 +11,22 @@ import repositorios.RepositorioHechosDinamicos;
 
 public class PruebaBusquedaHechos {
 
-  public static void main(String[] args) {
 
-    RepositorioHechosDinamicos repo = RepositorioHechosDinamicos.getInstance();
+  public static void guardarHechos( RepositorioHechosDinamicos repo) {
+
 
     // --- 1. GUARDAR UN HECHO DE PRUEBA ---
 
     System.out.println("Guardando un nuevo hecho...");
     ContribuyenteAnonimo anonimo = new ContribuyenteAnonimo();
 
-    Ubicacion ubicacion = new Ubicacion(-27.3627, -55.9008);
+    Ubicacion ubicacion = new Ubicacion(-32.8908,-68.8458);
     Hecho hecho = new Hecho(
         LocalDateTime.of(2005, 1, 1,0,0),
         ubicacion,
-        "Incendio forestal",
-        "Se detectó un foco de incendio cerca del parque",
-        "Incendio en Misiones"
+        "Muerte en vinoteca en Mendoza",
+        "3 muertos por intoxicacion",
+        "Ataque en catamarca"
     );
 
     FuenteDinamica fuente = new FuenteDinamica("fuenteDinamica");
@@ -48,11 +47,20 @@ public class PruebaBusquedaHechos {
       e.printStackTrace();
       return; // Si no pudo guardar, no sigas.
     }
+  }
 
+
+
+  public static void main(String[] args) {
+
+
+    RepositorioHechosDinamicos repo = RepositorioHechosDinamicos.getInstance();
+
+    guardarHechos(repo);
 
     // --- 2. BUSCAR EL HECHO GUARDADO ---
 
-    String terminoDeBusqueda = "misiones";
+    String terminoDeBusqueda = "zombie";
     System.out.println("\nBuscando hechos con el término: '" + terminoDeBusqueda + "'");
 
     try {

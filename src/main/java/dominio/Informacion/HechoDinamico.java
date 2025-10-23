@@ -57,6 +57,9 @@ public class HechoDinamico extends Hecho {
     this.autor = autor;
   }
 
+  public Long getId() {
+    return id;
+  }
 
   public EstadoHechoDinamico getEstado() {
     return estado;

@@ -1,4 +1,3 @@
-
 import fuenteProxy.demo.FuenteDemo;
 import fuenteProxy.demo.adapter.AdaptadorSistemaExternoEjemplo;
 import repositorios.RepositorioFuentes;
@@ -8,12 +7,7 @@ public class MainPruebasTemporales {
     RepositorioFuentes repo = RepositorioFuentes.getInstance();
 
     // Crear una FuenteDemo de prueba
-    FuenteDemo demo = new FuenteDemo(
-        "Fuente demo 1",
-        "http://localhost:8080/api/hechos",
-        null,
-        new AdaptadorSistemaExternoEjemplo()
-    );
+    FuenteDemo demo = new FuenteDemo("Fuente demo 1", "http://localhost:8080/api/hechos", null, new AdaptadorSistemaExternoEjemplo());
 
     // Persistir en la BD
     repo.AgregarDemo(demo);
