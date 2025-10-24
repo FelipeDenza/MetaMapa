@@ -2,11 +2,15 @@ package dominio.Informacion;
 
 import consenso.FiltroConsenso;
 import dominio.Criterio.Criterio;
+import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
 import repositorios.RepositorioConsensuados;
@@ -29,10 +33,16 @@ public class Coleccion {
   @Column
   private String descripcion;
 
-  @ManyToOne
+  @ManyToOne(cascade = { CascadeType.PERSIST, CascadeType.MERGE })
+  @JoinColumn(name = "fuente_id")
   private Fuente fuente;
 
-  @ManyToMany
+  @ManyToMany(cascade = { CascadeType.PERSIST, CascadeType.MERGE }) // <-- ¡ESTO ES LO MÁS IMPORTANTE!
+  @JoinTable(
+      name = "Coleccion_Criterio",
+      joinColumns = @JoinColumn(name = "Coleccion_id"),
+      inverseJoinColumns = @JoinColumn(name = "criteriosPertenencia_id")
+  )
   private List<Criterio> criteriosPertenencia;
 
   @ManyToOne
@@ -59,6 +69,13 @@ public class Coleccion {
 
   public String getHandle() {
     return this.handle;
+  }
+  public Fuente getFuente() {
+    return this.fuente;
+  }
+
+  public List<Criterio> getCriteriosPertenencia() {
+    return this.criteriosPertenencia;
   }
 
   public String getTitulo() {
@@ -105,15 +122,17 @@ public class Coleccion {
 
     if(recorrerCurado) {
       hechos = hechosCurado();
-    } else {
-      hechos = hechosIrrestricta();
+    }else{
+      hechos = fuente.leerHechos();
     }
 
-    if(repoSolicitudes == null) return hechos;
+    List<Hecho> hechosFiltradosPorCat = filtrarPorCriterio(hechos, criteriosPertenencia);
+
+    if(repoSolicitudes == null) return hechosFiltradosPorCat;
 
     List<String> bloqueados = repoSolicitudes.getTitulosBloqueados();
 
-    return filtrarPorCriterio( filtrarBloqueados(hechos, bloqueados), this.criteriosPertenencia);
+    return filtrarBloqueados(hechosFiltradosPorCat, bloqueados);
   }
 
   public List<Hecho> obtenerHechosConFiltro(boolean recorrerCurado, List<Criterio> filtros) {

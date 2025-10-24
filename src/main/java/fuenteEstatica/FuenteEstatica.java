@@ -35,13 +35,17 @@ public class FuenteEstatica extends Fuente {
     this.setEsExterna(false);
   }
 
+  public String getRutaArchivo() {
+    return rutaArchivo;
+  }
+
   @Override
   public List<Hecho> leerHechos() {
 
     AdaptadorCsv adaptador = AdaptadorFactory.crear(tipoFuenteEstatica);
 
     ScannerCSV scanner = new ScannerCSV();
-
+    System.out.println(getRutaArchivo());
     return scanner.scannear(rutaArchivo, adaptador)
         .stream()
         .filter(Objects::nonNull)

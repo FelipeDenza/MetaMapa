@@ -38,5 +38,7 @@ public abstract class Fuente {
 
     public void setNombre(String nombre) { this.nombre = nombre; }
 
+    public String getUrl() { return url; }
+
     public Long getId() { return id; }
 }

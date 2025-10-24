@@ -22,6 +22,18 @@ public class RepositorioFuentes implements WithSimplePersistenceUnit {
     return instance;
   }
 
+
+  public void agregar(Fuente fuente) {
+    entityManager().persist(fuente);
+  }
+
+  public List<Fuente> getAllFuentes() {
+    return entityManager()
+        .createQuery("from Fuente", Fuente.class) // Simplemente consulta la clase base
+        .getResultList();
+  }
+
+
   public void AgregarMetaMapa(FuenteMetaMapa fuente){
     entityManager().persist(fuente);
   }

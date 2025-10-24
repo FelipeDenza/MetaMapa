@@ -58,5 +58,10 @@ public class HomeController {
     return model;
   }
 
+
+//  public  Map<String, Object> mostrarHecho(@NotNull Context ctx) {
+//    String filtroParametro = ctx.queryParam("likeNombre");
+//  }
+
 }
 

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/main.css">
+    <title>login</title>
+</head>
+<body>
+
+<header>
+    <h1>Iniciar sesión</h1>
+</header>
+
+<main>
+    <form method="POST" action="/login">
+        <label>Nombre</label>
+        <input name="nombre">
+
+        <label>Password</label>
+        <input name="password">
+
+        <button>Ingresar</button>
+    </form>
+{{error}}
+</main>
+
+
+
+</body>
+</html>

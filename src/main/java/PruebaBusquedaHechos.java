@@ -56,7 +56,7 @@ public class PruebaBusquedaHechos {
 
     RepositorioHechosDinamicos repo = RepositorioHechosDinamicos.getInstance();
 
-    guardarHechos(repo);
+//    guardarHechos(repo);
 
     // --- 2. BUSCAR EL HECHO GUARDADO ---
 

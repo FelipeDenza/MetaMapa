@@ -13,16 +13,8 @@
          <title>MetaMapa</title>
       </head>
       <body>
-
-          <header>
-            <h1>MetaMapa</h1>
-            <nav>
-              <ul>
-                <li><a href="/home">Inicio</a></li>
-                <li><a href="/Agregar">Acerca</a></li>
-              </ul>
-            </nav>
-          </header>
+          <!-- Para no repetir estructuras-->
+       {{>templates/partials/_header}}
 
 
          <main>
@@ -59,9 +51,7 @@
          </main>
 
 
-          <footer>
-              <small>Grupo 15</small>
-          </footer>
+   {{>templates/partials/_footer}}
 
 
       </body>

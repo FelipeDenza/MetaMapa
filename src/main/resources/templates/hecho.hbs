@@ -11,15 +11,9 @@
 </head>
 <body>
 
-<header>
-    <h1>MetaMapa</h1>
-    <nav>
-        <ul>
-            <li><a href="/home">Inicio</a></li>
-            <li><a href="/acerca">Acerca</a></li>
-        </ul>
-    </nav>
-</header>
+
+ {{>templates/partials/_header}}
+
 
 <main>
     <!-- Información del hecho -->
@@ -35,7 +29,7 @@
      <div class="caja-mapa">
 
 
-            <gmp-map center="-38.416,-63.616" zoom="4" map-id="DEMO_MAP_ID" class="mapa">
+            <gmp-map center="{{latitud}},{{longitud}}" zoom="4" map-id="DEMO_MAP_ID" class="mapa">
 
 
                 <gmp-advanced-marker
@@ -47,9 +41,7 @@
         </gmp-map>
 </main>
 
-<footer>
-    <small>Grupo 15</small>
-</footer>
+{{>templates/partials/_footer}}
 
 </body>
 </html>

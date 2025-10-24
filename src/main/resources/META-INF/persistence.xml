@@ -30,13 +30,12 @@
         <class>consenso.FiltroConsenso</class>
 
         <class>dominio.Criterio.Criterio</class>
-        <class>dominio.Criterio.CriterioPorCategoria</class>
+        <class>dominio.Criterio.CriterioPorCategoria</class> 
         <class>dominio.Criterio.CriterioPorFecha</class>
 
         <properties>
             <!-- Config conexión -->
-            <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/tp_diseño_pruebas?useSSL=false&amp;serverTimezone=UTC"/>
-            <property name="javax.persistence.jdbc.user" value="root"/>
+            <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/tp_diseño_pruebas?useSSL=false&amp;serverTimezone=UTC"/>            <property name="javax.persistence.jdbc.user" value="root"/>
             <property name="javax.persistence.jdbc.password" value="2002Stefano"/>
             <property name="javax.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
 

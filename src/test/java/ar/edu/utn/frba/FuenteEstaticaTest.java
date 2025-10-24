@@ -21,7 +21,7 @@ public class FuenteEstaticaTest {
   // === REQUERIMIENTO 2 - PRIMERA ENTREGA ===
   @Test
   public void sePuedeImportarArchivoFormatoStandard() {
-    FuenteEstatica fuente = new FuenteEstatica("fuenteEstatica","src/test/resources/fuentePrueba1.cvs", TipoFuenteEstatica.STANDARD);
+    FuenteEstatica fuente = new FuenteEstatica("fuenteEstatica","src/test/resources/fuentePrueba1.csv", TipoFuenteEstatica.STANDARD);
 
     List<Hecho> hechosArchivo = fuente.leerHechos();
     List<Hecho> hechosPreCargados = primerosHechosStandard();
