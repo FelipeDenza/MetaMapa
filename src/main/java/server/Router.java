@@ -1,11 +1,15 @@
 package server;
 
+import controllers.HechosController;
+import controllers.SessionController;
 import io.javalin.Javalin;
 import controllers.HomeController;
 
 public class Router {
   public void configure(Javalin app) {
     HomeController controller = new HomeController();
+    HechosController hController = new HechosController();
+    SessionController sController = new SessionController();
 
     /*app.before(ctx -> {
       entityManager().clear();
@@ -14,8 +18,9 @@ public class Router {
     app.get("/home", ctx -> ctx.render("home.hbs", controller.index(ctx)));
     app.get("/", ctx -> ctx.redirect("/home"));
 
-    app.get("/hecho/{id}", ctx ->ctx.render("hecho.hbs", controller.mostrarHecho(ctx))
-    );
+    app.get("/hecho/{id}", ctx ->ctx.render("hecho.hbs", hController.mostrarHecho(ctx)));
 
+    app.get("/login", sController::show);
+    app.post("/login", sController::create);
   }
 }
