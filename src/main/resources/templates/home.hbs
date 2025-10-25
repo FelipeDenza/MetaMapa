@@ -36,18 +36,19 @@
              <h1>MetaMapa de {{ filtroActual }}</h1>
 
              <h2>Resultados</h2>
-             <ul class="result-list">
-               {{#each capturas}}
-                 <li>
-                   <a href="/hecho/{{this.id}}">
-                     <strong>{{this.titulo}}</strong>
-                   </a>: {{this.descripcion}}
-                 </li>
-               {{/each}}
-             </ul>
-
+               <ul class="result-list">
+                   {{#each capturas}}
+                       {{#if this.titulo}}
+                           <li>
+                               <a href="/hecho/{{this.id}}">
+                                   <strong>{{this.titulo}}</strong>
+                               </a>
+                               {{#if this.descripcion}}: {{this.descripcion}}{{/if}}
+                           </li>
+                       {{/if}}
+                   {{/each}}
+               </ul>
            </div>
-
          </main>
 
 

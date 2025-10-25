@@ -108,5 +108,4 @@ public class HechoDinamico extends Hecho {
         (estado == EstadoHechoDinamico.AEVALUAR || estado == EstadoHechoDinamico.AMODIFICAR);
   }
 
-
 }

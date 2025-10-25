@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear un hecho</title>
+    <link rel="stylesheet" href="/assets/main.css">
+
+</head>
+<body>
+
+<div class="container form-hecho">
+    <h2>Crear Hecho Dinámico</h2>
+    <form action="/hecho/crear" method="POST">
+        <!-- ID opcional si es edición -->
+        <input type="hidden" name="id" value="{{hechoId}}">
+
+        <label for="titulo">Título:</label>
+        <input type="text" id="titulo" name="titulo" value="{{titulo}}" required>
+
+        <label for="descripcion">Descripción:</label>
+        <textarea id="descripcion" name="descripcion" rows="4" required>{{descripcion}}</textarea>
+
+        <label for="comentario">Comentario:</label>
+        <textarea id="comentario" name="comentario" rows="2">{{comentario}}</textarea>
+
+        <label for="nombreContribuyente">Nombre del contribuyente:</label>
+        <input type="text" id="nombreContribuyente" name="nombreContribuyente" value="{{nombreContribuyente}}" required>
+
+        <label for="provincia">Provincia:</label>
+        <select id="provincia" name="provincia">
+            {{#each provincias}}
+                <option value="{{this}}" {{#ifEquals this ../provincia}}selected{{/ifEquals}}>{{this}}</option>
+            {{/each}}
+        </select>
+
+        <label for="fechaDelSuceso">Fecha del suceso:</label>
+        <input type="datetime-local" id="fechaDelSuceso" name="fechaDelSuceso" value="{{fechaDelSuceso}}" required>
+
+        <label for="categoria">Categoría:</label>
+        <input type="text" id="categoria" name="categoria" value="{{categoria}}">
+
+        <label for="ubicacion">Ubicación:</label>
+        <input type="text" id="ubicacion" name="ubicacion" value="{{ubicacion}}" required>
+
+        <button type="submit">Crear Hecho</button>
+    </form>
+</div>
+
+</body>

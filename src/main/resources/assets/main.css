@@ -16,7 +16,10 @@ h1 {
     font-family: Arial, sans-serif;
     color: #333;
 }
-
+header h1 a {
+    text-decoration: none;
+    color: #333; /* igual que h1 */
+}
 nav ul {
     list-style: none;
     display: flex;
@@ -64,10 +67,6 @@ nav a:hover {
     color: white;
     cursor: pointer;
     transition: background-color 0.2s;
-}
-
-.search-bar button:hover {
-    background-color: #0056b3;
 }
 
 .container {
@@ -185,7 +184,7 @@ footer small {
 }
 
 /* Footer centrado y discreto */
-footer {
+.footer {
     text-align: center;
     padding: 15px 0;
     font-size: 13px;
@@ -202,5 +201,140 @@ footer {
     .mapa {
         height: 300px;
     }
+}
+
+/* boton solicitar eliminación */
+
+.solicitud {
+    margin-top: 15px;
+    padding: 6px 15px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #c3626c;
+    color: white;
+    cursor: pointer;
+    transition: background-color 2s;
+}
+
+/* Contenedor del formulario de eliminación */
+.form-solicitud {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #f8f9fa; /* fondo suave, como .container */
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Label y textarea */
+.form-solicitud label {
+    font-weight: bold;
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.form-solicitud textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    resize: vertical; /* permite cambiar altura */
+    margin-bottom: 15px;
+    font-family: inherit;
+}
+
+/* Botón de enviar */
+.form-solicitud button {
+    padding: 8px 18px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #c3626c; /* mismo color que tu .solicitud */
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-solicitud button:hover {
+    background-color: #a8505a; /* un tono más oscuro al pasar el mouse */
+}
+
+.form-solicitud h2 {
+    text-align: center;       /* centra el título */
+    color: #2c3e50;           /* color específico */
+    font-size: 26px;          /* tamaño ajustado */
+    margin-bottom: 20px;      /* separación del textarea */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* consistente con el formulario */
+}
+
+
+/* Botón destacado en el header */
+nav a.btn-header {
+    background-color: #007bff;
+    color: white !important;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+nav a.btn-header:hover {
+    background-color: #0056b3;
+}
+
+/* Header general */
+header {
+    background-color: #f4f4f4;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* Lista de navegación como flex */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px; /* espacio entre botones */
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilo base para todos los botones del header */
+nav ul li a {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    color: white;
+    background-color: #2c3e50; /* gris oscuro como tus títulos */
+}
+
+/* Efecto hover para todos */
+nav ul li a:hover {
+    background-color: rgba(90, 119, 213, 0.18);
+}
+
+/* Botón “Crear hecho” más destacado (opcional) */
+nav a.btn-header {
+    background-color: rgba(90, 119, 213, 0.18);
+}
+
+nav a.btn-header:hover {
+    background-color: rgba(90, 119, 213, 0.18);
 }
 

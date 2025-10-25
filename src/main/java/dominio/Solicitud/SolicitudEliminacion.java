@@ -26,7 +26,7 @@ public class SolicitudEliminacion {
   @Enumerated(EnumType.STRING)
   private EstadoSolicitud estado;
 
-  public SolicitudEliminacion() {this.esSpam = true;}
+  public SolicitudEliminacion() {}
 
   public void esSpam(){}
 

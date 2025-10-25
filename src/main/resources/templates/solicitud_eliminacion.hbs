@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Solicitud de eliminación</title>
+    <link rel="stylesheet" href="/assets/main.css">
+
+</head>
+<body>
+
+{{>templates/partials/_header}}
+
+
+<div class="form-solicitud">
+    <h2>Solicitud de eliminación</h2>
+    <form action="/solicitud_eliminacion" method="POST">
+        <input type="hidden" name="hechoId" value="{{hechoId}}">
+        <label for="motivo">Motivo:</label>
+        <textarea id="motivo" name="motivo" rows="4" maxlength="500" placeholder="Máximo 500 caracteres..."></textarea>
+        <button type="submit">Enviar solicitud</button>
+    </form>
+</div>
+
+
+{{>templates/partials/_footer}}
+
+</body>
+</html>

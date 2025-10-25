@@ -24,10 +24,12 @@
         <p><strong>latitud:</strong> {{latitud}}</p>
         <p><strong>longitud:</strong> {{longitud}}</p>
         <p><strong>Fecha del suceso:</strong> {{fechaDelSuceso}}</p>
-        <button> Solicitar eliminacion </button>
+        <form action="/solicitud_eliminacion" method="GET">
+            <input type="hidden" name="hechoId" value="{{id}}">
+            <button type="submit" class="solicitud">Solicitar eliminación</button>
+        </form>
     </div>
      <div class="caja-mapa">
-
 
             <gmp-map center="{{latitud}},{{longitud}}" zoom="4" map-id="DEMO_MAP_ID" class="mapa">
 

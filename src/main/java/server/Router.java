@@ -26,6 +26,10 @@ public class Router {
     app.get("/register", sController::showRegister);
     app.post("/register", sController::createUser);
 
+    app.get("/solicitud_eliminacion", hController :: showSolicitudEliminacion);
+    app.post("/solicitud_eliminacion", hController ::crearSolicitudEliminacion);
+
+    app.get("/hecho_nuevo", hController :: showHechoNuevo);
 
 
   }
