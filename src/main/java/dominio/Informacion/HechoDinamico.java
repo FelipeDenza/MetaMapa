@@ -26,10 +26,10 @@ public class HechoDinamico extends Hecho {
   private LocalDateTime fechaCreacion;
 
   @Column
-  private String comentario;
+  public String comentario;
 
   @Column
-  private String nombreContribuyente;
+  public String nombreContribuyente;
 
   @ManyToOne(optional = true)
   @JoinColumn(name = "autor_id", nullable = true)
@@ -108,4 +108,10 @@ public class HechoDinamico extends Hecho {
         (estado == EstadoHechoDinamico.AEVALUAR || estado == EstadoHechoDinamico.AMODIFICAR);
   }
 
+  public void setComentario(String comentario){
+    this.comentario = comentario;
+  }
+  public void setNombreContribuyente(String nombreContribuyente){
+    this.nombreContribuyente = nombreContribuyente;
+  }
 }

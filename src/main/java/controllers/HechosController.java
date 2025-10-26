@@ -1,9 +1,12 @@
 package controllers;
 
 import dominio.Informacion.HechoDinamico;
+import dominio.Informacion.Ubicacion.Ubicacion;
 import dominio.Solicitud.EstadoSolicitud;
 import dominio.Solicitud.SolicitudEliminacion;
+import dominio.contribuyentePreg.Contribuyente;
 import io.javalin.http.Context;
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import org.jetbrains.annotations.NotNull;
@@ -73,15 +76,49 @@ public class HechosController {
     ctx.result("Solicitud creada correctamente.");
   }
 
+  public void crearHechoDinamico(Context ctx) {
+    RepositorioHechosDinamicos repoHechos = RepositorioHechosDinamicos.getInstance();
 
+    try {
+      // 🧾 Obtener parámetros del formulario
+      String fechaSucesoStr = ctx.formParam("fechaDelSuceso");
+      String latStr = ctx.formParam("latitud");
+      String lonStr = ctx.formParam("longitud");
+      String categoria = ctx.formParam("categoria");
+      String descripcion = ctx.formParam("descripcion");
+      String titulo = ctx.formParam("titulo");
+      String comentario = ctx.formParam("comentario");
+      String nombreContribuyente = ctx.formParam("nombreContribuyente");
 
-  public void showHechoNuevo(Context ctx) {
-    String hechoIdStr = ctx.queryParam("hechoId");
-    Long hechoId = Long.parseLong(hechoIdStr);
+      LocalDateTime fechaSuceso = LocalDateTime.parse(fechaSucesoStr);
+      double latitud = Double.parseDouble(latStr);
+      double longitud = Double.parseDouble(lonStr);
 
-    Map<String, Object> model = new HashMap<>();
-    model.put("hechoId", hechoId);
+      Ubicacion ubicacion = new Ubicacion(longitud, latitud);
 
-    ctx.render("hecho_nuevo.hbs", model);
+      //ver como hacer para que se asigne automaticamente al que esta logeado
+      Contribuyente autor = null;
+
+      HechoDinamico hecho = new HechoDinamico(
+          fechaSuceso,
+          ubicacion,
+          categoria,
+          descripcion,
+          titulo,
+          autor,
+          LocalDateTime.now()
+      );
+
+      repoHechos.guardar(hecho);
+
+      ctx.redirect("/home");
+
+    } catch (Exception e) {
+      ctx.status(400);
+      ctx.result("Error al crear el hecho: " + e.getMessage());
+    }
   }
+
+
+
 }

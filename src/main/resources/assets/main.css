@@ -338,3 +338,11 @@ nav a.btn-header:hover {
     background-color: rgba(90, 119, 213, 0.18);
 }
 
+
+.form-hecho label,
+.form-hecho input,
+.form-hecho select {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+}

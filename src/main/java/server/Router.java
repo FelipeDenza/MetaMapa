@@ -29,8 +29,8 @@ public class Router {
     app.get("/solicitud_eliminacion", hController :: showSolicitudEliminacion);
     app.post("/solicitud_eliminacion", hController ::crearSolicitudEliminacion);
 
-    app.get("/hecho_nuevo", hController :: showHechoNuevo);
-
+    app.get("/hecho_nuevo", ctx -> ctx.render("hecho_nuevo.hbs"));
+    app.post("/hecho_nuevo", hController :: crearHechoDinamico);
 
   }
 }
