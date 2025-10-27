@@ -2,10 +2,24 @@
     <h1><a href="/home">MetaMapa</a></h1>
     <nav>
         <ul>
-            <li><a href="/admin">Admin</a></li>
+
+            {{#if estaLogueado}}
+            {{#if esAdmin}}
+            <li><a href="/admin/estadisticas">Estadísticas</a></li>
+            <li><a href="/admin/colecciones">Colecciones</a></li>
+            <li><a href="/admin/solicitudes_hechos">Solicitudes Hechos</a></li>
+            <li><a href="/admin/solicitudes_eliminacion">Solicitudes Eliminacion</a></li>
+            {{else}}
             <li><a href="/hecho_nuevo">Crear hecho</a></li>
-            <li><a href="/login">Iniciar sesión</a></li>
-            <li><a href="/register">Registrarse</a></li>
+            <li><a href="/mis_hechos">Mis hechos</a></li>
+            {{/if}}
+
+                    <li><a href="/logout">Cerrar sesión</a></li>
+             {{else}}
+                      <li><a href="/login">Iniciar sesión</a></li>
+                      <li><a href="/register">Registrarse</a></li>
+              {{/if}}
+
         </ul>
     </nav>
 </header>

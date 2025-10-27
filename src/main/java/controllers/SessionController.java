@@ -1,5 +1,6 @@
 package controllers;
 
+import dominio.Rol;
 import io.javalin.http.Context;
 
 import java.util.HashMap;
@@ -36,14 +37,16 @@ public class SessionController {
   }
 
 
-  public void create(Context context) {
+  public void login(Context context) {
     try {
-      var usuario = RepositorioUsuarios.INSTANCE.buscar(
+      var usuario = RepositorioUsuarios.getInstance().buscar(
           context.formParam("nombre"),
           context.formParam("password")
       );
 
       context.sessionAttribute("user_id", usuario.getId());
+      context.sessionAttribute("user_rol", usuario.getRol());
+
       Map<String, Object> modelo = new HashMap<>();
 
       modelo.put("nombre", "usuario.getNombre()");
@@ -57,10 +60,10 @@ public class SessionController {
     }
   }
 
-  public void createUser(Context context) {
+  public void register(Context context) {
     try {
 
-      RepositorioUsuarios rp = RepositorioUsuarios.INSTANCE;
+      RepositorioUsuarios rp = RepositorioUsuarios.getInstance();
 
       if (rp.buscarPorNombre(context.formParam("nombre")).isPresent()) {
         //La idea es validar si el nombre de usuario existe
@@ -68,9 +71,12 @@ public class SessionController {
         return;
       }
 
+      Rol rol = Rol.ADMIN;
+
       var usuario = rp.registrar(
           context.formParam("nombre"),
-          context.formParam("password")
+          context.formParam("password"),
+          rol
       );
 
       context.redirect("/login");
@@ -81,6 +87,13 @@ public class SessionController {
 
       context.redirect("/register?error=true");
     }
+  }
+
+  public void logout(Context ctx) {
+
+     ctx.req().getSession().invalidate();
+
+    ctx.redirect("/");
   }
 
 }

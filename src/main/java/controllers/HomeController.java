@@ -1,6 +1,7 @@
 package controllers;
 import com.google.gson.Gson;
 import dominio.Informacion.HechoDinamico;
+import dominio.Rol;
 import dto.HechoParaMapaDTO;
 import io.javalin.http.Context;
 import java.util.ArrayList;
@@ -35,8 +36,8 @@ public class HomeController {
     for (HechoDinamico hecho : capturas) {
 
       String titulo = hecho.getTitulo();
-      double lat = hecho.getUbicacion().getLatitud(); // Ajusta esto a tus getters
-      double lng = hecho.getUbicacion().getLongitud(); // Ajusta esto a tus getters
+      double lat = hecho.getUbicacion().getLatitud();
+      double lng = hecho.getUbicacion().getLongitud();
 
 
       listaParaElMapa.add(
@@ -55,7 +56,13 @@ public class HomeController {
     model.put("capturas", capturas);
 
     model.put("capturasJson", capturasJson);
+
+    Rol userRol = ctx.sessionAttribute("user_rol");
+
+    model.put("esAdmin", userRol == Rol.ADMIN);
+    model.put("estaLogueado", userRol != null);
     return model;
+
   }
 
 

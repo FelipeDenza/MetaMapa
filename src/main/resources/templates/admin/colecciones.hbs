@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="/assets/main.css">
+    <title>Gestor de Colecciones</title>
+
+
+</head>
+<body>
+
+
+    {{>templates/partials/_header}}
+
+    <main >
+
+        <div class="page-header">
+            <h1>Gestor de Colecciones</h1>
+            <!-- 2. Botón para crear -->
+            <a href="/admin/colecciones/nuevo" class="btn btn-primary">
+                + Crear Nueva Colección
+            </a>
+        </div>
+
+        <hr style="margin-bottom: 20px;">
+
+        <!-- 3. Lista de colecciones existentes -->
+        <div class="collection-container">
+            {{#each colecciones}}
+                <div class="collection-card">
+                    <h3>{{ this.nombre }}</h3>
+                    <div class="meta">
+                        <span>ID: {{ this.id }}</span> |
+                        <span>Hechos: {{ this.numeroDeHechos }}</span>
+                    </div>
+                    <p>{{ this.descripcion }}</p>
+
+                    <div class="collection-actions">
+                        <a href="/admin/colecciones/ver/{{this.id}}" class="btn btn-secondary">Ver Hechos</a>
+                        <a href="/admin/colecciones/editar/{{this.id}}" class="btn btn-secondary">Editar</a>
+                    </div>
+                </div>
+            {{else}}
+                <!-- 4. Mensaje si no hay colecciones -->
+                <p>No hay colecciones creadas todavía.</p>
+            {{/each}}
+        </div>
+
+    </main>
+
+    <!-- 5. Incluimos el footer global -->
+   {{>templates/partials/_footer}}
+
+</body>
+</html>

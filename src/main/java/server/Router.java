@@ -1,5 +1,8 @@
 package server;
 
+import static dominio.Rol.ADMIN;
+
+import controllers.ColeccionesController;
 import controllers.HechosController;
 import controllers.SessionController;
 import io.javalin.Javalin;
@@ -10,10 +13,7 @@ public class Router {
     HomeController controller = new HomeController();
     HechosController hController = new HechosController();
     SessionController sController = new SessionController();
-
-    /*app.before(ctx -> {
-      entityManager().clear();
-    });*/
+    ColeccionesController coleccionesController = new ColeccionesController();
 
     app.get("/home", ctx -> ctx.render("home.hbs", controller.index(ctx)));
     app.get("/", ctx -> ctx.redirect("/home"));
@@ -21,16 +21,21 @@ public class Router {
     app.get("/hecho/{id}", ctx ->ctx.render("hecho.hbs", hController.mostrarHecho(ctx)));
 
     app.get("/login", sController::show);
-    app.post("/login", sController::create);
+    app.post("/login", sController::login);
+    app.get("/logout", sController::logout);
 
     app.get("/register", sController::showRegister);
-    app.post("/register", sController::createUser);
+    app.post("/register", sController::register);
 
     app.get("/solicitud_eliminacion", hController :: showSolicitudEliminacion);
     app.post("/solicitud_eliminacion", hController ::crearSolicitudEliminacion);
 
     app.get("/hecho_nuevo", ctx -> ctx.render("hecho_nuevo.hbs"));
     app.post("/hecho_nuevo", hController :: crearHechoDinamico);
+
+
+    //ADMIN
+    app.get("/admin/colecciones", ctx ->ctx.render("admin/colecciones.hbs", coleccionesController.mostrarColecciones(ctx)), ADMIN);
 
   }
 }

@@ -14,13 +14,17 @@ public class ContribuyenteIdentificado extends Contribuyente {
   private Integer edad;
 
   @Column
+  private Long id_autor;
+
+  @Column
   private LocalDateTime fechaAlta;
 
   public ContribuyenteIdentificado(){}
 
-  public ContribuyenteIdentificado(String nombre, Integer edad) {
+  public ContribuyenteIdentificado(String nombre, Integer edad, Long id) {
     this.nombre = nombre;
     this.edad = edad;
+    this.id_autor = id;
     this.fechaAlta = LocalDateTime.now();
   }
 
@@ -36,4 +40,9 @@ public class ContribuyenteIdentificado extends Contribuyente {
   public Integer getEdad() {
     return edad;
   }
+
+  public Long getId() {
+    return id_autor;
+  }
+
 }

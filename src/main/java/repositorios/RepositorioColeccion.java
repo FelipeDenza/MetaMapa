@@ -1,9 +1,12 @@
 package repositorios;
 
 import dominio.Informacion.Coleccion;
+import dominio.Informacion.HechoDinamico;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
+import java.util.List;
 import java.util.Optional;
 import javax.persistence.NoResultException;
+import javax.persistence.Query;
 
 public class RepositorioColeccion implements WithSimplePersistenceUnit {
   private static RepositorioColeccion instance;
@@ -51,6 +54,16 @@ public class RepositorioColeccion implements WithSimplePersistenceUnit {
     } catch (NoResultException e) {
       return Optional.empty(); // No se encontró
     }
+  }
+
+  public List<Coleccion> buscarTodas() {
+
+      String sql = "SELECT * FROM Coleccion";
+
+      Query query = entityManager().createNativeQuery(sql, Coleccion.class);
+      return query.getResultList();
+
+
   }
 
 }

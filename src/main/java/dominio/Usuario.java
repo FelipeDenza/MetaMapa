@@ -1,5 +1,8 @@
 package dominio;
 
+import javax.persistence.Column;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import org.apache.commons.codec.digest.DigestUtils;
 
 import javax.persistence.Entity;
@@ -14,14 +17,19 @@ public class Usuario {
   private Long id;
   private String hashPassorwd;
   private String nombre;
+  private int edad;
 
+  @Enumerated(EnumType.STRING) // Guarda "ADMIN" o "USER" en la BD
+  @Column(name = "rol") // Opcional, para nombrar la columna
+  private Rol rol;
 
   public Usuario() {}
 
-  public Usuario(String nombre, String password) {
+  public Usuario(String nombre, String password, Rol rol) {
     super();
     this.nombre = nombre;
     this.hashPassorwd = DigestUtils.sha256Hex(password);
+    this.rol = rol;
   }
 
   public Long getId() {
@@ -30,6 +38,14 @@ public class Usuario {
 
   public String getNombre() {
     return nombre;
+  }
+
+  public int getEdad() {
+    return edad;
+  }
+
+  public Rol getRol() {
+    return rol;
   }
 
   public String getHashPassorwd() {

@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="/assets/main.css">
 </head>
 <body>
+       {{>templates/partials/_header}}
 
 <div class="container form-hecho">
     <h2>Crear Hecho Dinámico</h2>
@@ -32,13 +33,11 @@
         <label for="comentario">Comentario:</label>
         <input type="text" id="comentario" name="comentario">
 
-        <label for="nombreContribuyente">Nombre del Contribuyente:</label>
-        <input type="text" id="nombreContribuyente" name="nombreContribuyente" required>
         <br><br>
         <button type="submit">Crear Hecho</button>
     </form>
 
 </div>
-
+{{>templates/partials/_footer}}
 </body>
 </html>

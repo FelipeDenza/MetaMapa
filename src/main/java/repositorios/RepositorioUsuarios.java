@@ -1,5 +1,6 @@
 package repositorios;
 
+import dominio.Rol;
 import dominio.Usuario;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import java.util.Optional;
@@ -8,16 +9,25 @@ import org.apache.commons.codec.digest.DigestUtils;
 
 public class RepositorioUsuarios implements WithSimplePersistenceUnit {
 
-  public static RepositorioUsuarios INSTANCE = new RepositorioUsuarios();
+  private static RepositorioUsuarios instance = new RepositorioUsuarios();
 
-  public Usuario registrar(String nombre, String contrasenia) {
+  public RepositorioUsuarios() {}
+
+  public static RepositorioUsuarios getInstance() {
+    if (instance == null) {
+      instance = new RepositorioUsuarios();
+    }
+    return instance;
+  }
+
+  public Usuario registrar(String nombre, String contrasenia, Rol rol) {
     try {
 
 
 
       entityManager().getTransaction().begin();
 
-      Usuario usuario = new Usuario(nombre, contrasenia);
+      Usuario usuario = new Usuario(nombre, contrasenia, rol);
       entityManager().persist(usuario);
 
       entityManager().getTransaction().commit();
@@ -61,6 +71,18 @@ public class RepositorioUsuarios implements WithSimplePersistenceUnit {
     } catch (NoResultException e) {
       return Optional.empty();
     }
+  }
+
+  public Usuario buscarPorID(Long id) {
+
+      Usuario usuario = entityManager()
+          .createQuery("from Usuario where id = :id", Usuario.class)
+          .setParameter("id",id)
+          .getSingleResult();
+
+      return usuario;
+
+
   }
 
 }

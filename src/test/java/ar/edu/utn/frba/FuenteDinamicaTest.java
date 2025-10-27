@@ -72,7 +72,7 @@ public class FuenteDinamicaTest {
 
   @Test
   public void testFuenteDinamica_ContribuyenteIdentificado_PuedeEditar() {
-    ContribuyenteIdentificado identificado = new ContribuyenteIdentificado("Mateo Ramos", 20);
+    ContribuyenteIdentificado identificado = new ContribuyenteIdentificado("Mateo Ramos", 20, 1L);
 
     Ubicacion ubicacion = new Ubicacion(-27.3627, -55.9008);
 

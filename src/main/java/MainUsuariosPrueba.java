@@ -4,7 +4,7 @@ import javax.persistence.EntityTransaction;
 
 public class MainUsuariosPrueba {
   public static void main(String[] args) {
-    RepositorioUsuarios repo = RepositorioUsuarios.INSTANCE;
+    RepositorioUsuarios repo = RepositorioUsuarios.getInstance();
 
 //    EntityTransaction tx = repo.entityManager().getTransaction();
 //    tx.begin();

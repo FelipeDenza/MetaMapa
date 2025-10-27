@@ -28,8 +28,6 @@ public class HechoDinamico extends Hecho {
   @Column
   public String comentario;
 
-  @Column
-  public String nombreContribuyente;
 
   @ManyToOne(optional = true)
   @JoinColumn(name = "autor_id", nullable = true)
@@ -111,7 +109,5 @@ public class HechoDinamico extends Hecho {
   public void setComentario(String comentario){
     this.comentario = comentario;
   }
-  public void setNombreContribuyente(String nombreContribuyente){
-    this.nombreContribuyente = nombreContribuyente;
-  }
+
 }

@@ -2,16 +2,24 @@ package controllers;
 
 import dominio.Informacion.HechoDinamico;
 import dominio.Informacion.Ubicacion.Ubicacion;
+import dominio.Rol;
 import dominio.Solicitud.EstadoSolicitud;
 import dominio.Solicitud.SolicitudEliminacion;
+import dominio.Usuario;
 import dominio.contribuyentePreg.Contribuyente;
+import dominio.contribuyentePreg.ContribuyenteAnonimo;
+import dominio.contribuyentePreg.ContribuyenteIdentificado;
 import io.javalin.http.Context;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
+import net.bytebuddy.implementation.bytecode.Throw;
 import org.jetbrains.annotations.NotNull;
+import repositorios.RepositorioContribuyentes;
 import repositorios.RepositorioHechosDinamicos;
 import repositorios.RepositorioSolicitudes;
+import repositorios.RepositorioUsuarios;
 
 public class HechosController {
 
@@ -34,6 +42,9 @@ public class HechosController {
     model.put("longitud", hecho.getUbicacion().getLongitud());
     model.put("categoria", hecho.getCategoria());
     model.put("fechaDelSuceso", hecho.getFechaDelSuceso());
+    Rol userRol = ctx.sessionAttribute("user_rol");
+    model.put("esAdmin", userRol == Rol.ADMIN);
+    model.put("estaLogueado", userRol != null);
 
     return model;
   }
@@ -78,26 +89,53 @@ public class HechosController {
 
   public void crearHechoDinamico(Context ctx) {
     RepositorioHechosDinamicos repoHechos = RepositorioHechosDinamicos.getInstance();
+    RepositorioUsuarios repoUsuarios = RepositorioUsuarios.getInstance();
+    RepositorioContribuyentes repoContribuyentes = RepositorioContribuyentes.getInstance();
+
 
     try {
-      // 🧾 Obtener parámetros del formulario
+
       String fechaSucesoStr = ctx.formParam("fechaDelSuceso");
       String latStr = ctx.formParam("latitud");
       String lonStr = ctx.formParam("longitud");
       String categoria = ctx.formParam("categoria");
       String descripcion = ctx.formParam("descripcion");
       String titulo = ctx.formParam("titulo");
-      String comentario = ctx.formParam("comentario");
-      String nombreContribuyente = ctx.formParam("nombreContribuyente");
+
 
       LocalDateTime fechaSuceso = LocalDateTime.parse(fechaSucesoStr);
       double latitud = Double.parseDouble(latStr);
       double longitud = Double.parseDouble(lonStr);
-
       Ubicacion ubicacion = new Ubicacion(longitud, latitud);
 
-      //ver como hacer para que se asigne automaticamente al que esta logeado
-      Contribuyente autor = null;
+      Contribuyente cont;
+
+      Long id = ctx.sessionAttribute("user_id");
+
+      if (id != null){
+
+        Usuario u = repoUsuarios.buscarPorID(id);
+
+        if (u == null) {
+
+          throw new Exception("Usuario de sesión no válido.");
+
+        }
+        cont = repoContribuyentes.buscarPorID(id);
+
+        if (cont == null) {
+
+          cont = new ContribuyenteIdentificado(u.getNombre(), u.getEdad(), u.getId());
+
+          repoContribuyentes.registrar(cont);
+
+        }
+
+      }else{
+        //CONTRIBUYENTE ANONIMO
+        cont= null;
+      }
+
 
       HechoDinamico hecho = new HechoDinamico(
           fechaSuceso,
@@ -105,7 +143,7 @@ public class HechosController {
           categoria,
           descripcion,
           titulo,
-          autor,
+          cont,
           LocalDateTime.now()
       );
 
