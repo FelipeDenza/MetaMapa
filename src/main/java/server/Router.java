@@ -36,6 +36,11 @@ public class Router {
 
     //ADMIN
     app.get("/admin/colecciones", ctx ->ctx.render("admin/colecciones.hbs", coleccionesController.mostrarColecciones(ctx)), ADMIN);
+    app.get("/admin/colecciones/crear", ctx -> ctx.render("admin/nueva-coleccion.hbs", coleccionesController.mostrarFormularioCrear(ctx)), ADMIN);
+    app.post("/admin/colecciones/crear", coleccionesController :: crear, ADMIN);
+
+    app.get("/admin/colecciones/{id}/hechos",  coleccionesController::mostrarHechosColeccion, ADMIN);
+
 
   }
 }

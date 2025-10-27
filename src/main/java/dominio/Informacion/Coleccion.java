@@ -116,6 +116,10 @@ public class Coleccion {
     return filtrarPorCriterio(fuente.leerHechos(), criteriosPertenencia);
   }
 
+  public Long getId() {
+    return id;
+  }
+
   public List<Hecho> obtenerHechos(boolean recorrerCurado) {
     List<Hecho> hechos;
     RepositorioSolicitudes repoSolicitudes = RepositorioSolicitudes.getInstance();

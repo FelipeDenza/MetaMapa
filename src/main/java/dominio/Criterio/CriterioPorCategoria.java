@@ -18,6 +18,12 @@ public class CriterioPorCategoria extends Criterio {
         this.categoria = categoria;
     }
 
+
+    @Override
+    public String toString() {
+
+        return "Categoría: " + this.categoria;
+    }
     @Override
     public boolean aplica(Hecho hecho) {
         return hecho.getCategoria().equalsIgnoreCase(categoria);

@@ -41,4 +41,10 @@ public abstract class Fuente {
     public String getUrl() { return url; }
 
     public Long getId() { return id; }
+
+    @Override
+    public String toString() {
+
+        return "Fuente: " + this.nombre;
+    }
 }

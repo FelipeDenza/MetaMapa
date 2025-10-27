@@ -3,54 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <link rel="stylesheet" href="/assets/main.css">
-    <title>Gestor de Colecciones</title>
-
+    <title>MetaMapa - Colecciones</title>
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/colecciones.css">
 
 </head>
 <body>
 
+     {{>templates/partials/_header}}
 
-    {{>templates/partials/_header}}
+    <main class="container-colecciones">
 
-    <main >
+        <section class="collections-section">
+            <div class="section-header">
+                <h2>Colecciones</h2>
+                <a href="/admin/colecciones/crear">
+                <button class="btn btn-primary">Nueva Coleccion</button>
+                </a>
+            </div>
 
-        <div class="page-header">
-            <h1>Gestor de Colecciones</h1>
-            <!-- 2. Botón para crear -->
-            <a href="/admin/colecciones/nuevo" class="btn btn-primary">
-                + Crear Nueva Colección
-            </a>
-        </div>
+            <div class="collections-grid">
+                {{#each colecciones}}
+                    <article class="collection-card">
+                        <h3>{{this.titulo}}</h3>
+                        <p>{{this.descripcion}}</p>
+                        <p>{{this.fuente}}</p>
+                       <ul>
+                               {{#each this.criteriosPertenencia}}
+                                   <li>{{this}}</li>
+                               {{/each}}
+                           </ul>
+                       <a href="/admin/colecciones/{{this.id}}/hechos">
+                           <button>  detalles </button>
+                          </a>
+                    </article>
+                {{/each}}
 
-        <hr style="margin-bottom: 20px;">
+                {{#unless colecciones}}
+                    <p class="empty-message">No hay colecciones para mostrar.</p>
+                {{/unless}}
+            </div>
+        </section>
 
-        <!-- 3. Lista de colecciones existentes -->
-        <div class="collection-container">
-            {{#each colecciones}}
-                <div class="collection-card">
-                    <h3>{{ this.nombre }}</h3>
-                    <div class="meta">
-                        <span>ID: {{ this.id }}</span> |
-                        <span>Hechos: {{ this.numeroDeHechos }}</span>
-                    </div>
-                    <p>{{ this.descripcion }}</p>
+        <aside class="sidebar-fuentes">
+            <h3>Fuentes disponibles</h3>
+            <button class="btn btn-primary btn-full-width">Nueva fuente</button>
 
-                    <div class="collection-actions">
-                        <a href="/admin/colecciones/ver/{{this.id}}" class="btn btn-secondary">Ver Hechos</a>
-                        <a href="/admin/colecciones/editar/{{this.id}}" class="btn btn-secondary">Editar</a>
-                    </div>
-                </div>
-            {{else}}
-                <!-- 4. Mensaje si no hay colecciones -->
-                <p>No hay colecciones creadas todavía.</p>
-            {{/each}}
-        </div>
+            <hr class="sidebar-divider">
+
+            <ul class="fuentes-list">
+                {{#each fuentes}}
+                    <li class="fuente-item">{{this.nombre}}</li>
+                {{/each}}
+
+                {{#unless fuentes}}
+                    <p class="empty-message-sidebar">No hay fuentes disponibles.</p>
+                {{/unless}}
+            </ul>
+        </aside>
+
 
     </main>
-
-    <!-- 5. Incluimos el footer global -->
-   {{>templates/partials/_footer}}
+    {{>templates/partials/_footer}}
 
 </body>
 </html>

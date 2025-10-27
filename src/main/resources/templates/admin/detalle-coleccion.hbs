@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaMapa - {{coleccion.nombre}}</title>
+       <link rel="stylesheet" href="/assets/main.css">
+       <link rel="stylesheet" href="/assets/colecciones.css">
+</head>
+<body>
+
+ {{>templates/partials/_header}}
+    <main class="container-detail">
+
+        <div class="detail-container">
+
+            <div class="detail-header">
+                <h2>{{coleccion.titulo}}</h2>
+                <div class="detail-actions">
+                    <a href="/colecciones/{{coleccion.id}}/editar" class="btn btn-secondary">Editar</a>
+                    <form action="/colecciones/{{coleccion.id}}/eliminar" method="POST" style="display: inline;">
+                        <button type="submit" class="btn btn-primary">Borrar</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="detail-info">
+                <p><strong>Fuente:</strong></p>
+                     <ul class="criteria-list">
+                                    {{#each coleccion.Fuente}}
+                                        <li>{{this}}</li>
+                                        {{/each}}
+
+                       </ul>
+                <p><strong>Criterios:</strong></p>
+                <ul class="criteria-list">
+                    {{#each coleccion.criteriosPertenencia}}
+                        <li>{{this}}</li> {{/each}}
+                    {{#unless coleccion.criteriosPertenencia}}
+                        <li>Sin criterios aplicados.</li>
+                    {{/unless}}
+                </ul>
+            </div>
+
+            <section class="hechos-section">
+                <h3>Hechos </h3>
+                        <h4>Cantidad: {{cantidadHechos}}</h4>
+                <div class="hechos-list-container">
+                    <ul class="hechos-list">
+                        {{#each hechos}}
+                        <li class="hecho-item">
+
+                            <div class="hecho-data">
+                                <p><strong>{{this.titulo}}</strong></p>
+                                <span>{{this.descripcion}}</span>
+                                <span>{{this.tipo}}</span>
+                                <span>{{this.fecha}}</span> </div>
+
+                            <form action="/colecciones/{{../coleccion.id}}/hechos/{{this.titulo}}/eliminar" method="POST" class="form-delete-hecho">
+                                <button type="submit" class="btn-delete" title="Eliminar hecho">
+                                    borrar
+                                 </button>
+                            </form>
+                        </li>
+                        {{/each}}
+                            {{#unless hechos}}
+                                                    <p class="empty-message">No hay hechos para esta colección.</p>
+                                                {{/unless}}
+                    </ul>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+  {{>templates/partials/_footer}}
+</body>
+</html>

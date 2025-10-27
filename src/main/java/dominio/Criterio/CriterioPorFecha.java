@@ -3,6 +3,7 @@ package dominio.Criterio;
 import java.time.LocalDateTime;
 
 import dominio.Informacion.Hecho;
+import java.time.format.DateTimeFormatter;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 
@@ -20,6 +21,17 @@ public class CriterioPorFecha extends Criterio {
     public CriterioPorFecha(LocalDateTime desde, LocalDateTime hasta) {
         this.desde = desde;
         this.hasta = hasta;
+    }
+    @Override
+    public String toString() {
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+
+        String inicioFormateado = this.desde.format(formatter);
+        String finFormateado = this.hasta.format(formatter);
+
+        return "Rango: " + inicioFormateado + " - " + finFormateado;
     }
 
     @Override

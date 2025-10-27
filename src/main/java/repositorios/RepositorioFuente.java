@@ -3,6 +3,7 @@ package repositorios;
 import dominio.Informacion.Fuente;
 import dominio.Solicitud.SolicitudEliminacion;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
+import java.util.List;
 
 public class RepositorioFuente implements WithSimplePersistenceUnit  {
   private static RepositorioFuente instance;
@@ -32,6 +33,20 @@ public class RepositorioFuente implements WithSimplePersistenceUnit  {
       throw e;
     }
   }
+
+  public Fuente findById(Long id) {
+    return entityManager()
+        .createQuery("from Fuente where id =: id", Fuente.class)
+        .setParameter("id", id)
+        .getSingleResult();
+  }
+
+  public List<Fuente> getAllFuentes() {
+    return entityManager()
+        .createQuery("from Fuente", Fuente.class)
+        .getResultList();
+  }
+
 
 
 

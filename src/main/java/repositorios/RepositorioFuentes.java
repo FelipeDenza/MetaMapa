@@ -84,15 +84,15 @@ public class RepositorioFuentes implements WithSimplePersistenceUnit {
         .getResultList();
   }
 
-  public List<Fuente> getFuentes() {
-    List<Fuente> fuentes = new ArrayList<>();
-    fuentes.addAll(getFuentesMetaMapa());
-    fuentes.addAll(getFuentesDemo());
-    fuentes.addAll(getFuentesDinamicas());
-    fuentes.addAll(getFuentesEstaticas());
-    fuentes.addAll(getFuentesAgregador());
-    return fuentes;
-  }
+//  public List<Fuente> getFuentes() {
+//    List<Fuente> fuentes = new ArrayList<>();
+//    fuentes.addAll(getFuentesMetaMapa());
+//    fuentes.addAll(getFuentesDemo());
+//    fuentes.addAll(getFuentesDinamicas());
+//    fuentes.addAll(getFuentesEstaticas());
+//    fuentes.addAll(getFuentesAgregador());
+//    return fuentes;
+//  }
 
 
 }

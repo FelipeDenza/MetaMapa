@@ -60,7 +60,10 @@ public class HechosController {
 
     Map<String, Object> model = new HashMap<>();
     model.put("hechoId", hechoId);
+    Rol userRol = ctx.sessionAttribute("user_rol");
 
+    model.put("esAdmin", userRol == Rol.ADMIN);
+    model.put("estaLogueado", userRol != null);
     ctx.render("solicitud_eliminacion.hbs", model);
   }
 

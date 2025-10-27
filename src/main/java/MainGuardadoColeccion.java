@@ -56,11 +56,10 @@ public class MainGuardadoColeccion {
     RepositorioColeccion repoColeccion = RepositorioColeccion.getInstance();
 
 // 2. Busca la colección (con JOIN FETCH)
-    Optional<Coleccion> optColeccion = repoColeccion.buscarPorId(35L); // Busca la Coleccion con ID 1
+    Coleccion coleccion = repoColeccion.buscarPorId(16L); // Busca la Coleccion con ID 1
 
-    if (optColeccion.isPresent()) {
+    if (coleccion != null) {
 
-      Coleccion coleccion = optColeccion.get();
 
       System.out.println("Colección encontrada: " + coleccion.getTitulo());
       System.out.println("Fuente: " + coleccion.getFuente().getUrl()); // Ej: "FuenteEstatica"
@@ -81,6 +80,6 @@ public class MainGuardadoColeccion {
 
     } else {
       System.out.println("No se encontró la colección con ese ID.");
-    }
+   }
   }
 }

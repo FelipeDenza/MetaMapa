@@ -37,8 +37,8 @@ public class RepositorioColeccion implements WithSimplePersistenceUnit {
     }
   }
 
-  public Optional<Coleccion> buscarPorId(Long id) {
-    try {
+  public Coleccion buscarPorId(Long id) {
+
       String jpql = "SELECT c FROM Coleccion c " +
           "LEFT JOIN FETCH c.fuente " + // Trae la fuente
           "LEFT JOIN FETCH c.criteriosPertenencia " + // Trae los criterios
@@ -49,11 +49,9 @@ public class RepositorioColeccion implements WithSimplePersistenceUnit {
           .setParameter("id", id)
           .getSingleResult();
 
-      return Optional.of(coleccion);
+      return coleccion;
 
-    } catch (NoResultException e) {
-      return Optional.empty(); // No se encontró
-    }
+
   }
 
   public List<Coleccion> buscarTodas() {
