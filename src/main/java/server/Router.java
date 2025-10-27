@@ -5,15 +5,19 @@ import static dominio.Rol.ADMIN;
 import controllers.ColeccionesController;
 import controllers.HechosController;
 import controllers.SessionController;
+import controllers.SolicitudesEliminacionController;
 import io.javalin.Javalin;
 import controllers.HomeController;
 
 public class Router {
+
+
   public void configure(Javalin app) {
     HomeController controller = new HomeController();
     HechosController hController = new HechosController();
     SessionController sController = new SessionController();
     ColeccionesController coleccionesController = new ColeccionesController();
+    SolicitudesEliminacionController solicitudesEliminacionController = new SolicitudesEliminacionController();
 
     app.get("/home", ctx -> ctx.render("home.hbs", controller.index(ctx)));
     app.get("/", ctx -> ctx.redirect("/home"));
@@ -38,8 +42,9 @@ public class Router {
     app.get("/admin/colecciones", ctx ->ctx.render("admin/colecciones.hbs", coleccionesController.mostrarColecciones(ctx)), ADMIN);
     app.get("/admin/colecciones/crear", ctx -> ctx.render("admin/nueva-coleccion.hbs", coleccionesController.mostrarFormularioCrear(ctx)), ADMIN);
     app.post("/admin/colecciones/crear", coleccionesController :: crear, ADMIN);
-
     app.get("/admin/colecciones/{id}/hechos",  coleccionesController::mostrarHechosColeccion, ADMIN);
+
+    app.get("/admin/solicitudes_eliminacion",  solicitudesEliminacionController::mostrarSolicitudes, ADMIN);
 
 
   }

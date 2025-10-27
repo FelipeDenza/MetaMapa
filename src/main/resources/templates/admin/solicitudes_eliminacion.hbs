@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaMapa - Solicitudes</title>
+    <link rel="stylesheet" href="/assets/solicitudes_eliminacion.css">
+      <link rel="stylesheet" href="/assets/main.css">
+</head>
+<body>
+
+  {{>templates/partials/_header}}
+
+    <main class="main-container">
+
+        <section class="request-section">
+            <h2>Nuevas solicitudes de eliminacion</h2>
+
+            <div class="list-scroll-container">
+                <ul class="request-list">
+
+                    {{#each solicitudes}}
+                    <li class="request-item">
+                        <div class="item-info">
+                            <h3>{{this.tituloHecho}}</h3>
+                            <p>Mottivo: {{this.motivo}}</p>
+                            <span><strong>Es spam:</strong> {{this.esSpam}}</span>
+                        </div>
+
+                        <div class="item-actions">
+                            <form action="/solicitudes/{{this.id}}/aceptar" method="POST">
+                                <button type="submit" class="btn btn-danger">Aceptar Eliminación</button>
+                            </form>
+                            <form action="/solicitudes/{{this.id}}/rechazar" method="POST">
+                                <button type="submit" class="btn btn-primary">Rechazar</button>
+                            </form>
+                        </div>
+                    </li>
+                    {{/each}}
+
+                    {{#unless solicitudes}}
+                        <p class="empty-message">No hay nuevas solicitudes de eliminación.</p>
+                    {{/unless}}
+                </ul>
+            </div>
+        </section>
+
+        <section class="request-section">
+            <h2>Hechos Bloqueados</h2>
+
+            <div class="list-scroll-container">
+                <ul class="request-list">
+
+                    {{#each hechosBloqueados}}
+                    <li class="request-item">
+                        <div class="item-info">
+                            <h3>{{this.tituloHecho}}</h3>
+                            <p>Motivo: {{this.motivo}}</p>
+                        </div>
+
+                        <div class="item-actions">
+                            <form action="/hechos/{{this.id}}/desbloquear" method="POST">
+                                <button type="submit" class="btn btn-primary">Desbloquear</button>
+                            </form>
+                        </div>
+                    </li>
+                    {{/each}}
+
+                    {{#unless hechosBloqueados}}
+                        <p class="empty-message">No hay hechos bloqueados.</p>
+                    {{/unless}}
+                </ul>
+            </div>
+        </section>
+
+    </main>
+ {{>templates/partials/_footer}}
+</body>
+</html>

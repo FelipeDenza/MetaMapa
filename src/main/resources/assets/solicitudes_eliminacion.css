@@ -1,0 +1,105 @@
+/* --- NUEVO: Contenedor principal de la página --- */
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* --- NUEVO: Estilo para los títulos de sección (h2) --- */
+.request-section h2 {
+    font-size: 1.8rem;
+    font-weight: 300; /* Más fino */
+    color: #000;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #555;
+    padding-bottom: 0.5rem;
+}
+.request-section:first-child h2 {
+    margin-top: 0;
+}
+
+/* --- NUEVO: Contenedor con SCROLL (La caja gris) --- */
+.list-scroll-container {
+    background-color: transparent; /* El fondo lo tendrán los items */
+    border: none;
+
+    /* --- La magia del Scroll --- */
+    max-height: 400px;  /* Altura máxima (ajústala a tu gusto) */
+    overflow-y: auto;   /* Scroll vertical SÓLO si es necesario */
+
+    /* Espacio entre los items */
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Separación entre filas */
+}
+
+.request-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* --- NUEVO: Fila/Item de la lista --- */
+.request-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Para que se ajuste en pantallas pequeñas */
+
+    background-color: #E0E0E0; /* Fondo gris claro de la fila */
+    color: #333;
+    padding: 1.25rem 1.5rem;
+    border-radius: 8px;
+}
+
+/* --- NUEVO: Info del item (Texto) --- */
+.item-info {
+    flex-grow: 1;
+}
+.item-info h3 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.3rem;
+    color: #222;
+}
+.item-info p {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+}
+.item-info span {
+    margin-right: 1.5rem;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* --- NUEVO: Contenedor de Acciones (Botones) --- */
+.item-actions {
+    display: flex;
+    flex-direction: column; /* Botones uno encima del otro */
+    gap: 0.5rem;
+    margin-left: 1rem; /* Espacio entre texto y botones */
+    flex-shrink: 0; /* Evita que los botones se encojan */
+}
+.item-actions form {
+    margin: 0;
+}
+.item-actions .btn {
+    width: 180px; /* Ancho fijo para los botones */
+    text-align: center;
+}
+
+
+/* --- NUEVO: Botón de Peligro (Rojo) --- */
+.btn-danger {
+    background-color: #D0021B; /* Rojo */
+    color: white;
+}
+.btn-danger:hover {
+    background-color: #F5515F;
+}
+
+/* --- NUEVO: Mensaje de lista vacía --- */
+.empty-message {
+    color: #BDBDBD;
+    padding: 1rem;
+}

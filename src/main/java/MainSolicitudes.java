@@ -13,7 +13,7 @@ public class MainSolicitudes {
 
     try {
       // Pedir todas las solicitudes guardadas en la base de datos
-      List<SolicitudEliminacion> solicitudes = repoSolicitudes.getSolicitudes();
+      List<SolicitudEliminacion> solicitudes = repoSolicitudes.getSolicitudesPendientes();
 
       if (solicitudes.isEmpty()) {
         System.out.println("No hay solicitudes registradas en la base de datos.");
