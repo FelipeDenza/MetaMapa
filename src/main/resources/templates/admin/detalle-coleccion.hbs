@@ -6,6 +6,9 @@
     <title>MetaMapa - {{coleccion.nombre}}</title>
        <link rel="stylesheet" href="/assets/main.css">
        <link rel="stylesheet" href="/assets/colecciones.css">
+        <script async
+             src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC6SKnffDsI1VL7aRstV7wE-79ibP0BGl0&callback=console.debug&libraries=maps,marker&v=beta">
+           </script>
 </head>
 <body>
 
@@ -72,6 +75,18 @@
             </section>
 
         </div>
+
+ <gmp-map center="23,23" zoom="4" map-id="DEMO_MAP_ID" class="mapa">
+
+           {{#each capturas}}
+             <gmp-advanced-marker
+                 position="{{this.latitud}},{{this.longitud}}"
+                 title="{{this.titulo}}"
+             ></gmp-advanced-marker>
+           {{/each}}
+
+         </gmp-map>
+
     </main>
   {{>templates/partials/_footer}}
 </body>

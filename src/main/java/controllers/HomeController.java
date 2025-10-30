@@ -3,6 +3,7 @@ import com.google.gson.Gson;
 import dominio.Informacion.HechoDinamico;
 import dominio.Rol;
 import dto.HechoParaMapaDTO;
+import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import io.javalin.http.Context;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -12,12 +13,13 @@ import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 import repositorios.RepositorioHechosDinamicos;
 
-public class HomeController {
+public class HomeController implements WithSimplePersistenceUnit {
 
+  Map<String, Object> model = new HashMap<>();
 
   public Map<String, Object> index(@NotNull Context ctx) {
 
-
+    withTransaction(() -> {
     String filtroParametro = ctx.queryParam("likeNombre");
 
 
@@ -29,6 +31,7 @@ public class HomeController {
     if (filtroParametro == null || filtroParametro.isBlank()) {
       capturas = rp.buscarTodos();
     } else {
+      System.out.println(filtroParametro);
       capturas = rp.buscarPorTexto(filtroParametro);
     }
     List<HechoParaMapaDTO> listaParaElMapa = new ArrayList<>();
@@ -48,8 +51,7 @@ public class HomeController {
     Gson gson = new Gson();
     String capturasJson = gson.toJson(listaParaElMapa);
 
-    Map<String, Object> model = new HashMap<>();
-    System.out.println(capturasJson); // Ahora imprimirá una lista (llena o vacía)
+    System.out.println(capturasJson);
 
     model.put("filtroActual", filtroParametro);
 
@@ -61,14 +63,11 @@ public class HomeController {
 
     model.put("esAdmin", userRol == Rol.ADMIN);
     model.put("estaLogueado", userRol != null);
+    });
     return model;
 
   }
 
-
-//  public  Map<String, Object> mostrarHecho(@NotNull Context ctx) {
-//    String filtroParametro = ctx.queryParam("likeNombre");
-//  }
 
 }
 

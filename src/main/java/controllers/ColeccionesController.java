@@ -1,12 +1,17 @@
 package controllers;
 
+import agregador.AgregadorF;
 import dominio.Criterio.Criterio;
 import dominio.Criterio.CriterioPorCategoria;
 import dominio.Criterio.CriterioPorFecha;
 import dominio.Informacion.Coleccion;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
+import com.google.gson.Gson;
+import dominio.Informacion.HechoDinamico;
 import dominio.Rol;
+import dto.HechoParaMapaDTO;
+import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import io.javalin.http.Context;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -17,11 +22,13 @@ import java.util.Map;
 import repositorios.RepositorioColeccion;
 import repositorios.RepositorioFuente;
 
-public class ColeccionesController {
+public class ColeccionesController  implements WithSimplePersistenceUnit {
 
 
   public void crear(Context ctx) {
 
+
+    withTransaction(() -> {
     RepositorioColeccion rc = RepositorioColeccion.getInstance();
     RepositorioFuente rf = RepositorioFuente.getInstance();
 
@@ -54,21 +61,31 @@ public class ColeccionesController {
 
     Fuente fuente = null;
 
-        //HAY QUE VER EL CASO CUANDO HAY MAS DE 1 FUENTE
-        // COMO HACER CON LAS FUENTES DINAMICAS
     if (fuentesIds != null && !fuentesIds.isEmpty()) {
-      String primerIdStr = fuentesIds.get(0);
-      long id = Long.parseLong(primerIdStr);
-      fuente = rf.findById(id);
-    } else {
+        if (fuentesIds.size() == 1) {
+          String primerIdStr = fuentesIds.get(0);
+          long id = Long.parseLong(primerIdStr);
+          fuente = rf.findById(id);
+        }else{
+          AgregadorF agregador = new AgregadorF();
+          for (String idStr : fuentesIds) {
+            long id = Long.parseLong(idStr);
+            Fuente f = rf.findById(id);
+            if (f != null) {
+              agregador.addFuente(f);
+            }
+          }
+          fuente = agregador;
+        }
 
+    } else {
       ctx.status(400).result("Debe seleccionar al menos una fuente");
       return;
     }
 
     Coleccion nuevaColeccion = new Coleccion();
 
-
+    //Esto que seria
     String handle = "sjciwjcjcwe";
 
     nuevaColeccion.crear(
@@ -81,7 +98,8 @@ public class ColeccionesController {
     );
 
 
-    rc.guardar(nuevaColeccion);
+      rc.guardar(nuevaColeccion);
+    });
 
     ctx.redirect("/admin/colecciones");
   }
@@ -104,10 +122,15 @@ public class ColeccionesController {
   }
 
   public Map<String, Object> mostrarColecciones(Context ctx){
-    RepositorioColeccion rc = RepositorioColeccion.getInstance();
-    RepositorioFuente rf = RepositorioFuente.getInstance();
-    List<Fuente> listaDeFuentes = rf.getAllFuentes();
+
+
     Map<String, Object> model = new HashMap<>();
+
+    withTransaction(() -> {
+      RepositorioColeccion rc = RepositorioColeccion.getInstance();
+      RepositorioFuente rf = RepositorioFuente.getInstance();
+      List<Fuente>  listaDeFuentes = rf.getAllFuentes();
+
 
 
     Rol userRol = ctx.sessionAttribute("user_rol");
@@ -117,12 +140,10 @@ public class ColeccionesController {
     model.put("fuentes", listaDeFuentes);
     List<Coleccion> colecciones = rc.buscarTodas();
 
-    System.out.println(colecciones.get(0).getCriteriosPertenencia().get(0));
-    System.out.println(colecciones.get(0).getId());
 
 
     model.put("colecciones", colecciones);
-
+  });
 
     return model;
 
@@ -130,15 +151,15 @@ public class ColeccionesController {
 
   public void mostrarHechosColeccion(Context ctx) {
 
-    // 1. OBTENER EL ID DE LA URL
-    // ctx.pathParamAsClass() es una forma segura de obtener y convertir el ID
+    Map<String, Object> model = new HashMap<>();
+    withTransaction(() -> {
     Long idColeccion = ctx.pathParamAsClass("id", Long.class).getOrDefault(null);
 
-    // 2. BUSCAR LA COLECCIÓN
     RepositorioColeccion rc = RepositorioColeccion.getInstance();
-    Coleccion coleccion = rc.buscarPorId(idColeccion); // Asumo que tienes findById
 
-    // 3. MANEJAR "NO ENCONTRADO" (Error 404)
+
+    Coleccion coleccion = rc.buscarPorId(idColeccion);
+
     if (coleccion == null) {
       ctx.status(404).result("Colección no encontrada.");
       return; // Detiene la ejecución
@@ -146,8 +167,6 @@ public class ColeccionesController {
 
     List<Hecho> h = coleccion.obtenerHechos(false);
 
-    // 4. PREPARAR EL MODELO (EL MAP)
-    Map<String, Object> model = new HashMap<>();
 
     Rol userRol = ctx.sessionAttribute("user_rol");
 
@@ -157,7 +176,22 @@ public class ColeccionesController {
     model.put("coleccion", coleccion);
     model.put("cantidadHechos", h.size());
 
-    // 6. RENDERIZAR LA PLANTILLA
+    List<HechoParaMapaDTO> listaParaElMapa = new ArrayList<>();
+
+    for (Hecho hecho : h) {
+
+      String titulo = hecho.getTitulo();
+      double lat = hecho.getUbicacion().getLatitud();
+      double lng = hecho.getUbicacion().getLongitud();
+
+      listaParaElMapa.add(
+          new HechoParaMapaDTO(titulo, lat, lng)
+      );
+    }
+
+    model.put("capturas", listaParaElMapa);
+
+    });
     ctx.render("admin/detalle-coleccion.hbs", model);
   }
 

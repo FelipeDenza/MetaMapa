@@ -18,20 +18,9 @@ public class RepositorioFuente implements WithSimplePersistenceUnit  {
   }
 
   public void guardar(Fuente fuente) {
-    try {
-      entityManager().getTransaction().begin();
 
-      entityManager().persist(fuente);
+    entityManager().persist(fuente);
 
-      entityManager().getTransaction().commit();
-
-    } catch (Exception e) {
-
-      if (entityManager().getTransaction().isActive()) {
-        entityManager().getTransaction().rollback();
-      }
-      throw e;
-    }
   }
 
   public Fuente findById(Long id) {

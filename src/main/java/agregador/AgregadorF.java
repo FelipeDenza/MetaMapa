@@ -16,7 +16,7 @@ public class AgregadorF extends Fuente{
   @ManyToMany
   private List<Fuente> fuentes = new ArrayList<>();
   public AgregadorF() {
-    this.setNombre("Agregador");
+    super.setNombre("Agregador");;
     this.setEsExterna(false);
   }
 
@@ -27,9 +27,33 @@ public class AgregadorF extends Fuente{
           .collect(Collectors.toList());
       //agregar si faltan mas hechos
   }
+  private void actualizarNombreCompuesto() {
+    // 1. Recolecta todos los nombres de la lista 'fuentes'
+    List<String> nombres = this.fuentes.stream()
+        .map(Fuente::getNombre)
+        .collect(Collectors.toList());
+
+    // 2. Únelos con una coma y un espacio
+    String listaDeNombres = String.join(", ", nombres);
+
+    // 3. Crea el nombre final con el prefijo
+    String nombreCompuesto = "Agregador: " + listaDeNombres;
+
+    // 4. Establece el nombre usando el setter de la clase padre 'Fuente'
+    super.setNombre(nombreCompuesto);
+  }
+
+  @Override
+  public void setNombre(String nombre) {
+    super.setNombre(nombre);
+  }
+
 
   public void addFuente(Fuente fuente){
+
     fuentes.add(fuente);
+    actualizarNombreCompuesto();
+
   }
 
   private List<Hecho> leerFuente(Fuente fuente){

@@ -19,23 +19,8 @@ public class RepositorioContribuyentes implements WithSimplePersistenceUnit {
   }
 
   public void registrar(Contribuyente contribuyente) {
-    try {
 
-
-
-      entityManager().getTransaction().begin();
-
-      entityManager().persist(contribuyente);
-
-      entityManager().getTransaction().commit();
-
-    } catch (Exception e) {
-
-      if (entityManager().getTransaction().isActive()) {
-        entityManager().getTransaction().rollback();
-      }
-      throw e;
-    }
+    entityManager().persist(contribuyente);
 
   }
 

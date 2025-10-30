@@ -22,20 +22,9 @@ public class RepositorioSolicitudes implements WithSimplePersistenceUnit {
 
 
     public void agregar(SolicitudEliminacion solicitud) {
-        try {
-            entityManager().getTransaction().begin();
 
-            entityManager().persist(solicitud);
+        entityManager().persist(solicitud);
 
-            entityManager().getTransaction().commit();
-
-        } catch (Exception e) {
-
-            if (entityManager().getTransaction().isActive()) {
-                entityManager().getTransaction().rollback();
-            }
-            throw e;
-        }
     }
 
 
@@ -45,8 +34,7 @@ public class RepositorioSolicitudes implements WithSimplePersistenceUnit {
 
         TypedQuery<SolicitudEliminacion> query = entityManager().createQuery(hql, SolicitudEliminacion.class);
 
-        // Aquí le dices que solo traiga las que están PENDIENTE
-        query.setParameter("estado", EstadoSolicitud.PENDIENTE); // Asumiendo que tienes un Enum 'EstadoSolicitud'
+        query.setParameter("estado", EstadoSolicitud.PENDIENTE);
 
         return query.getResultList();
     }
@@ -57,7 +45,6 @@ public class RepositorioSolicitudes implements WithSimplePersistenceUnit {
         TypedQuery<String> query = entityManager().createQuery(hql, String.class);
         query.setParameter("estado", EstadoSolicitud.ACEPTADA);
 
-        // Esto ya devuelve la List<String>, no necesitas stream() ni map()
         return query.getResultList();
 
     }

@@ -21,20 +21,9 @@ public class RepositorioColeccion implements WithSimplePersistenceUnit {
   }
 
   public void guardar(Coleccion coleccion) {
-    try {
-      entityManager().getTransaction().begin();
 
       entityManager().persist(coleccion);
 
-      entityManager().getTransaction().commit();
-
-    } catch (Exception e) {
-
-      if (entityManager().getTransaction().isActive()) {
-        entityManager().getTransaction().rollback();
-      }
-      throw e;
-    }
   }
 
   public Coleccion buscarPorId(Long id) {

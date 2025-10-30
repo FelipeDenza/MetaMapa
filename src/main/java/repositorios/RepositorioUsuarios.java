@@ -21,31 +21,11 @@ public class RepositorioUsuarios implements WithSimplePersistenceUnit {
   }
 
   public Usuario registrar(String nombre, String contrasenia, Rol rol) {
-    try {
+    Usuario usuario = new Usuario(nombre, contrasenia, rol);
+    entityManager().persist(usuario);
+    return usuario;
 
 
-
-      entityManager().getTransaction().begin();
-
-      Usuario usuario = new Usuario(nombre, contrasenia, rol);
-      entityManager().persist(usuario);
-
-      entityManager().getTransaction().commit();
-
-      return usuario;
-
-    } catch (Exception e) {
-
-      if (entityManager().getTransaction().isActive()) {
-        entityManager().getTransaction().rollback();
-      }
-      throw e;
-    }
-
-  }
-
-  public long contar() {
-    return entityManager().createQuery("from Usuario").getResultStream().count();
   }
 
   public Usuario buscar(String nombre, String contrasenia) {

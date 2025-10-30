@@ -29,19 +29,39 @@ public class Router {
     app.get("/logout", sController::logout);
 
     app.get("/register", sController::showRegister);
-    app.post("/register", sController::register);
+
+    app.post("/register", ctx -> {
+      sController.register(ctx);
+      ctx.status(201);
+    });
 
     app.get("/solicitud_eliminacion", hController :: showSolicitudEliminacion);
-    app.post("/solicitud_eliminacion", hController ::crearSolicitudEliminacion);
 
-    app.get("/hecho_nuevo", ctx -> ctx.render("hecho_nuevo.hbs"));
-    app.post("/hecho_nuevo", hController :: crearHechoDinamico);
+    app.post("/solicitud_eliminacion",ctx -> {
+      hController.crearSolicitudEliminacion(ctx);
+      ctx.status(201);
+    });
+
+    app.get("/hecho_nuevo", ctx -> ctx.render("hecho_nuevo.hbs", hController.FormHechoDinamica(ctx)));
+
+    app.post("/hecho_nuevo",  ctx -> {
+      hController.crearHechoDinamico(ctx);
+      ctx.status(201);
+    }
+    );
 
 
     //ADMIN
-    app.get("/admin/colecciones", ctx ->ctx.render("admin/colecciones.hbs", coleccionesController.mostrarColecciones(ctx)), ADMIN);
+    app.get("/admin/colecciones",
+        ctx ->ctx.render("admin/colecciones.hbs", coleccionesController.mostrarColecciones(ctx)),
+        ADMIN);
     app.get("/admin/colecciones/crear", ctx -> ctx.render("admin/nueva-coleccion.hbs", coleccionesController.mostrarFormularioCrear(ctx)), ADMIN);
-    app.post("/admin/colecciones/crear", coleccionesController :: crear, ADMIN);
+
+    app.post("/admin/colecciones/crear", ctx -> {
+      coleccionesController.crear(ctx);
+      ctx.status(201);
+    }, ADMIN);
+
     app.get("/admin/colecciones/{id}/hechos",  coleccionesController::mostrarHechosColeccion, ADMIN);
 
     app.get("/admin/solicitudes_eliminacion",  solicitudesEliminacionController::mostrarSolicitudes, ADMIN);

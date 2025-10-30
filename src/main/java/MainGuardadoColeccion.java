@@ -19,13 +19,13 @@ public class MainGuardadoColeccion {
     // PARA PROBAR HAY QUE CAMBIAR LAS CONGIGS DE LA DB EN persistence.xml
     RepositorioColeccion repo = RepositorioColeccion.getInstance();
 
-    FuenteEstatica fuente = new FuenteEstatica("FEMuerteViales", "src/test/resources/muertes_viales.csv", TipoFuenteEstatica.MUERTES_VIALES);
+    FuenteEstatica fuente = new FuenteEstatica("FEMfires-all", "src/test/resources/muertes_viales.csv", TipoFuenteEstatica.MUERTES_VIALES);
 
 
     CriterioPorCategoria criterioPorCategoria = new CriterioPorCategoria("Incendio");
 
     CriterioPorFecha criterioPorFecha = new CriterioPorFecha(
-        LocalDateTime.of(2025, 1, 1,0,0),
+        LocalDateTime.of(2093, 1, 1,0,0),
         LocalDateTime.of(2025, 12, 31,0,0)
     );
 
@@ -51,35 +51,35 @@ public class MainGuardadoColeccion {
 
 
   public static void main(String[] args) {
-//    guardarColeccionFuenteEstatica();
+    guardarColeccionFuenteEstatica();
 
     RepositorioColeccion repoColeccion = RepositorioColeccion.getInstance();
 
 // 2. Busca la colección (con JOIN FETCH)
     Coleccion coleccion = repoColeccion.buscarPorId(16L); // Busca la Coleccion con ID 1
 
-    if (coleccion != null) {
-
-
-      System.out.println("Colección encontrada: " + coleccion.getTitulo());
-      System.out.println("Fuente: " + coleccion.getFuente().getUrl()); // Ej: "FuenteEstatica"
-      System.out.println("Criterios: " + coleccion.getCriteriosPertenencia().size());
-
-
-
-
-      List<Hecho> hechos = coleccion.obtenerHechos(false);
-
-
-
-
-      System.out.println("--- Hechos Encontrados (" + hechos.size() + ") ---");
-      for (Hecho hecho : hechos) {
-        System.out.println(hecho.toString()); // O como quieras mostrarlos
-      }
-
-    } else {
-      System.out.println("No se encontró la colección con ese ID.");
-   }
+//    if (coleccion != null) {
+//
+//
+//      System.out.println("Colección encontrada: " + coleccion.getTitulo());
+//      System.out.println("Fuente: " + coleccion.getFuente().getUrl()); // Ej: "FuenteEstatica"
+//      System.out.println("Criterios: " + coleccion.getCriteriosPertenencia().size());
+//
+//
+//
+//
+//      List<Hecho> hechos = coleccion.obtenerHechos(false);
+//
+//
+//
+//
+//      System.out.println("--- Hechos Encontrados (" + hechos.size() + ") ---");
+//      for (Hecho hecho : hechos) {
+//        System.out.println(hecho.toString()); // O como quieras mostrarlos
+//      }
+//
+//    } else {
+//      System.out.println("No se encontró la colección con ese ID.");
+//   }
   }
 }

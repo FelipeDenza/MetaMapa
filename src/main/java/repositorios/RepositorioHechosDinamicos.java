@@ -19,20 +19,9 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
   }
 
   public void guardar(HechoDinamico hechoDinamico) {
-    try {
-      entityManager().getTransaction().begin();
 
-      entityManager().persist(hechoDinamico);
+    entityManager().persist(hechoDinamico);
 
-      entityManager().getTransaction().commit();
-
-    } catch (Exception e) {
-
-      if (entityManager().getTransaction().isActive()) {
-        entityManager().getTransaction().rollback();
-      }
-      throw e;
-    }
   }
 
   public List<HechoDinamico> buscarPorTexto(String textoBusqueda) {

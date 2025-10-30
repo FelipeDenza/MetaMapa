@@ -1,6 +1,7 @@
 package controllers;
 
 import dominio.Rol;
+import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import io.javalin.http.Context;
 
 import java.util.HashMap;
@@ -8,9 +9,10 @@ import java.util.Map;
 import repositorios.RepositorioUsuarios;
 import dominio.Usuario;
 
-public class SessionController {
+public class SessionController implements WithSimplePersistenceUnit {
 
   public void show(Context context) {
+
     if (context.sessionAttribute("user_id") != null) {
       context.sessionAttribute("logeado", true);
       context.redirect("/");
@@ -39,6 +41,7 @@ public class SessionController {
 
   public void login(Context context) {
     try {
+      withTransaction(() -> {
       var usuario = RepositorioUsuarios.getInstance().buscar(
           context.formParam("nombre"),
           context.formParam("password")
@@ -50,7 +53,7 @@ public class SessionController {
       Map<String, Object> modelo = new HashMap<>();
 
       modelo.put("nombre", "usuario.getNombre()");
-
+      });
       context.redirect("/");
 
     } catch (Exception e) {
@@ -62,7 +65,7 @@ public class SessionController {
 
   public void register(Context context) {
     try {
-
+      withTransaction(() -> {
       RepositorioUsuarios rp = RepositorioUsuarios.getInstance();
 
       if (rp.buscarPorNombre(context.formParam("nombre")).isPresent()) {
@@ -79,6 +82,7 @@ public class SessionController {
           rol
       );
 
+      });
       context.redirect("/login");
 
     } catch (Exception e) {

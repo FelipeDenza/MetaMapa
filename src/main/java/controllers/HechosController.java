@@ -3,12 +3,14 @@ package controllers;
 import dominio.Informacion.HechoDinamico;
 import dominio.Informacion.Ubicacion.Ubicacion;
 import dominio.Rol;
+import dominio.Solicitud.DetectorDeSpam;
 import dominio.Solicitud.EstadoSolicitud;
 import dominio.Solicitud.SolicitudEliminacion;
 import dominio.Usuario;
 import dominio.contribuyentePreg.Contribuyente;
 import dominio.contribuyentePreg.ContribuyenteAnonimo;
 import dominio.contribuyentePreg.ContribuyenteIdentificado;
+import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import io.javalin.http.Context;
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -21,20 +23,20 @@ import repositorios.RepositorioHechosDinamicos;
 import repositorios.RepositorioSolicitudes;
 import repositorios.RepositorioUsuarios;
 
-public class HechosController {
-
-  public void solicitarEliminacionHecho(){
-
-  }
+public class HechosController  implements WithSimplePersistenceUnit {
 
   public Map<String, Object> mostrarHecho(@NotNull Context ctx) {
-    String idStr = ctx.pathParam("id");
-    Long id = Long.parseLong(idStr);
-    RepositorioHechosDinamicos rp = RepositorioHechosDinamicos.getInstance();
+
+    Map<String, Object> model = new HashMap<>();
+
+    withTransaction(() -> {
+      String idStr = ctx.pathParam("id");
+      Long id = Long.parseLong(idStr);
+
+      RepositorioHechosDinamicos rp = RepositorioHechosDinamicos.getInstance();
 
     HechoDinamico hecho = rp.buscarPorId(id);
 
-    Map<String, Object> model = new HashMap<>();
     model.put("id", hecho.getId()); //para que lo pueda usar en la solicitud de eliminacion
     model.put("titulo", hecho.getTitulo());
     model.put("descripcion", hecho.getDescripcion());
@@ -45,14 +47,9 @@ public class HechosController {
     Rol userRol = ctx.sessionAttribute("user_rol");
     model.put("esAdmin", userRol == Rol.ADMIN);
     model.put("estaLogueado", userRol != null);
-
+  });
     return model;
   }
-
-  // public Map<String, Object> crearHecho (@NotNull Context ctx) {
-  //  String idStr = ctx.pathParam("id");
-  //  Long id = Long.parseLong(idStr);
-  //}
 
   public void showSolicitudEliminacion(Context ctx) {
     String hechoIdStr = ctx.queryParam("hechoId");
@@ -68,35 +65,54 @@ public class HechosController {
   }
 
  public void crearSolicitudEliminacion(Context ctx) {
+   withTransaction(() -> {
     RepositorioSolicitudes repoSolicitudes = RepositorioSolicitudes.getInstance();
-    RepositorioHechosDinamicos repoHechosDinamicos = RepositorioHechosDinamicos.getInstance();
+   RepositorioHechosDinamicos repoHechosDinamicos = RepositorioHechosDinamicos.getInstance();
 
-    String hechoIdStr = ctx.formParam("hechoId");
-    Long hechoId = Long.parseLong(hechoIdStr);
+   String hechoIdStr = ctx.formParam("hechoId");
+   Long hechoId = Long.parseLong(hechoIdStr);
 
-    HechoDinamico hecho= repoHechosDinamicos.buscarPorId(hechoId);
+     HechoDinamico hecho = repoHechosDinamicos.buscarPorId(hechoId);
+
+     //TODO - Como era lo del detector
+     //DetectorDeSpam ds = new DetectorDeSpam(null);
+     SolicitudEliminacion solicitud = new SolicitudEliminacion(
+         hecho.getTitulo(),
+         ctx.formParam("motivo"),
+         null
+     );
 
 
-    //  <---->>>   agreagar (o ver si q onda) detector de spam
-    SolicitudEliminacion solicitud = new SolicitudEliminacion(
-        hecho.getTitulo(),
-        ctx.formParam("motivo"),
-        null
-    );
+     repoSolicitudes.agregar(solicitud);
+   });
+
+   ctx.status(201);
+
+ }
 
 
+  public Map<String, Object>  FormHechoDinamica(Context ctx) {
+    Map<String, Object> model = new HashMap<>();
+    Rol userRol = ctx.sessionAttribute("user_rol");
 
-    repoSolicitudes.agregar(solicitud);
-    ctx.result("Solicitud creada correctamente.");
+    model.put("esAdmin", userRol == Rol.ADMIN);
+    model.put("estaLogueado", userRol != null);
+
+    return model;
   }
 
+
+
   public void crearHechoDinamico(Context ctx) {
-    RepositorioHechosDinamicos repoHechos = RepositorioHechosDinamicos.getInstance();
-    RepositorioUsuarios repoUsuarios = RepositorioUsuarios.getInstance();
-    RepositorioContribuyentes repoContribuyentes = RepositorioContribuyentes.getInstance();
+
 
 
     try {
+
+      withTransaction(() -> {
+        RepositorioHechosDinamicos repoHechos = RepositorioHechosDinamicos.getInstance();
+        RepositorioUsuarios repoUsuarios = RepositorioUsuarios.getInstance();
+        RepositorioContribuyentes repoContribuyentes = RepositorioContribuyentes.getInstance();
 
       String fechaSucesoStr = ctx.formParam("fechaDelSuceso");
       String latStr = ctx.formParam("latitud");
@@ -111,9 +127,12 @@ public class HechosController {
       double longitud = Double.parseDouble(lonStr);
       Ubicacion ubicacion = new Ubicacion(longitud, latitud);
 
-      Contribuyente cont;
+
+
 
       Long id = ctx.sessionAttribute("user_id");
+
+      Contribuyente cont;
 
       if (id != null){
 
@@ -121,9 +140,10 @@ public class HechosController {
 
         if (u == null) {
 
-          throw new Exception("Usuario de sesión no válido.");
+          ctx.status(404).result("Usuario de sesión no válido.");
 
         }
+
         cont = repoContribuyentes.buscarPorID(id);
 
         if (cont == null) {
@@ -152,7 +172,9 @@ public class HechosController {
 
       repoHechos.guardar(hecho);
 
-      ctx.redirect("/home");
+        });
+
+      ctx.status(200).redirect("/home");
 
     } catch (Exception e) {
       ctx.status(400);
