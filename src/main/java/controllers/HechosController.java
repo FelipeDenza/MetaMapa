@@ -51,7 +51,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
     return model;
   }
 
-  public void showSolicitudEliminacion(Context ctx) {
+  public Map<String, Object>  showSolicitudEliminacion(Context ctx) {
     String hechoIdStr = ctx.queryParam("hechoId");
     Long hechoId = Long.parseLong(hechoIdStr);
 
@@ -61,34 +61,10 @@ public class HechosController  implements WithSimplePersistenceUnit {
 
     model.put("esAdmin", userRol == Rol.ADMIN);
     model.put("estaLogueado", userRol != null);
-    ctx.render("solicitud_eliminacion.hbs", model);
+    return model;
   }
 
- public void crearSolicitudEliminacion(Context ctx) {
-   withTransaction(() -> {
-    RepositorioSolicitudes repoSolicitudes = RepositorioSolicitudes.getInstance();
-   RepositorioHechosDinamicos repoHechosDinamicos = RepositorioHechosDinamicos.getInstance();
 
-   String hechoIdStr = ctx.formParam("hechoId");
-   Long hechoId = Long.parseLong(hechoIdStr);
-
-     HechoDinamico hecho = repoHechosDinamicos.buscarPorId(hechoId);
-
-     //TODO - Como era lo del detector
-     //DetectorDeSpam ds = new DetectorDeSpam(null);
-     SolicitudEliminacion solicitud = new SolicitudEliminacion(
-         hecho.getTitulo(),
-         ctx.formParam("motivo"),
-         null
-     );
-
-
-     repoSolicitudes.agregar(solicitud);
-   });
-
-   ctx.status(201);
-
- }
 
 
   public Map<String, Object>  FormHechoDinamica(Context ctx) {
@@ -109,7 +85,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
 
     try {
 
-      withTransaction(() -> {
+
         RepositorioHechosDinamicos repoHechos = RepositorioHechosDinamicos.getInstance();
         RepositorioUsuarios repoUsuarios = RepositorioUsuarios.getInstance();
         RepositorioContribuyentes repoContribuyentes = RepositorioContribuyentes.getInstance();
@@ -131,7 +107,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
 
 
       Long id = ctx.sessionAttribute("user_id");
-
+      withTransaction(() -> {
       Contribuyente cont;
 
       if (id != null){

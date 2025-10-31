@@ -10,6 +10,22 @@ import io.javalin.Javalin;
 import controllers.HomeController;
 
 public class Router {
+  // TODO GENERAL
+  //  -> Que vamos a poner en la pagina Home
+  //  -> Users recorrer colecciones
+  //  -> Mejorar pagina de login y register
+
+  //TODO - USER
+  // -> Mis hechos (historial de creacion de hechos dinamicos)
+  // -> Mis solicitudes (historial de solicitudes de eliminacion)
+  // -> Perfil
+
+  //TODO - ADMIN
+  // -> Estadisitcias
+  // -> solicitudes_hechos (VER, ACEPTAR, ACEPTAR CON CAMBIOS, ELIMINAR)
+  // -> Fuentes( CREAR, ELIMINAR)
+  // -> Colecciones (EDITAR, ELIMINAR)
+  // -> Eliminar y cancelar eliminacion de hechos(Probar si andan hechos bloqueados)
 
 
   public void configure(Javalin app) {
@@ -26,23 +42,22 @@ public class Router {
 
     app.get("/login", sController::show);
     app.post("/login", sController::login);
+
     app.get("/logout", sController::logout);
 
     app.get("/register", sController::showRegister);
+    app.post("/register", sController::register);
 
-    app.post("/register", ctx -> {
-      sController.register(ctx);
-      ctx.status(201);
-    });
-
-    app.get("/solicitud_eliminacion", hController :: showSolicitudEliminacion);
+    app.get("/solicitud_eliminacion",ctx ->ctx.render("solicitud_eliminacion.hbs",
+        hController.showSolicitudEliminacion(ctx)));
 
     app.post("/solicitud_eliminacion",ctx -> {
-      hController.crearSolicitudEliminacion(ctx);
+      solicitudesEliminacionController.crearSolicitudEliminacion(ctx);
       ctx.status(201);
     });
 
-    app.get("/hecho_nuevo", ctx -> ctx.render("hecho_nuevo.hbs", hController.FormHechoDinamica(ctx)));
+    app.get("/hecho_nuevo", ctx -> ctx.render("hecho_nuevo.hbs",
+        hController.FormHechoDinamica(ctx)));
 
     app.post("/hecho_nuevo",  ctx -> {
       hController.crearHechoDinamico(ctx);
@@ -51,20 +66,29 @@ public class Router {
     );
 
 
-    //ADMIN
     app.get("/admin/colecciones",
-        ctx ->ctx.render("admin/colecciones.hbs", coleccionesController.mostrarColecciones(ctx)),
-        ADMIN);
-    app.get("/admin/colecciones/crear", ctx -> ctx.render("admin/nueva-coleccion.hbs", coleccionesController.mostrarFormularioCrear(ctx)), ADMIN);
+        ctx ->ctx.render("admin/colecciones.hbs",
+            coleccionesController.mostrarColecciones(ctx)),
+            ADMIN);
+    app.get("/admin/colecciones/crear",
+        ctx -> ctx.render("admin/nueva-coleccion.hbs",
+            coleccionesController.mostrarFormularioCrear(ctx))
+           , ADMIN);
 
-    app.post("/admin/colecciones/crear", ctx -> {
-      coleccionesController.crear(ctx);
+    app.post("/admin/colecciones/crear",
+        ctx -> { coleccionesController.crear(ctx);
       ctx.status(201);
     }, ADMIN);
 
-    app.get("/admin/colecciones/{id}/hechos",  coleccionesController::mostrarHechosColeccion, ADMIN);
+    app.get("/admin/colecciones/{id}/hechos",
+        ctx -> ctx.render("admin/detalle-coleccion.hbs",
+        coleccionesController.mostrarHechosColeccion(ctx)),
+        ADMIN);
 
-    app.get("/admin/solicitudes_eliminacion",  solicitudesEliminacionController::mostrarSolicitudes, ADMIN);
+    app.get("/admin/solicitudes_eliminacion",
+        ctx -> ctx.render("admin/solicitudes_eliminacion.hbs",
+        solicitudesEliminacionController.mostrarSolicitudes(ctx))
+        , ADMIN);
 
 
   }

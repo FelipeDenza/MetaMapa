@@ -15,11 +15,10 @@ import repositorios.RepositorioHechosDinamicos;
 
 public class HomeController implements WithSimplePersistenceUnit {
 
-  Map<String, Object> model = new HashMap<>();
 
   public Map<String, Object> index(@NotNull Context ctx) {
+    Map<String, Object> model = new HashMap<>();
 
-    withTransaction(() -> {
     String filtroParametro = ctx.queryParam("likeNombre");
 
 
@@ -63,7 +62,7 @@ public class HomeController implements WithSimplePersistenceUnit {
 
     model.put("esAdmin", userRol == Rol.ADMIN);
     model.put("estaLogueado", userRol != null);
-    });
+
     return model;
 
   }

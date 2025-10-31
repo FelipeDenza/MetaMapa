@@ -1,49 +1,51 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="/assets/main.css">
-             <script async
-                         src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC6SKnffDsI1VL7aRstV7wE-79ibP0BGl0&callback=console.debug&libraries=maps,marker&v=beta">
-                 </script>
-    <title>MetaMapa - {{titulo}}</title>
-</head>
-<body>
+    <!doctype html>
+    <html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/assets/main.css">
+                 <script async
+                             src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC6SKnffDsI1VL7aRstV7wE-79ibP0BGl0&callback=console.debug&libraries=maps,marker&v=beta">
+                     </script>
+        <title>MetaMapa - {{titulo}}</title>
+    </head>
+    <body>
 
 
- {{>templates/partials/_header}}
+     {{>templates/partials/_header}}
 
 
-<main>
-    <!-- Información del hecho -->
-    <div class="container">
-        <h1>{{titulo}}</h1>
-        <p><strong>Descripción:</strong> {{descripcion}}</p>
-        <p><strong>Categoría:</strong> {{categoria}}</p>
-        <p><strong>latitud:</strong> {{latitud}}</p>
-        <p><strong>longitud:</strong> {{longitud}}</p>
-        <p><strong>Fecha del suceso:</strong> {{fechaDelSuceso}}</p>
-        <form action="/solicitud_eliminacion" method="GET">
-            <input type="hidden" name="hechoId" value="{{id}}">
-            <button type="submit" class="solicitud">Solicitar eliminación</button>
-        </form>
-    </div>
-     <div class="caja-mapa">
+    <main>
+        <!-- Información del hecho -->
+        <div class="container">
+            <h1>{{titulo}}</h1>
+            <p><strong>Descripción:</strong> {{descripcion}}</p>
+            <p><strong>Categoría:</strong> {{categoria}}</p>
+            <p><strong>latitud:</strong> {{latitud}}</p>
+            <p><strong>longitud:</strong> {{longitud}}</p>
+            <p><strong>Fecha del suceso:</strong> {{fechaDelSuceso}}</p>
+            {{#if estaLogueado}}
+            <form action="/solicitud_eliminacion" method="GET">
+                <input type="hidden" name="hechoId" value="{{id}}">
+                <button type="submit" class="solicitud">Solicitar eliminación</button>
+            </form>
+        {{/if}}
+        </div>
+         <div class="caja-mapa">
 
-            <gmp-map center="{{latitud}},{{longitud}}" zoom="4" map-id="DEMO_MAP_ID" class="mapa">
-
-
-                <gmp-advanced-marker
-                    position="{{latitud}},{{longitud}}"
-                    title="{{titulo}}"
-                ></gmp-advanced-marker>
+                <gmp-map center="{{latitud}},{{longitud}}" zoom="4" map-id="DEMO_MAP_ID" class="mapa">
 
 
-        </gmp-map>
-</main>
+                    <gmp-advanced-marker
+                        position="{{latitud}},{{longitud}}"
+                        title="{{titulo}}"
+                    ></gmp-advanced-marker>
 
-{{>templates/partials/_footer}}
 
-</body>
-</html>
+            </gmp-map>
+    </main>
+
+    {{>templates/partials/_footer}}
+
+    </body>
+    </html>

@@ -149,7 +149,7 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
 
   }
 
-  public void mostrarHechosColeccion(Context ctx) {
+  public Map<String, Object>  mostrarHechosColeccion(Context ctx) {
 
     Map<String, Object> model = new HashMap<>();
     withTransaction(() -> {
@@ -192,7 +192,7 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
     model.put("capturas", listaParaElMapa);
 
     });
-    ctx.render("admin/detalle-coleccion.hbs", model);
+    return model;
   }
 
 

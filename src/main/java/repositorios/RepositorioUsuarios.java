@@ -3,6 +3,7 @@ package repositorios;
 import dominio.Rol;
 import dominio.Usuario;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
+import java.util.List;
 import java.util.Optional;
 import javax.persistence.NoResultException;
 import org.apache.commons.codec.digest.DigestUtils;
@@ -30,27 +31,31 @@ public class RepositorioUsuarios implements WithSimplePersistenceUnit {
 
   public Usuario buscar(String nombre, String contrasenia) {
 
-    return entityManager()
-        .createQuery("from Usuario where nombre = :nombre and hashPassorwd = :hashPassorwd"
-            , Usuario.class)
+    List<Usuario> usuarios = entityManager()
+        .createQuery("from Usuario where nombre = :nombre and hashPassorwd = :hashPassorwd", Usuario.class)
         .setParameter("nombre", nombre)
         .setParameter("hashPassorwd", DigestUtils.sha256Hex(contrasenia))
-        .getResultList()
-        .get(0);
+        .getResultList();
+
+    if (usuarios.isEmpty()) {
+      return null;
+    }
+
+    return usuarios.get(0);
   }
 
-  public Optional<Usuario> buscarPorNombre(String nombre) {
-    try {
-      Usuario usuario = entityManager()
+  public Usuario buscarPorNombre(String nombre) {
+
+      List<Usuario> usuarios  = entityManager()
           .createQuery("from Usuario where nombre = :nombre", Usuario.class)
           .setParameter("nombre", nombre)
-          .getSingleResult();
+          .getResultList();
 
-      return Optional.of(usuario);
+      if (usuarios.isEmpty()) {
+        return null;
+      }
 
-    } catch (NoResultException e) {
-      return Optional.empty();
-    }
+      return usuarios.get(0);
   }
 
   public Usuario buscarPorID(Long id) {
