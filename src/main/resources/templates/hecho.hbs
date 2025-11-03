@@ -19,6 +19,9 @@
         <!-- Información del hecho -->
         <div class="container">
             <h1>{{titulo}}</h1>
+            {{#if nombreArchivo}}
+                 <img src="{{nombreArchivo}}" alt="Foto del hecho" class="hecho-imagen">
+             {{/if}}
             <p><strong>Descripción:</strong> {{descripcion}}</p>
             <p><strong>Categoría:</strong> {{categoria}}</p>
             <p><strong>latitud:</strong> {{latitud}}</p>

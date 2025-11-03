@@ -4,35 +4,24 @@ import dominio.Informacion.EstadoHechoDinamico;
 import dominio.Informacion.HechoDinamico;
 import dominio.Informacion.Ubicacion.Ubicacion;
 import dominio.Rol;
-import dominio.Solicitud.DetectorDeSpam;
-import dominio.Solicitud.EstadoSolicitud;
-import dominio.Solicitud.SolicitudEliminacion;
 import dominio.Usuario;
 import dominio.contribuyentePreg.Contribuyente;
-import dominio.contribuyentePreg.ContribuyenteAnonimo;
 import dominio.contribuyentePreg.ContribuyenteIdentificado;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import io.javalin.http.Context;
-import java.io.IOException;
-import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Collectors;
-import net.bytebuddy.implementation.bytecode.Throw;
 import org.jetbrains.annotations.NotNull;
 import repositorios.RepositorioContribuyentes;
 import repositorios.RepositorioHechosDinamicos;
-import repositorios.RepositorioSolicitudes;
 import repositorios.RepositorioUsuarios;
 import io.javalin.http.UploadedFile;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import server.db.Bucket;
 
 public class HechosController  implements WithSimplePersistenceUnit {
 
@@ -55,6 +44,8 @@ public class HechosController  implements WithSimplePersistenceUnit {
     model.put("longitud", hecho.getUbicacion().getLongitud());
     model.put("categoria", hecho.getCategoria());
     model.put("fechaDelSuceso", hecho.getFechaDelSuceso());
+    model.put("nombreArchivo", hecho. getNombreArchivo());
+
     Rol userRol = ctx.sessionAttribute("user_rol");
     model.put("esAdmin", userRol == Rol.ADMIN);
     model.put("estaLogueado", userRol != null);
@@ -94,6 +85,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
       RepositorioHechosDinamicos repoHechos = RepositorioHechosDinamicos.getInstance();
       RepositorioUsuarios repoUsuarios = RepositorioUsuarios.getInstance();
       RepositorioContribuyentes repoContribuyentes = RepositorioContribuyentes.getInstance();
+      Bucket bucket = Bucket.getInstance();
 
       // --- 2. Parseo de Datos (Validación Temprana) ---
       // Si algo aquí falla, se salta al 'catch' antes de la transacción.
@@ -120,14 +112,11 @@ public class HechosController  implements WithSimplePersistenceUnit {
 
       Long idUsuario = ctx.sessionAttribute("user_id");
 
-      // --- 3. Lógica de Transacción ---
       withTransaction(() -> {
         Contribuyente contribuyenteDelHecho;
         String nombreArchivo = null; // Declarar aquí
 
-        // --- 3a. Lógica de Contribuyente (SIN CTX) ---
         if (!esAnonimo) {
-          // Usuario está logueado
           Usuario u = repoUsuarios.buscarPorID(idUsuario);
 
           if (u == null) {
@@ -150,18 +139,14 @@ public class HechosController  implements WithSimplePersistenceUnit {
           contribuyenteDelHecho = null; // O new ContribuyenteAnonimo() si lo tienes
         }
 
-        // --- 3b. Lógica de Archivo (Dentro de la TX) ---
-//        if (archivoSubido != null ) {
-//          Path destino = Path.of("uploads", archivoSubido.filename());
-//          try (InputStream input = archivoSubido.content()) {
-//            Files.createDirectories(destino.getParent());
-//            Files.copy(input, destino, StandardCopyOption.REPLACE_EXISTING);
-//            nombreArchivo = archivoSubido.filename();
-//          } catch (IOException e) {
-//            // Si falla la copia del archivo, abortamos la transacción
-//            throw new RuntimeException("Error al guardar el archivo.", e);
-//          }
-//        }
+        // Lógica de Archivo  ---
+        String urlDeImagen = null;
+
+        if (archivoSubido != null) {
+            // ¡MIRA QUÉ LIMPIO!
+            // Llama al repositorio para subir el archivo
+            urlDeImagen = bucket.uploadAndGetURL(archivoSubido);
+        }
 
         // --- 3c. Crear y Guardar el Hecho ---
         HechoDinamico hecho = new HechoDinamico(
@@ -172,7 +157,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
             titulo,
             contribuyenteDelHecho, // Es el existente, el nuevo, o null
             LocalDateTime.now(),
-            nombreArchivo        // Es el nombre del archivo o null
+            urlDeImagen        // Es el nombre del archivo o null
         );
 
         repoHechos.guardar(hecho);

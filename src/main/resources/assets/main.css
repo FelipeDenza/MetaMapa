@@ -346,3 +346,20 @@ nav a.btn-header:hover {
     width: 100%;
     margin-bottom: 10px;
 }
+
+.hecho-imagen {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    display: block;
+
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    margin-top: 20px;
+    margin-bottom: 20px;
+    margin-left: auto;
+    margin-right: auto;
+
+    object-fit: cover;
+}

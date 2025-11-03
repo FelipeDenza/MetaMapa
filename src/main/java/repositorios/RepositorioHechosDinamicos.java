@@ -31,7 +31,7 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
     String termino = textoBusqueda + "*";
 
 
-    String sql = "SELECT * FROM hechodinamico " +
+    String sql = "SELECT * FROM HechoDinamico " +
         "WHERE MATCH(titulo, descripcion) " +
         "AGAINST (:termino IN BOOLEAN MODE)";
 

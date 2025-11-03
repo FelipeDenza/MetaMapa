@@ -15,6 +15,9 @@ import server.templates.JavalinRenderer;
 public class Server {
   public void start() {
 
+
+
+
     var app = Javalin.create(config -> {
       initializeStaticFiles(config);
       initializeTemplating(config);

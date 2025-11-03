@@ -1,49 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+<persistence version="2.0"
+             xmlns="http://java.sun.com/xml/ns/persistence"
              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd"
-             version="2.2">
+             xsi:schemaLocation="http://java.sun.com/xml/ns/persistence
+                                 http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
 
     <persistence-unit name="simple-persistence-unit" transaction-type="RESOURCE_LOCAL">
-        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
-
-        <!-- entidades -->
-        <class>agregador.AgregadorF</class>
-
-        <class>dominio.contribuyentePreg.Contribuyente</class>
-        <class>dominio.contribuyentePreg.ContribuyenteAnonimo</class>
-        <class>dominio.contribuyentePreg.ContribuyenteIdentificado</class>
-
-        <class>dominio.Informacion.Fuente</class>
-        <class>fuenteProxy.MetaMapa.FuenteMetaMapa</class>
-        <class>fuenteProxy.demo.FuenteDemo</class>
-
-        <class>fuenteProxy.demo.adapter.AdaptadorFuenteDemo</class>
-        <class>fuenteProxy.demo.adapter.AdaptadorSistemaExternoEjemplo</class>
-        <class>fuenteProxy.demo.Conexion</class>
-
-
-        <class>dominio.Informacion.HechoDinamico</class>
-
-        <class>dominio.Solicitud.SolicitudEliminacion</class>
-        <class>dominio.Informacion.Coleccion</class>
-        <class>consenso.FiltroConsenso</class>
-
-        <class>dominio.Criterio.Criterio</class>
-        <class>dominio.Criterio.CriterioPorCategoria</class> 
-        <class>dominio.Criterio.CriterioPorFecha</class>
-
         <properties>
-            <!-- Config conexión -->
-            <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/tp_diseño?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true"/>            <property name="javax.persistence.jdbc.user" value="root"/>
-            <property name="javax.persistence.jdbc.password" value="2002Stefano"/>
-            <property name="javax.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+        <property name="javax.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
 
-            <!-- Config Hibernate -->
+            <property name="javax.persistence.jdbc.url"
+                      value="jdbc:mysql://root:uSrXtBIMfRwsOqLvIWxZTZTamresaYWU@trolley.proxy.rlwy.net:57487/railway"/>
+            <property name="javax.persistence.jdbc.user" value="root"/>
+            <property name="javax.persistence.jdbc.password" value="uSrXtBIMfRwsOqLvIWxZTZTamresaYWU"/>
             <property name="hibernate.dialect" value="org.hibernate.dialect.MySQL8Dialect"/>
-            <property name="hibernate.hbm2ddl.auto" value="update"/>
-            <property name="hibernate.show_sql" value="true"/>
-            <property name="hibernate.format_sql" value="true"/>
+        <property name="hibernate.hbm2ddl.auto" value="update"/> <property name="hibernate.show_sql" value="true"/>
+        <property name="hibernate.format_sql" value="true"/>
         </properties>
     </persistence-unit>
 </persistence>
+
+<!--        <?xml version="1.0" encoding="UTF-8"?>-->
+
+<!--<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"-->
+<!--             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"-->
+<!--             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd"-->
+<!--             version="2.2">-->
+
+<!--    <persistence-unit name="simple-persistence-unit" transaction-type="RESOURCE_LOCAL">-->
+<!--        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>-->
+
+<!--        &lt;!&ndash; entidades &ndash;&gt;-->
+<!--        <class>agregador.AgregadorF</class>-->
+
+<!--        <class>dominio.contribuyentePreg.Contribuyente</class>-->
+<!--        <class>dominio.contribuyentePreg.ContribuyenteAnonimo</class>-->
+<!--        <class>dominio.contribuyentePreg.ContribuyenteIdentificado</class>-->
+
+<!--        <class>dominio.Informacion.Fuente</class>-->
+<!--        <class>fuenteProxy.MetaMapa.FuenteMetaMapa</class>-->
+<!--        <class>fuenteProxy.demo.FuenteDemo</class>-->
+
+<!--        <class>fuenteProxy.demo.adapter.AdaptadorFuenteDemo</class>-->
+<!--        <class>fuenteProxy.demo.adapter.AdaptadorSistemaExternoEjemplo</class>-->
+<!--        <class>fuenteProxy.demo.Conexion</class>-->
+
+
+<!--        <class>dominio.Informacion.HechoDinamico</class>-->
+
+<!--        <class>dominio.Solicitud.SolicitudEliminacion</class>-->
+<!--        <class>dominio.Informacion.Coleccion</class>-->
+<!--        <class>consenso.FiltroConsenso</class>-->
+
+<!--        <class>dominio.Criterio.Criterio</class>-->
+<!--        <class>dominio.Criterio.CriterioPorCategoria</class>-->
+<!--        <class>dominio.Criterio.CriterioPorFecha</class>-->
+
+<!--        <properties>-->
+<!--            &lt;!&ndash; Config conexión &ndash;&gt;-->
+<!--            <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/tp_diseño?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true"/>            <property name="javax.persistence.jdbc.user" value="root"/>-->
+<!--            <property name="javax.persistence.jdbc.password" value="2002Stefano"/>-->
+<!--            <property name="javax.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>-->
+
+<!--            &lt;!&ndash; Config Hibernate &ndash;&gt;-->
+<!--            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQL8Dialect"/>-->
+<!--            <property name="hibernate.hbm2ddl.auto" value="update"/>-->
+<!--            <property name="hibernate.show_sql" value="true"/>-->
+<!--            <property name="hibernate.format_sql" value="true"/>-->
+<!--        </properties>-->
+<!--    </persistence-unit>-->
+<!--</persistence>-->

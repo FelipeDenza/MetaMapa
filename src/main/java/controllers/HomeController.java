@@ -30,10 +30,10 @@ public class HomeController implements WithSimplePersistenceUnit {
     if (filtroParametro == null || filtroParametro.isBlank()) {
       capturas = rp.buscarTodos();
     } else {
-      System.out.println(filtroParametro);
       capturas = rp.buscarPorTexto(filtroParametro);
     }
     List<HechoParaMapaDTO> listaParaElMapa = new ArrayList<>();
+    System.out.println(capturas);
 
     for (HechoDinamico hecho : capturas) {
 
