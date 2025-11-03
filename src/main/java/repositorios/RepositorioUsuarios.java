@@ -21,8 +21,8 @@ public class RepositorioUsuarios implements WithSimplePersistenceUnit {
     return instance;
   }
 
-  public Usuario registrar(String nombre, String contrasenia, Rol rol) {
-    Usuario usuario = new Usuario(nombre, contrasenia, rol);
+  public Usuario registrar(String nombre, String contrasenia, Rol rol, int edad) {
+    Usuario usuario = new Usuario(nombre, contrasenia, rol, edad);
     entityManager().persist(usuario);
     return usuario;
 

@@ -25,11 +25,12 @@ public class Usuario {
 
   public Usuario() {}
 
-  public Usuario(String nombre, String password, Rol rol) {
+  public Usuario(String nombre, String password, Rol rol, int edad) {
     super();
     this.nombre = nombre;
     this.hashPassorwd = DigestUtils.sha256Hex(password);
     this.rol = rol;
+    this.edad = edad;
   }
 
   public Long getId() {

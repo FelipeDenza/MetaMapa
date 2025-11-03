@@ -1,30 +1,30 @@
 package dominio.contribuyentePreg;
 
+import dominio.Usuario;
 import java.time.LocalDateTime;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.JoinColumn;
+import javax.persistence.OneToOne;
 
 @Entity
 public class ContribuyenteIdentificado extends Contribuyente {
 
-  @Column
-  private String nombre;
 
-  @Column
-  private Integer edad;
 
-  @Column
-  private Long id_autor;
+
+  @OneToOne(fetch = FetchType.LAZY) // O @ManyToOne si un usuario puede tener varias "personalidades" de contribuyente
+  @JoinColumn(name = "id_autor")
+  private Usuario usuario;
 
   @Column
   private LocalDateTime fechaAlta;
 
   public ContribuyenteIdentificado(){}
 
-  public ContribuyenteIdentificado(String nombre, Integer edad, Long id) {
-    this.nombre = nombre;
-    this.edad = edad;
-    this.id_autor = id;
+  public ContribuyenteIdentificado(Usuario u) {
+    this. usuario = u;
     this.fechaAlta = LocalDateTime.now();
   }
 
@@ -34,15 +34,15 @@ public class ContribuyenteIdentificado extends Contribuyente {
   }
 
   public String getNombre() {
-    return nombre;
+    return usuario.getNombre();
   }
 
   public Integer getEdad() {
-    return edad;
+    return usuario.getEdad();
   }
 
   public Long getId() {
-    return id_autor;
+    return usuario.getId();
   }
 
 }

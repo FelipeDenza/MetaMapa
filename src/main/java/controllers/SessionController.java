@@ -6,6 +6,7 @@ import io.javalin.http.Context;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import repositorios.RepositorioUsuarios;
 import dominio.Usuario;
 
@@ -97,14 +98,15 @@ public class SessionController implements WithSimplePersistenceUnit {
         return;
       }
 
-      Rol rol = Rol.ADMIN;
+      Rol rol = Rol.USER;
 
         withTransaction(() -> {
       var usuario = rp.registrar(
           context.formParam("nombre"),
           context.formParam("password"),
-          rol
-      );
+          rol,
+          Integer.parseInt(Objects.requireNonNull(context.formParam("edad")))
+          );
 
       });
 

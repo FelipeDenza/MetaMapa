@@ -29,13 +29,15 @@ public class HechoDinamico extends Hecho {
   public String comentario;
 
 
-  @ManyToOne(optional = true)
+  @ManyToOne(optional = true, fetch = FetchType.LAZY)
   @JoinColumn(name = "autor_id", nullable = true)
   private Contribuyente autor;
 
   @Enumerated(EnumType.STRING)
   private Provincias provincia;
-  
+
+  @Column
+  private String nombreArchivo;
 
 
   public HechoDinamico(){}
@@ -47,12 +49,14 @@ public class HechoDinamico extends Hecho {
       String descripcion,
       String titulo,
       Contribuyente autor,
-      LocalDateTime fechaCreacion) {
+      LocalDateTime fechaCreacion,
+      String nombreArchivo) {
 
     super(fechaDelSuceso, ubicacion, categoria, descripcion, titulo);
     this.fechaCreacion = fechaCreacion;
     this.estado = EstadoHechoDinamico.AEVALUAR;
     this.autor = autor;
+    this.nombreArchivo = nombreArchivo;
   }
 
   public Long getId() {
@@ -74,6 +78,10 @@ public class HechoDinamico extends Hecho {
   public void aceptarConCambios(String comentarios) {
     cambiarEstado(EstadoHechoDinamico.AMODIFICAR);
     this.comentario = comentarios;
+  }
+
+  public String getNombreArchivo() {
+    return nombreArchivo;
   }
 
   public void rechazar(String comentarios) {

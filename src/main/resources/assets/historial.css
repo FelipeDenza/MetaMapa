@@ -1,0 +1,169 @@
+
+
+.container.historial-container {
+    max-width: 1100px; /* Más ancho para ver más tarjetas */
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+h2 {
+    font-weight: 700;
+    font-size: 2rem;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 2.5rem;
+    color: #111827;
+}
+
+
+.historial-seccion {
+    margin-bottom: 3rem;
+}
+
+.historial-seccion h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #374151;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    display: flex; /* Para alinear el emoji */
+    align-items: center;
+    gap: 0.75rem;
+}
+
+
+.hecho-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem; /* Espacio entre las tarjetas */
+}
+
+/* 3. La Tarjeta (Card) */
+.hecho-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden; /* Para que la imagen respete los bordes */
+    position: relative; /* Para el badge */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hecho-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* 4. Contenido de la tarjeta */
+.hecho-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; /* Recorta la imagen para que encaje */
+    display: block;
+}
+
+.card-content {
+    padding: 1.25rem;
+}
+
+.card-content h4 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.card-content p {
+    margin: 0 0 1rem 0;
+    color: #4b5563;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.card-content p.fecha {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: #6b7280;
+    margin-bottom: 0.75rem;
+}
+
+/* 5. Badge de Estado */
+.status-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px; /* "Pill" shape */
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 10;
+}
+
+/* Si la tarjeta tiene imagen, el badge va sobre ella */
+.hecho-card img + .card-content {
+    padding-top: 1.25rem;
+}
+
+/* Si no tiene imagen, el badge se ve mejor sin fondo blanco */
+.hecho-card:not(:has(img)) .status-badge {
+    position: static; /* No absoluto */
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+/* Colores de los Badges */
+.status-modificar { background-color: #e0f2fe; color: #0369a1; }
+.status-evaluar  { background-color: #fffbeb; color: #b45309; }
+.status-aceptado { background-color: #dcfce7; color: #166534; }
+.status-rechazado{ background-color: #fee2e2; color: #991b1b; }
+
+
+/* 6. Comentario del Admin */
+.admin-comentario {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.admin-comentario strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    color: #333;
+}
+
+/* 7. Botón de Modificar */
+.btn-editar {
+    display: inline-block;
+    padding: 0.6rem 1.25rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-image: linear-gradient(to right, #4f46e5 0%, #6366f1 100%);
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-editar:hover {
+    opacity: 0.9;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    transform: translateY(-2px);
+}
+
+/* 8. Estado Vacío (si no hay hechos) */
+.empty-state {
+    text-align: center;
+    color: #6b7280;
+    padding: 2rem;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 2px dashed #e5e7eb;
+}

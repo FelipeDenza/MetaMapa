@@ -2,15 +2,15 @@
     <h1><a href="/home">MetaMapa</a></h1>
     <nav>
         <ul>
-            <li><a href="/hecho_nuevo">Crear hecho</a></li>
             {{#if estaLogueado}}
+            <li><a href="/hecho_nuevo">Crear hecho</a></li>
             {{#if esAdmin}}
             <li><a href="/admin/estadisticas">Estadísticas</a></li>
             <li><a href="/admin/colecciones">Colecciones</a></li>
             <li><a href="/admin/solicitudes_hechos">Solicitudes Hechos</a></li>
             <li><a href="/admin/solicitudes_eliminacion">Solicitudes Eliminacion</a></li>
             {{else}}
-            <li><a href="/mis_hechos">Mis hechos</a></li>
+            <li><a href="/user/mis_hechos">Mis hechos</a></li>
             {{/if}}
 
                     <li><a href="/logout">Cerrar sesión</a></li>

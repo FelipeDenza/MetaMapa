@@ -1,0 +1,184 @@
+
+.container.admin-container {
+    max-width: 800px; /* Ancho cómodo para leer y gestionar */
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+h2 {
+    font-weight: 700;
+    font-size: 2rem;
+    text-align: center;
+    margin-top: 0;
+    color: #111827;
+}
+
+h3 {
+    font-weight: 500;
+    font-size: 1.25rem;
+    text-align: center;
+    color: #4b5563;
+    margin-top: -1rem;
+    margin-bottom: 2.5rem;
+}
+
+/* 1. La Tarjeta (Card) */
+.hecho-card.admin-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    margin-bottom: 2rem;
+    transition: box-shadow 0.2s ease;
+}
+
+.hecho-card.admin-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.hecho-imagen {
+    width: 100%;
+    max-height: 200px; /* Evita que la imagen sea gigante */
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* 2. Contenido de la Tarjeta */
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h4 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.card-content p.descripcion {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #374151;
+    margin-bottom: 1.5rem;
+}
+
+/* 3. Info "Pills" (Pastillas de info) */
+.info-pills {
+    display: flex;
+    flex-wrap: wrap; /* Responsive */
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.pill {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background-color: #e5e7eb;
+    color: #4b5563;
+}
+
+.pill strong {
+    font-weight: 700;
+    color: #111827;
+}
+
+/* 4. Panel de Acciones del Admin */
+.admin-actions {
+    background: #f9fafb; /* Fondo gris claro */
+    border-radius: 8px;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+}
+
+.admin-actions hr {
+    border: none;
+    height: 1px;
+    background-color: #e5e7eb;
+    margin: 1rem 0;
+}
+
+/* 5. Acciones Rápidas (Aceptar/Rechazar) */
+.quick-actions {
+    display: flex;
+    flex-wrap: wrap; /* Responsive */
+    gap: 1rem;
+}
+
+/* 6. Formulario de Modificación */
+.modify-form h5 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.modify-form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    min-height: 80px;
+    margin-bottom: 0.75rem;
+}
+
+.modify-form textarea:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    outline: none;
+}
+
+/* 7. Estilos de Botones */
+.btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Colores específicos */
+.btn-aceptar {
+    background-color: #16a34a; /* Verde */
+}
+.btn-aceptar:hover {
+    background-color: #15803d;
+}
+
+.btn-rechazar {
+    background-color: #dc2626; /* Rojo */
+}
+.btn-rechazar:hover {
+    background-color: #b91c1c;
+}
+
+.btn-modificar {
+    background-image: linear-gradient(to right, #4f46e5 0%, #6366f1 100%);
+}
+.btn-modificar:hover {
+    opacity: 0.9;
+}
+
+/* Estado Vacío */
+.empty-state {
+    text-align: center;
+    font-weight: 500;
+    color: #6b7280;
+    padding: 2.5rem;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 2px dashed #e5e7eb;
+}

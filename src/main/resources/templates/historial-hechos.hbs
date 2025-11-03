@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Historial de Hechos</title>
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/historial.css">
+</head>
+<body>
+       {{>templates/partials/_header}}
+    <div class="container historial-container">
+        <h2>Mi Historial de Hechos</h2>
+
+        <section class="historial-seccion">
+            <h3>A Modificar</h3>
+            <div class="hecho-list">
+                {{#each a_modificar}}
+                <div class="hecho-card">
+                    <span class="status-badge status-modificar">Requiere Modificación</span>
+{{!--                     {{#if nombreArchivo}} --}}
+{{!--                     <img src="/uploads/{{nombreArchivo}}" alt="Foto del hecho"> --}}
+{{!--                     {{/if}} --}}
+                    <div class="card-content">
+                        <h4>{{this.titulo}}</h4>
+                        <p>{{descripcion}}</p>
+
+                        <div class="admin-comentario">
+                            <strong>Comentario del Administrador:</strong>
+                            <p>{{comentario}}</p>
+                        </div>
+
+                        <a href="/hechos/{{id}}/editar" class="btn-editar">Modificar Hecho</a>
+                    </div>
+                </div>
+                {{else}}
+                <p class="empty-state">No tienes hechos que requieran modificación.</p>
+                {{/each}}
+            </div>
+        </section>
+
+        <section class="historial-seccion">
+            <h3>En Evaluación</h3>
+            <div class="hecho-list">
+                {{#each a_evaluar}}
+                <div class="hecho-card">
+                    <span class="status-badge status-evaluar">En Evaluación</span>
+{{!--                     {{#if nombreArchivo}} --}}
+{{!--                     <img src="/uploads/{{nombreArchivo}}" alt="Foto del hecho"> --}}
+{{!--                     {{/if}} --}}
+                    <div class="card-content">
+                        <h4>{{titulo}}</h4>
+                        <p>{{descripcion}}</p>
+                    </div>
+                </div>
+                {{else}}
+                <p class="empty-state">No tienes hechos pendientes de evaluación.</p>
+                {{/each}}
+            </div>
+        </section>
+
+        <section class="historial-seccion">
+            <h3>Aceptados</h3>
+            <div class="hecho-list">
+                {{#each aceptados}}
+                <div class="hecho-card">
+                    <span class="status-badge status-aceptado">Aceptado</span>
+{{!--                     {{#if nombreArchivo}} --}}
+{{!--                     <img src="/uploads/{{nombreArchivo}}" alt="Foto del hecho"> --}}
+{{!--                     {{/if}} --}}
+                    <div class="card-content">
+                        <h4>{{titulo}}</h4>
+                        <p>{{descripcion}}</p>
+                    </div>
+                </div>
+                {{else}}
+                <p class="empty-state">Aún no tienes hechos aceptados.</p>
+                {{/each}}
+            </div>
+        </section>
+
+        <section class="historial-seccion">
+            <h3>Rechazados</h3>
+            <div class="hecho-list">
+                {{#each rechazados}}
+                <div class="hecho-card">
+                    <span class="status-badge status-rechazado">Rechazado</span>
+{{!--                     {{#if nombreArchivo}} --}}
+{{!--                     <img src="/uploads/{{nombreArchivo}}" alt="Foto del hecho"> --}}
+{{!--                     {{/if}} --}}
+                    <div class="card-content">
+                        <h4>{{titulo}}</h4>
+                        <p>{{descripcion}}</p>
+                        </div>
+                </div>
+                {{else}}
+                <p class="empty-state">No tienes hechos rechazados.</p>
+                {{/each}}
+            </div>
+        </section>
+
+
+
+
+    </div>
+   {{>templates/partials/_footer}}
+</body>
+</html>

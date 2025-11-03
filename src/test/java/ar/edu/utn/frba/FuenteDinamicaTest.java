@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import dominio.Informacion.HechoDinamico;
 import dominio.Informacion.Ubicacion.Ubicacion;
 import dominio.Informacion.Hecho;
+import dominio.Rol;
+import dominio.Usuario;
 import dominio.contribuyentePreg.ContribuyenteAnonimo;
 import dominio.contribuyentePreg.ContribuyenteIdentificado;
 import fuenteDinamica.FuenteDinamica;
@@ -31,7 +33,7 @@ public class FuenteDinamicaTest {
     );
     FuenteDinamica fuente = new FuenteDinamica("fuenteDinamica");
     LocalDateTime fecha = LocalDateTime.now();
-    HechoDinamico hd = fuente.crearHecho(hecho, anonimo, fecha);
+    HechoDinamico hd = fuente.crearHecho(hecho, anonimo, fecha, null);
     fuente.addHechosDinamicos(hd);
 
 
@@ -55,7 +57,7 @@ public class FuenteDinamicaTest {
 
     FuenteDinamica fuente = new FuenteDinamica("fuenteDinamica");
     LocalDateTime fecha = LocalDateTime.now();
-    HechoDinamico hd = fuente.crearHecho(hecho, anonimo, fecha);
+    HechoDinamico hd = fuente.crearHecho(hecho, anonimo, fecha, null);
     fuente.addHechosDinamicos(hd);
 
     List<HechoDinamico> hechoDinamicos = fuente.leerHechosDinamicos();
@@ -72,7 +74,9 @@ public class FuenteDinamicaTest {
 
   @Test
   public void testFuenteDinamica_ContribuyenteIdentificado_PuedeEditar() {
-    ContribuyenteIdentificado identificado = new ContribuyenteIdentificado("Mateo Ramos", 20, 1L);
+    Usuario u = new Usuario("Mateo Ramos", "123", Rol.USER, 23);
+
+    ContribuyenteIdentificado identificado = new ContribuyenteIdentificado(u);
 
     Ubicacion ubicacion = new Ubicacion(-27.3627, -55.9008);
 
@@ -87,7 +91,7 @@ public class FuenteDinamicaTest {
     FuenteDinamica fuente = new FuenteDinamica("fuenteDinamica");
     LocalDateTime fecha = LocalDateTime.now().minusDays(10);
     ;
-    HechoDinamico hd = fuente.crearHecho(hecho, identificado, fecha);
+    HechoDinamico hd = fuente.crearHecho(hecho, identificado, fecha, null);
 
     fuente.addHechosDinamicos(hd);
 

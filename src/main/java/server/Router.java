@@ -1,6 +1,7 @@
 package server;
 
 import static dominio.Rol.ADMIN;
+import static dominio.Rol.USER;
 
 import controllers.ColeccionesController;
 import controllers.HechosController;
@@ -14,6 +15,7 @@ public class Router {
   //  -> Que vamos a poner en la pagina Home
   //  -> Users recorrer colecciones
   //  -> Mejorar pagina de login y register
+  //  -> Fuente metamapta y demo
 
   //TODO - USER
   // -> Mis hechos (historial de creacion de hechos dinamicos)
@@ -26,7 +28,7 @@ public class Router {
   // -> Fuentes( CREAR, ELIMINAR)
   // -> Colecciones (EDITAR, ELIMINAR)
   // -> Eliminar y cancelar eliminacion de hechos(Probar si andan hechos bloqueados)
-
+  // -> Puede cambiar el consenso de una coleccion
 
   public void configure(Javalin app) {
     HomeController controller = new HomeController();
@@ -57,7 +59,7 @@ public class Router {
     });
 
     app.get("/hecho_nuevo", ctx -> ctx.render("hecho_nuevo.hbs",
-        hController.FormHechoDinamica(ctx)));
+        hController.FormHechoDinamica(ctx)), USER);
 
     app.post("/hecho_nuevo",  ctx -> {
       hController.crearHechoDinamico(ctx);
@@ -65,6 +67,7 @@ public class Router {
     }
     );
 
+    app.get("/user/mis_hechos", hController::mostrarHistorialUsuario, USER);
 
     app.get("/admin/colecciones",
         ctx ->ctx.render("admin/colecciones.hbs",
@@ -90,6 +93,7 @@ public class Router {
         solicitudesEliminacionController.mostrarSolicitudes(ctx))
         , ADMIN);
 
+    app.get("/admin/solicitudes_hechos", hController::mostrarHechosPendientes, ADMIN);
 
   }
 }

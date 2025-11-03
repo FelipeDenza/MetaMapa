@@ -33,7 +33,7 @@ public class PruebaBusquedaHechos {
 
     LocalDateTime fecha  = LocalDateTime.now().minusDays(10);
 
-    HechoDinamico hd =  fuente.crearHecho(hecho, null, fecha);
+    HechoDinamico hd =  fuente.crearHecho(hecho, null, fecha,null);
 
 
 

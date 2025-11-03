@@ -1,0 +1,114 @@
+
+/* 3. La "Tarjeta" (Container) */
+.container {
+    background: #ffffff;
+    border-radius: 12px; /* Más redondeado */
+    padding: 2.5rem 2rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07); /* Sombra más suave */
+    min-width: 320px;
+    max-width: 380px;
+    width: 90%;
+    box-sizing: border-box; /* Importante para el padding */
+}
+
+h2 {
+    font-weight: 700;
+    font-size: 1.75rem;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    color: #111827;
+}
+
+/* 4. Grupos del Formulario */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #4b5563;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem 0.5rem;
+    box-sizing: border-box; /* Clave para que el padding no rompa */
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Efecto de Foco en Inputs */
+.form-group input:focus {
+    border-color: #4f46e5; /* Color primario */
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    outline: none;
+}
+
+/* 5. El Botón Principal */
+.btn {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    /* Un degradado sutil */
+    background-image: linear-gradient(to right, #4f46e5 0%, #6366f1 100%);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Efecto Hover del Botón */
+.btn:hover {
+    opacity: 0.9;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    transform: translateY(-2px);
+}
+
+/* 6. Link inferior (Login <-> Register) */
+.link {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.link a {
+    color: #4f46e5; /* Color primario */
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.link a:hover {
+    text-decoration: underline;
+    color: #3730a3;
+}
+
+/* 7. Alertas (Error y Éxito) */
+.error, .success {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid;
+}
+
+.error {
+    color: #991b1b;
+    background-color: #fee2e2;
+    border-color: #fca5a5;
+}
+
+.success {
+    color: #166534;
+    background-color: #dcfce7;
+    border-color: #86efac;
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hechos Pendientes</title>
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/admin-hechos.css">
+</head>
+
+<body>
+       {{>templates/partials/_header}}
+
+    <div class="container admin-container">
+        <h2>Panel de Administración</h2>
+        <h3>Hechos Pendientes de Revisión</h3>
+
+        <div class="hecho-list-admin">
+            {{#each hechosPendientes}}
+            <div class="hecho-card admin-card">
+
+                {{#if nombreArchivo}}
+                <img src="/uploads/{{nombreArchivo}}" alt="Foto del hecho" class="hecho-imagen">
+                {{/if}}
+
+                <div class="card-content">
+                    <h4>{{titulo}}</h4>
+
+                    <div class="info-pills">
+                        <span class="pill user">
+                            Reportado por: <strong>{{autor.nombre}}</strong>
+                        </span>
+                        <span class="pill date">
+                            Fecha: {{ fechaDelSuceso}}
+                        </span>
+                        <span class="pill location">
+                            Lat/Lon: {{ubicacion.latitud}}, {{ubicacion.longitud}}
+                        </span>
+                    </div>
+
+                    <p class="descripcion">{{descripcion}}</p>
+
+                    <div class="admin-actions">
+
+                        <div class="quick-actions">
+                            <form action="/admin/hechos/{{id}}/aceptar" method="POST">
+                                <button type="submit" class="btn btn-aceptar">Aceptar</button>
+                            </form>
+                            <form action="/admin/hechos/{{id}}/rechazar" method="POST">
+                                <button type="submit" class="btn btn-rechazar">Rechazar</button>
+                            </form>
+                        </div>
+
+                        <hr>
+
+                        <form action="/admin/hechos/{{id}}/modificar" method="POST" class="modify-form">
+                            <h5>Solicitar Modificación</h5>
+                            <textarea name="comentarioAdmin" placeholder="Indicar qué debe modificar el usuario..." required></textarea>
+                            <button type="submit" class="btn btn-modificar">Solicitar</button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+            {{else}}
+            <div class="empty-state">
+                No hay hechos pendientes de revisión.
+            </div>
+            {{/each}}
+        </div>
+
+    </div>
+   {{>templates/partials/_footer}}
+
+</body>
+</html>

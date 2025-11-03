@@ -1,0 +1,125 @@
+
+/* 2. La tarjeta principal del formulario */
+.container.form-hecho {
+    max-width: 650px; /* Un poco más ancho para este form */
+    margin: 2rem auto;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+}
+
+h2 {
+    font-weight: 700;
+    font-size: 1.75rem;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    color: #111827;
+}
+
+/* 3. Contenedor de cada grupo (label + input) */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+/* 4. Estilo de las etiquetas */
+.form-group label,
+fieldset.form-group legend {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem; /* 14px */
+    font-weight: 500;
+    color: #4b5563;
+}
+
+/* 5. Estilo general de todos los campos */
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="datetime-local"],
+.form-group input[type="file"],
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    box-sizing: border-box; /* Fundamental para que el padding no rompa el 100% */
+    border: 1px solid #d1d5db; /* Borde gris claro */
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif; /* Heredar la fuente */
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* 6. Foco (cuando se hace clic) */
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #4f46e5; /* Borde violeta */
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    outline: none;
+}
+
+/* 7. Estilo para el input de archivo */
+.form-group input[type="file"] {
+    padding: 0.6rem 0.75rem;
+    background: #f9fafb; /* Fondo apenas gris */
+}
+
+/* 8. Fila para Lat/Lon (2 columnas) */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas de igual tamaño */
+    gap: 1rem; /* Espacio entre ellas */
+}
+
+/* 9. Grupo de botones Radio */
+fieldset.form-group {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+}
+
+fieldset.form-group legend {
+    padding: 0 0.5rem; /* Espacio para que "flote" sobre el borde */
+    margin-bottom: 0.75rem;
+}
+
+.radio-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.radio-group input[type="radio"] {
+    width: auto; /* Anula el 100% */
+    margin-right: 0.5rem;
+    accent-color: #4f46e5; /* Pinta el círculo del radio de violeta */
+}
+
+.radio-group label {
+    margin-bottom: 0; /* Anula el margen de las etiquetas generales */
+    font-weight: 400; /* Menos negrita */
+}
+
+/* 10. Botón de envío */
+.form-actions {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.form-actions button {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-image: linear-gradient(to right, #4f46e5 0%, #6366f1 100%);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-actions button:hover {
+    opacity: 0.9;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    transform: translateY(-2px);
+}
