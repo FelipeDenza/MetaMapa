@@ -54,11 +54,11 @@ public class HechosController  implements WithSimplePersistenceUnit {
   }
 
   public Map<String, Object>  showSolicitudEliminacion(Context ctx) {
-    String hechoIdStr = ctx.queryParam("hechoId");
-    Long hechoId = Long.parseLong(hechoIdStr);
+    String tituloDelHecho = ctx.queryParam("tituloDelHecho");
+
 
     Map<String, Object> model = new HashMap<>();
-    model.put("hechoId", hechoId);
+    model.put("tituloDelHecho", tituloDelHecho);
     Rol userRol = ctx.sessionAttribute("user_rol");
 
     model.put("esAdmin", userRol == Rol.ADMIN);

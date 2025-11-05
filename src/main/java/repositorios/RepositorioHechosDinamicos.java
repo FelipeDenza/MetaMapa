@@ -32,10 +32,12 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
 
 
     String sql = "SELECT * FROM HechoDinamico " +
-        "WHERE MATCH(titulo, descripcion) " +
-        "AGAINST (:termino IN BOOLEAN MODE)";
+        "WHERE  MATCH(titulo, descripcion) " +
+        "AGAINST (:termino IN BOOLEAN MODE)" +
+               "and estado = :estado";
 
-    Query query = entityManager().createNativeQuery(sql, HechoDinamico.class);
+    Query query = entityManager().createNativeQuery(sql, HechoDinamico.class)
+            .setParameter("estado", EstadoHechoDinamico.ACEPTADO.name());
 
     query.setParameter("termino", termino);
 
@@ -43,11 +45,11 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
   }
 
   public List<HechoDinamico> buscarTodos() {
-    String hql = "FROM HechoDinamico";
+    String hql = "FROM HechoDinamico h WHERE h.estado = :estado";
 // o "SELECT h FROM HechoDinamico h"
 
-    Query query = entityManager().createQuery(hql, HechoDinamico.class);
-
+    Query query = entityManager().createQuery(hql, HechoDinamico.class)
+.setParameter("estado", EstadoHechoDinamico.ACEPTADO);
     return query.getResultList();
   }
 

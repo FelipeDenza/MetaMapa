@@ -31,6 +31,9 @@ public class Router {
   // -> Puede cambiar el consenso de una coleccion
 
   public void configure(Javalin app) {
+
+
+
     HomeController controller = new HomeController();
     HechosController hController = new HechosController();
     SessionController sController = new SessionController();
@@ -53,10 +56,7 @@ public class Router {
     app.get("/solicitud_eliminacion",ctx ->ctx.render("solicitud_eliminacion.hbs",
         hController.showSolicitudEliminacion(ctx)));
 
-    app.post("/solicitud_eliminacion",ctx -> {
-      solicitudesEliminacionController.crearSolicitudEliminacion(ctx);
-      ctx.status(201);
-    });
+    app.post("/solicitud_eliminacion", solicitudesEliminacionController::crearSolicitudEliminacion);
 
     app.get("/hecho_nuevo", ctx -> ctx.render("hecho_nuevo.hbs",
         hController.FormHechoDinamica(ctx)), USER);
@@ -93,7 +93,22 @@ public class Router {
         solicitudesEliminacionController.mostrarSolicitudes(ctx))
         , ADMIN);
 
-    app.get("/admin/solicitudes_hechos", hController::mostrarHechosPendientes, ADMIN);
+      app.post("/admin/hechos/:id/aceptar",
+              ctx -> solicitudesEliminacionController.aceptarHecho(ctx),
+              ADMIN
+      );
+
+      app.post("/admin/hechos/:id/rechazar",
+              ctx -> solicitudesEliminacionController.rechazarHecho(ctx),
+              ADMIN
+      );
+
+      app.post("/admin/hechos/:id/modificar",
+              ctx -> solicitudesEliminacionController.solicitarModificacion(ctx),
+              ADMIN
+      );
+
+      app.get("/admin/solicitudes_hechos", hController::mostrarHechosPendientes, ADMIN);
 
   }
 }

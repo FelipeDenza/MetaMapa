@@ -29,7 +29,7 @@
             <p><strong>Fecha del suceso:</strong> {{fechaDelSuceso}}</p>
             {{#if estaLogueado}}
             <form action="/solicitud_eliminacion" method="GET">
-                <input type="hidden" name="hechoId" value="{{id}}">
+                <input type="hidden" name="tituloDelHecho" value="{{titulo}}">
                 <button type="submit" class="solicitud">Solicitar eliminación</button>
             </form>
         {{/if}}

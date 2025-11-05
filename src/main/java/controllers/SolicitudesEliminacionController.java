@@ -44,18 +44,15 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
     try{
       withTransaction(() -> {
         RepositorioSolicitudes repoSolicitudes = RepositorioSolicitudes.getInstance();
-        RepositorioHechosDinamicos repoHechosDinamicos = RepositorioHechosDinamicos.getInstance();
 
-        String hechoIdStr = ctx.formParam("hechoId");
-        Long hechoId = Long.parseLong(hechoIdStr);
-
-        HechoDinamico hecho = repoHechosDinamicos.buscarPorId(hechoId);
+        String titulo = ctx.formParam("tituloDelHecho");
+        String motivo = ctx.formParam("motivo");
 
         //TODO - Como era lo del detector
         //DetectorDeSpam ds = new DetectorDeSpam(null);
         SolicitudEliminacion solicitud = new SolicitudEliminacion(
-            hecho.getTitulo(),
-            ctx.formParam("motivo"),
+                titulo,
+            motivo,
             null
         );
 
@@ -63,7 +60,7 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
         repoSolicitudes.agregar(solicitud);
       });
 
-      ctx.status(201);
+      ctx.redirect("/");
     }catch(Exception e){
       e.printStackTrace();
       ctx.status(500);
@@ -72,4 +69,13 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
   }
 
 
+  public void aceptarHecho(Context ctx) {}
+
+    public void rechazarHecho(Context ctx) {}
+
+    public void solicitarModificacion(Context ctx) {}
+
+
+
 }
+
