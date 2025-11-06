@@ -13,82 +13,94 @@
 <body>
 
  {{>templates/partials/_header}}
-    <main class="container-detail">
+ <main class="container-detail">
 
-        <div class="detail-container">
+     <!-- Columna Izquierda: Detalles y Hechos -->
+     <div class="detail-content">
+         <div class="detail-container">
 
-            <div class="detail-header">
-                <h2>{{coleccion.titulo}}</h2>
-                <div class="detail-actions">
-                    <a href="/colecciones/{{coleccion.id}}/editar" class="btn btn-secondary">Editar</a>
-                    <form action="/colecciones/{{coleccion.id}}/eliminar" method="POST" style="display: inline;">
-                        <button type="submit" class="btn btn-primary">Borrar</button>
-                    </form>
-                </div>
-            </div>
+             <div class="detail-header">
+                 <h2>{{coleccion.titulo}}</h2>
+                 <div class="detail-actions">
+                     <a href="/colecciones/{{coleccion.id}}/editar" class="btn btn-secondary">Editar</a>
+                     <form action="/colecciones/{{coleccion.id}}/eliminar" method="POST" style="display: inline;">
+                         <button type="submit" class="btn btn-primary">Borrar</button>
+                     </form>
+                 </div>
+             </div>
 
-            <div class="detail-info">
-                <p><strong>Fuente:</strong></p>
-                     <ul class="criteria-list">
-                                    {{#each coleccion.Fuente}}
-                                        <li>{{this}}</li>
-                                        {{/each}}
+             <div class="detail-info">
+                 <p>Fuente: {{coleccion.fuente.nombre}}</p>
+                 <p>Criterios de Pertenencia:</p>
+                 <ul class="criteria-list">
+                     {{#each coleccion.criteriosPertenencia}}
+                         <!-- Asumo que el criterio tiene una propiedad 'nombre' o 'descripcion' -->
+                         <li>{{this.nombre}}</li>
+                     {{/each}}
+                     {{#unless coleccion.criteriosPertenencia}}
+                         <li>Sin criterios aplicados.</li>
+                     {{/unless}}
+                 </ul>
+             </div>
 
-                       </ul>
-                <p><strong>Criterios:</strong></p>
-                <ul class="criteria-list">
-                    {{#each coleccion.criteriosPertenencia}}
-                        <li>{{this}}</li> {{/each}}
-                    {{#unless coleccion.criteriosPertenencia}}
-                        <li>Sin criterios aplicados.</li>
-                    {{/unless}}
-                </ul>
-            </div>
+             <section class="hechos-section">
+                 <h3>Hechos </h3>
+                 <h4>Cantidad total: {{cantidadHechos}}</h4>
 
-            <section class="hechos-section">
-                <h3>Hechos </h3>
-                        <h4>Cantidad: {{cantidadHechos}}</h4>
-                <div class="hechos-list-container">
-                    <ul class="hechos-list">
-                        {{#each hechos}}
-                        <li class="hecho-item">
+                 <!-- CONTROLES DE PAGINACIÓN (Arriba) -->
+                 <nav class="paginacion">
+                     <span>Página {{paginaActual}} de {{totalPaginas}}</span>
+                     {{#if tienePaginaAnterior}}
+                         <a href="?page={{paginaAnterior}}" class="btn btn-paginacion">&larr; Anterior</a>
+                     {{else}}
+                         <span class="btn-paginacion-disabled">&larr; Anterior</span>
+                     {{/if}}
+                     {{#if tienePaginaSiguiente}}
+                         <a href="?page={{paginaSiguiente}}" class="btn btn-paginacion">Siguiente &rarr;</a>
+                     {{else}}
+                         <span class="btn-paginacion-disabled">Siguiente &rarr;</span>
+                     {{/if}}
+                 </nav>
 
-                            <div class="hecho-data">
-                                <p><strong>{{this.titulo}}</strong></p>
-                                <span>{{this.descripcion}}</span>
-                                <span>{{this.tipo}}</span>
-                                <span>{{this.fecha}}</span> </div>
+                 <!-- LISTA DE HECHOS (PAGINADA) -->
+                 <div class="hechos-list-container">
+                     <ul class="hechos-list">
+                         {{#each hechos}}
+                             <li class="hecho-item">
+                                 <div class="hecho-data">
+                                     <p><strong>{{this.titulo}}</strong></p>
+                                     <span>{{this.descripcion}}</span>
+                                     <span>Categoría: {{this.categoria}}</span>
+                                     <span>Fecha: {{this.fecha}}</span> <!-- Formatear esto sería ideal -->
+                                 </div>
+                                 <form action="/solicitud_eliminacion" method="GET" class="form-delete-hecho">
+                                     <input type="hidden" name="tituloDelHecho" value="{{this.titulo}}">
+                                     <button type="submit" class="btn-delete" title="Solicitar eliminación"></button>
+                                 </form>
+                             </li>
+                         {{/each}}
+                         {{#unless hechos}}
+                             <p class="empty-message" style="padding: 1rem;">No hay hechos para mostrar en esta página.</p>
+                         {{/unless}}
+                     </ul>
+                 </div>
 
-                            <form action="/solicitud_eliminacion" method="GET" class="form-delete-hecho">
-                                 <input type="hidden" name="tituloDelHecho" value="{{this.titulo}}">
-                                <button type="submit" class="btn-delete" title="Eliminar hecho">
-                                    borrar
-                                 </button>
-                            </form>
-                        </li>
-                        {{/each}}
-                            {{#unless hechos}}
-                                                    <p class="empty-message">No hay hechos para esta colección.</p>
-                                                {{/unless}}
-                    </ul>
+             </section>
+         </div>
+     </div>
 
-                </div>
-            </section>
+     <!-- Columna Derecha: Mapa -->
+     <div class="detail-map-container">
 
-        </div>
-
- <gmp-map center="23,23" zoom="4" map-id="DEMO_MAP_ID" class="mapa">
-
-           {{#each capturas}}
-             <gmp-advanced-marker
-                 position="{{this.latitud}},{{this.longitud}}"
-                 title="{{this.titulo}}"
-             ></gmp-advanced-marker>
-           {{/each}}
-
+         <gmp-map center="-23,-23" zoom="4" map-id="DEMO_MAP_ID" class="mapa">
+             {{#each capturas}}
+                 <gmp-advanced-marker
+                         position="{{this.lat}},{{this.lng}}"
+                         title="{{this.titulo}}"
+                 ></gmp-advanced-marker>
+             {{/each}}
          </gmp-map>
-
-    </main>
+     </div>
   {{>templates/partials/_footer}}
 </body>
 </html>

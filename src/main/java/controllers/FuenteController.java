@@ -132,7 +132,7 @@ public class FuenteController implements WithSimplePersistenceUnit {
     } catch (IllegalArgumentException e) {
       ctx.status(400).result("Error: Tipo de fuente o formato no válido.");
     } catch (Exception e) {
-      e.printStackTrace(); // Loguear el error
+      e.printStackTrace();
       ctx.status(500).result("Error interno al crear la fuente: " + e.getMessage());
     }
   }

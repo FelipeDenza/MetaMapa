@@ -70,6 +70,17 @@ public class ScannerS3 implements Scanner {
       );
 
     } catch (Exception e) {
+      System.err.println("---------------------------------");
+      System.err.println("¡¡¡ERROR FATAL ABRIENDO S3!!!");
+      System.err.println("URL que falló: " + rutaArchivoUrl);
+      System.err.println("Excepción: " + e.getClass().getSimpleName());
+
+      // Imprimí el "stack trace" completo. Esto te dirá
+      // si es un 'Access Denied', 'NoSuchKey', 'MalformedURLException', etc.
+      e.printStackTrace();
+
+      System.err.println("---------------------------------");
+
       throw new RuntimeException("Error al abrir el archivo desde S3: " + e.getMessage(), e);
     }
   }

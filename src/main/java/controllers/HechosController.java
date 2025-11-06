@@ -40,7 +40,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
 
     HechoDinamico hecho = rp.buscarPorId(id);
 
-    model.put("id", hecho.getId()); //para que lo pueda usar en la solicitud de eliminacion
+    model.put("id", hecho.getId());
     model.put("titulo", hecho.getTitulo());
     model.put("descripcion", hecho.getDescripcion());
     model.put("latitud", hecho.getUbicacion().getLatitud());
@@ -138,10 +138,10 @@ public class HechosController  implements WithSimplePersistenceUnit {
 
         System.out.println("URL de imagen: " + archivoSubido);
 
-//        if (archivoSubido != null) {
-//
-//            urlDeImagen = bucket.uploadAndGetURL(archivoSubido);
-//        }
+        if (archivoSubido != null && archivoSubido.size() > 0) {
+
+            urlDeImagen = bucket.uploadAndGetURL(archivoSubido);
+        }
 
 
         HechoDinamico hecho = new HechoDinamico(

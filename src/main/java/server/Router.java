@@ -4,6 +4,7 @@ import static dominio.Rol.ADMIN;
 import static dominio.Rol.USER;
 
 import controllers.ColeccionesController;
+import controllers.EstadisticasController;
 import controllers.FuenteController;
 import controllers.HechosController;
 import controllers.PanelController;
@@ -129,9 +130,13 @@ public class Router {
         ADMIN
     );
 
-    app.get("/admin/panel-control",
-      panelController :: mostrarPanel,
-        ADMIN
-    );
+//    app.get("/admin/panel-control",
+//      panelController :: mostrarPanel,
+//        ADMIN
+//    );
+//
+//    app.get("/admin/Estadisticas",
+//        EstadisticasController :: mostrarEstadisticas,
+//        ADMIN);
   }
 }

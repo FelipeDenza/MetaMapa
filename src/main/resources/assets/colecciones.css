@@ -214,12 +214,68 @@ select[multiple] {
 }
 
 .container-detail {
+    display: flex; /* Creamos el layout de dos columnas */
+    flex-wrap: wrap; /* Si la pantalla es chica, se apilan */
     padding: 2rem;
+    max-width: 1600px;
+    margin: 0 auto;
+    gap: 2rem;
 }
 
+/* Columna de la izquierda: Detalles y Hechos */
+.detail-content {
+    flex: 2; /* Ocupa 2/3 del espacio */
+    min-width: 600px; /* Ancho mínimo antes de apilarse */
+}
+
+/* Columna de la derecha: Mapa */
+.detail-map-container {
+    flex: 1; /* Ocupa 1/3 del espacio */
+    min-width: 400px; /* Ancho mínimo */
+    position: sticky; /* ¡El mapa se queda fijo al scrollear! */
+    top: 2rem;
+    align-self: flex-start; /* Se alinea arriba */
+    height: 80vh; /* Alto del mapa */
+}
+
+.mapa {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    border: 1px solid #CCC;
+}
+
+/* --- BOTONES (Reutilizables) --- */
+.btn {
+    padding: 0.7rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #D0021B; /* Rojo de "Borrar" */
+    color: white;
+}
+.btn-primary:hover {
+    background-color: #F5515F;
+}
+
+.btn-secondary {
+    background-color: #757575;
+    color: white;
+}
+.btn-secondary:hover {
+    background-color: #8E8E8E;
+}
+
+/* --- TARJETA DE DETALLES (Izquierda) --- */
 .detail-container {
-    max-width: 1000px;
-    margin: 0 auto;
     background-color: #E0E0E0;
     color: #333;
     padding: 2.5rem;
@@ -243,44 +299,51 @@ select[multiple] {
 .detail-actions {
     display: flex;
     gap: 1rem;
-}
-
-.btn-secondary {
-    background-color: #757575;
-    color: white;
-}
-.btn-secondary:hover {
-    background-color: #8E8E8E;
+    flex-shrink: 0;
 }
 
 .detail-info {
     margin-bottom: 2rem;
+    background-color: #f0f0f0;
+    padding: 1rem 1.5rem;
+    border-radius: 6px;
 }
 .detail-info p {
     margin: 0.5rem 0;
+    font-weight: bold;
 }
 .criteria-list {
     list-style: disc;
     padding-left: 20px;
+    margin: 0.5rem 0;
 }
 .criteria-list li {
     font-size: 0.9rem;
     color: #555;
+    font-weight: normal;
 }
 
+/* --- SECCIÓN DE HECHOS (Izquierda) --- */
 .hechos-section h3 {
     font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+.hechos-section h4 {
+    font-size: 1rem;
+    font-weight: normal;
+    color: #555;
+    margin-top: 0;
     margin-bottom: 1rem;
 }
 
+/* Contenedor de la lista con scroll */
 .hechos-list-container {
     background-color: #FFF;
-    border: 1px solid #CCC; /* Borde gris más sutil */
+    border: 1px solid #CCC;
     border-radius: 6px;
-    padding: 0; /* Quitamos el padding interno de la caja */
-
-    max-height: 500px;  /* Define una altura máxima fija (ajusta esto a tu gusto) */
-    overflow-y: auto;   /* ¡Añade el scrollbar vertical SÓLO si es necesario! */
+    padding: 0;
+    max-height: 600px; /* Altura máxima */
+    overflow-y: auto;  /* Scroll si se pasa */
 }
 
 .hechos-list {
@@ -293,60 +356,74 @@ select[multiple] {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     padding: 0.75rem 1rem;
-
     border-bottom: 1px solid #EEE;
 }
 .hecho-item:last-child {
     border-bottom: none;
 }
 
-
 .hecho-data {
-    font-family: 'Times New Roman', Times, serif; /* Se parece a la fuente de la imagen */
+    font-family: 'Times New Roman', Times, serif;
     color: #333;
-    font-size: 0.9rem; /* Tamaño de letra un poco más chico */
+    font-size: 0.9rem;
 }
-
 .hecho-data p,
 .hecho-data span {
     margin: 0;
     padding: 0;
-    line-height: 1.4; /* Espacio entre líneas compacto */
+    line-height: 1.4;
 }
-
-.hecho-data p {
-    font-weight: bold;
-}
-
+.hecho-data p { font-weight: bold; }
 .hecho-data span {
-    display: block; /* Para que aparezcan uno debajo del otro */
+    display: block;
     font-size: 0.85rem;
     color: #555;
 }
 
 .btn-delete {
-    background-color: #D0021B;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23D0021B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 6 5 6 21 6'%3E%3C/polyline%3E%3Cpath d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'%3E%3C/path%3E%3Cline x1='10' y1='11' x2='10' y2='17'%3E%3C/line%3E%3Cline x1='14' y1='11' x2='14' y2='17'%3E%3C/line%3E%3C/svg%3E") center center no-repeat;
+    background-size: 20px 20px;
     border: none;
     border-radius: 4px;
-
-    width: 40px;
-    height: 24px;
-
+    width: 32px;
+    height: 32px;
     cursor: pointer;
     padding: 0;
-    flex-shrink: 0; /* Evita que el botón se encoja */
-    margin-left: 1rem; /* Espacio entre texto y botón */
+    flex-shrink: 0;
+    margin-left: 1rem;
+    transition: background-color 0.2s;
 }
 .btn-delete:hover {
-    background-color: #F5515F;
+    background-color: #F0F0F0;
 }
 
-.btn-delete span {
-    display: block;
-    width: 10px;
-    height: 10px;
-    border: 2px solid white;
-    margin: auto;
+/* --- PAGINACIÓN --- */
+.paginacion {
+    margin: 20px 0;
+    text-align: center;
+}
+.paginacion span, .paginacion a {
+    display: inline-block;
+    padding: 8px 16px;
+    margin: 0 4px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+.paginacion span {
+    color: #555;
+}
+.btn-paginacion {
+    background-color: #4A4A9C;
+    color: white;
+    text-decoration: none;
+}
+.btn-paginacion:hover {
+    background-color: #5A5AAD;
+}
+.btn-paginacion-disabled {
+    background-color: #e9ecef;
+    color: #6c757d;
+    cursor: not-allowed;
 }

@@ -5,13 +5,16 @@ import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.HechoDinamico;
 import dominio.Rol;
+import dominio.Solicitud.EstadoSolicitud;
 import dominio.Solicitud.SolicitudEliminacion;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import io.javalin.http.Context;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import java.util.stream.Collectors;
 import repositorios.RepositorioHechosDinamicos;
 import repositorios.RepositorioSolicitudes;
 
@@ -23,10 +26,9 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
     RepositorioSolicitudes rs = RepositorioSolicitudes.getInstance();
     Map<String, Object> model = new HashMap<>();
 
-
-
           List<SolicitudEliminacion> solicitudes = rs.getSolicitudesPendientes();
-          //List<String> sBloqueados = rs.getTitulosBloqueados();
+
+          List<SolicitudEliminacion> sBloqueados = rs.getTitulosBloqueados();
 
 
           Rol userRol = ctx.sessionAttribute("user_rol");
@@ -35,8 +37,7 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
           model.put("estaLogueado", userRol != null);
           model.put("solicitudes", solicitudes);
 
-         // model.put("hechosBloqueados", sBloqueados);
-
+         model.put("hechosBloqueados", sBloqueados);
 
     return model;
 
@@ -83,7 +84,8 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
       RepositorioHechosDinamicos rh = RepositorioHechosDinamicos.getInstance();
 
       SolicitudEliminacion solicitud = repo.buscarPorTitulo(titulo);
-      HechoDinamico h = rh.buscarPorTexto(titulo).get(0);
+
+      HechoDinamico h = rh.buscarPorTitulo(titulo);
 
 
       if(h != null){
@@ -93,7 +95,7 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
 
       if (solicitud != null) {
         solicitud.aceptar();
-
+        repo.agregar(solicitud);
       }
     });
     ctx.redirect("/home");
@@ -110,6 +112,7 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
 
       if (solicitud != null) {
         solicitud.rechazar();
+        repo.agregar(solicitud);
       }
     });
     ctx.redirect("/home");

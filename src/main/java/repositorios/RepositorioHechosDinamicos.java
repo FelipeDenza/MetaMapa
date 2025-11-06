@@ -5,6 +5,7 @@ import dominio.Informacion.HechoDinamico;
 import dominio.Solicitud.SolicitudEliminacion;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import java.util.List;
+import javax.persistence.NoResultException;
 import javax.persistence.Query;
 import javax.persistence.TypedQuery;
 
@@ -41,9 +42,29 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
 
     query.setParameter("termino", termino);
 
+
     return query.getResultList();
   }
 
+  public HechoDinamico buscarPorTitulo(String titulo) {
+
+    // 1. Usamos una consulta SQL exacta, no un MATCH
+    String sql = "SELECT * FROM HechoDinamico " +
+        "WHERE titulo = :titulo " +
+        "AND estado = :estado";
+
+    Query query = entityManager().createNativeQuery(sql, HechoDinamico.class)
+        .setParameter("estado", EstadoHechoDinamico.ACEPTADO.name())
+        .setParameter("titulo", titulo); //
+
+    try {
+
+      return (HechoDinamico) query.getSingleResult();
+
+    } catch (NoResultException e) {
+      return null;
+    }
+  }
 
   public void bloquearHecho(String titulo){
 

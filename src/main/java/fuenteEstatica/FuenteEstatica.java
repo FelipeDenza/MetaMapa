@@ -53,11 +53,14 @@ public class FuenteEstatica extends Fuente {
   public List<Hecho> leerHechos() {
 
     AdaptadorCsv adaptador = AdaptadorFactory.crear(tipoFuenteEstatica);
-    // Productivo - >// this.scanner = new ScannerS3();
 
-  Scanner scanner =  new ScannerCSV();
+     Scanner scanner;
 
-    System.out.println(adaptador);
+    if (this.rutaArchivo != null && this.rutaArchivo.startsWith("http")) {
+      scanner = new ScannerS3();
+    } else {
+      scanner =  new ScannerCSV();
+    }
 
     return scanner.scannear(rutaArchivo, adaptador)
         .stream()

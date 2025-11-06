@@ -123,7 +123,6 @@ public class Coleccion {
   public List<Hecho> obtenerHechos(boolean recorrerCurado, List<String> bloqueados ) {
     List<Hecho> hechos;
 
-
     if(recorrerCurado) {
       hechos = hechosCurado();
     }else{
@@ -134,12 +133,18 @@ public class Coleccion {
 
     if(bloqueados.isEmpty()) return hechosFiltradosPorCat;
 
-
     return filtrarBloqueados(hechosFiltradosPorCat, bloqueados);
   }
 
-//  public List<Hecho> obtenerHechosConFiltro(boolean recorrerCurado, List<Criterio> filtros) {
-//    return filtrarPorCriterio(this.obtenerHechos(recorrerCurado), filtros);
-//  }
+
+  public List<Hecho> obtenerPagina(List<Hecho> hechosCompletos, int pagina, int tamanioPagina) {
+
+    long offset = (long) (pagina - 1) * tamanioPagina;
+    return hechosCompletos.stream()
+        .skip(offset)
+        .limit(tamanioPagina)
+        .toList();
+  }
+
 
 }

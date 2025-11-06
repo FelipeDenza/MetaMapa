@@ -13,7 +13,7 @@ import java.util.UUID;
 public class Bucket  {
   private static Bucket instance;
   private final S3Client s3;
-  private final String bucketName = AppConfig.AWS_S3_BUCKET_NAME;
+  private final String bucketName = AppConfig.AWS_BUCKET_NAME;
 
   private Bucket() {
     this.s3 = S3Provider.getInstance().getS3Client();

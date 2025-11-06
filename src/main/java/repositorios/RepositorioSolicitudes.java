@@ -6,6 +6,7 @@ import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 
 import java.util.List;
 import java.util.stream.Collectors;
+import javax.persistence.Query;
 import javax.persistence.TypedQuery;
 
 public class RepositorioSolicitudes implements WithSimplePersistenceUnit {
@@ -27,29 +28,27 @@ public class RepositorioSolicitudes implements WithSimplePersistenceUnit {
     public List<SolicitudEliminacion> getSolicitudesPendientes() {
         String hql = "FROM SolicitudEliminacion s WHERE s.estado = :estado";
 
-        TypedQuery<SolicitudEliminacion> query = entityManager().createQuery(hql, SolicitudEliminacion.class);
-
-        query.setParameter("estado", EstadoSolicitud.PENDIENTE);
+       Query query = entityManager().createQuery(hql, SolicitudEliminacion.class)
+           .setParameter("estado", EstadoSolicitud.PENDIENTE);
 
         return query.getResultList();
     }
 
-    public List<String> getTitulosBloqueados() {
-        String hql = "SELECT s.tituloHecho FROM SolicitudEliminacion s WHERE s.estado = :estado";
+    public List<SolicitudEliminacion> getTitulosBloqueados() {
+        String hql = "FROM SolicitudEliminacion s WHERE s.estado = :estado";
 
-        TypedQuery<String> query = entityManager().createQuery(hql, String.class);
-        query.setParameter("estado", EstadoSolicitud.ACEPTADA);
+        Query query = entityManager().createQuery(hql, SolicitudEliminacion.class)
+            .setParameter("estado", EstadoSolicitud.ACEPTADA);
 
         return query.getResultList();
 
     }
 
 
-    public void eliminar(String titulo) {
-        SolicitudEliminacion solicitud = entityManager().find(SolicitudEliminacion.class, titulo);
-        if (solicitud != null) {
-            entityManager().remove(solicitud);
-        }
+    public void eliminar(SolicitudEliminacion s) {
+
+            entityManager().remove(s);
+
     }
 
     public SolicitudEliminacion buscarPorTitulo(String titulo) {

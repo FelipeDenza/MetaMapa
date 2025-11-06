@@ -10,6 +10,7 @@ import dominio.Informacion.Hecho;
 import com.google.gson.Gson;
 import dominio.Informacion.HechoDinamico;
 import dominio.Rol;
+import dominio.Solicitud.SolicitudEliminacion;
 import dto.HechoParaMapaDTO;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import io.javalin.http.Context;
@@ -159,7 +160,9 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
     RepositorioColeccion rc = RepositorioColeccion.getInstance();
     RepositorioSolicitudes repoSolicitudes = RepositorioSolicitudes.getInstance();
 
-    List<String> bloqueados = repoSolicitudes.getTitulosBloqueados();
+    List<SolicitudEliminacion> bloqueadosS = repoSolicitudes.getTitulosBloqueados();
+
+    List<String> bloqueados = bloqueadosS.stream().map(SolicitudEliminacion::getTituloHecho).toList();
       System.out.println("bloqueados" + bloqueados);
 
 
@@ -170,21 +173,43 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
       return;
     }
 
-    List<Hecho> h = coleccion.obtenerHechos(false, bloqueados);
+    int paginaActual = ctx.queryParamAsClass("page", Integer.class).getOrDefault(1);
+    final int TAMANIO_PAGINA = 100;
 
-      System.out.println("h" + h.get(0));
+      List<Hecho> hechosCompletos = coleccion.obtenerHechos(false, bloqueados);
 
-    Rol userRol = ctx.sessionAttribute("user_rol");
+      // 2. Calculamos todo desde la lista completa (instantáneo)
+      int totalHechos = hechosCompletos.size();
+      int totalPaginas = (int) Math.ceil((double) totalHechos / TAMANIO_PAGINA);
+      if (totalPaginas == 0) totalPaginas = 1;
 
-    model.put("esAdmin", userRol == Rol.ADMIN);
-    model.put("estaLogueado", userRol != null);
-    model.put("hechos", h);
-    model.put("coleccion", coleccion);
-    model.put("cantidadHechos", h.size());
+      List<Hecho> hechosPaginados = coleccion.obtenerPagina(
+          hechosCompletos,
+          paginaActual,
+          TAMANIO_PAGINA
+      );
+
+      boolean tienePaginaAnterior = paginaActual > 1;
+      boolean tienePaginaSiguiente = paginaActual < totalPaginas;
+
+      Rol userRol = ctx.sessionAttribute("user_rol");
+
+      model.put("esAdmin", userRol == Rol.ADMIN);
+      model.put("estaLogueado", userRol != null);
+      model.put("hechos", hechosPaginados);
+      model.put("coleccion", coleccion);
+      model.put("cantidadHechos", totalHechos);
+
+      model.put("paginaActual", paginaActual);
+      model.put("totalPaginas", totalPaginas);
+      model.put("tienePaginaAnterior", tienePaginaAnterior);
+      model.put("paginaAnterior", paginaActual - 1);
+      model.put("tienePaginaSiguiente", tienePaginaSiguiente);
+      model.put("paginaSiguiente", paginaActual + 1);
 
     List<HechoParaMapaDTO> listaParaElMapa = new ArrayList<>();
 
-    for (Hecho hecho : h) {
+    for (Hecho hecho : hechosPaginados) {
 
       String titulo = hecho.getTitulo();
       double lat = hecho.getUbicacion().getLatitud();
