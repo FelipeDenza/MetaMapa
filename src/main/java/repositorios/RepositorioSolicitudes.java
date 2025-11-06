@@ -20,14 +20,9 @@ public class RepositorioSolicitudes implements WithSimplePersistenceUnit {
         return instance;
     }
 
-
     public void agregar(SolicitudEliminacion solicitud) {
-
         entityManager().persist(solicitud);
-
     }
-
-
 
     public List<SolicitudEliminacion> getSolicitudesPendientes() {
         String hql = "FROM SolicitudEliminacion s WHERE s.estado = :estado";
@@ -48,4 +43,29 @@ public class RepositorioSolicitudes implements WithSimplePersistenceUnit {
         return query.getResultList();
 
     }
+
+
+    public void eliminar(String titulo) {
+        SolicitudEliminacion solicitud = entityManager().find(SolicitudEliminacion.class, titulo);
+        if (solicitud != null) {
+            entityManager().remove(solicitud);
+        }
+    }
+
+    public SolicitudEliminacion buscarPorTitulo(String titulo) {
+        String hql = "FROM SolicitudEliminacion s WHERE s.tituloHecho = :titulo";
+        List<SolicitudEliminacion> resultados = entityManager()
+            .createQuery(hql, SolicitudEliminacion.class)
+            .setParameter("titulo", titulo)
+            .getResultList();
+
+        if (resultados.isEmpty()) {
+            return null; // no se encontró ninguna
+        } else {
+            return resultados.get(0); // devuelve la primera coincidencia
+        }
+    }
+
+
+
 }

@@ -88,10 +88,7 @@ public class HechoDinamico extends Hecho {
     return nombreArchivo;
   }
 
-  public void rechazar(String comentarios) {
-    cambiarEstado(EstadoHechoDinamico.RECHAZADO);
-    this.comentario = comentarios;
-  }
+
 
   @Override
   public void editarTitulo(String titulo) {

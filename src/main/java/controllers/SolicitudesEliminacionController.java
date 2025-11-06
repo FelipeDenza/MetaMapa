@@ -2,6 +2,7 @@ package controllers;
 
 import dominio.Informacion.Coleccion;
 import dominio.Informacion.Fuente;
+import dominio.Informacion.Hecho;
 import dominio.Informacion.HechoDinamico;
 import dominio.Rol;
 import dominio.Solicitud.SolicitudEliminacion;
@@ -25,7 +26,7 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
 
 
           List<SolicitudEliminacion> solicitudes = rs.getSolicitudesPendientes();
-          List<String> sBloqueados               = rs.getTitulosBloqueados();
+          //List<String> sBloqueados = rs.getTitulosBloqueados();
 
 
           Rol userRol = ctx.sessionAttribute("user_rol");
@@ -34,7 +35,7 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
           model.put("estaLogueado", userRol != null);
           model.put("solicitudes", solicitudes);
 
-          model.put("hechosBloqueados", sBloqueados);
+         // model.put("hechosBloqueados", sBloqueados);
 
 
     return model;
@@ -73,7 +74,45 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
 
   }
 
+  //cambiar estado de hecho?
 
+  public void aceptarSolicitud(Context ctx) {
+    withTransaction(() -> {
+      RepositorioSolicitudes repo = RepositorioSolicitudes.getInstance();
+      String titulo = ctx.formParam("tituloHecho");
+     System.out.println("titulo" + titulo);
+      SolicitudEliminacion solicitud = repo.buscarPorTitulo(titulo);
+      System.out.println("solicitud" + solicitud);
+
+
+      if (solicitud != null) {
+        solicitud.aceptar();
+
+      }
+    });
+    ctx.redirect("/home");
+  }
+
+  public void rechazarSolicitud(Context ctx) {
+    withTransaction(() -> {
+      RepositorioSolicitudes repo = RepositorioSolicitudes.getInstance();
+      RepositorioHechosDinamicos rh = RepositorioHechosDinamicos.getInstance();
+
+      String titulo = ctx.formParam("tituloHecho");
+
+        HechoDinamico h = rh.buscarPorTexto(titulo).get(0);
+
+            if(h != null){
+              h.rechazar();
+            }
+
+        SolicitudEliminacion solicitud = repo.buscarPorTitulo(titulo);
+      if (solicitud != null) {
+        solicitud.rechazar();
+      }
+    });
+    ctx.redirect("/home");
+  }
 
 
 

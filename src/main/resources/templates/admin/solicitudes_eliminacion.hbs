@@ -23,15 +23,17 @@
                     <li class="request-item">
                         <div class="item-info">
                             <h3>{{this.tituloHecho}}</h3>
-                            <p>Mottivo: {{this.motivo}}</p>
+                            <p>Motivo: {{this.motivo}}</p>
                             <span><strong>Es spam:</strong> {{this.esSpam}}</span>
                         </div>
 
                         <div class="item-actions">
-                            <form action="/solicitudes/{{this.id}}/aceptar" method="POST">
+                            <form action="/solicitudes/aceptar" method="POST">
+                                <input type="hidden" name="tituloHecho" value="{{this.tituloHecho}}" />
                                 <button type="submit" class="btn btn-danger">Aceptar Eliminación</button>
                             </form>
-                            <form action="/solicitudes/{{this.id}}/rechazar" method="POST">
+                            <form action="/solicitudes/rechazar" method="POST">
+                                <input type="hidden" name="tituloHecho"  value="{{this.tituloHecho}}"/>
                                 <button type="submit" class="btn btn-primary">Rechazar</button>
                             </form>
                         </div>

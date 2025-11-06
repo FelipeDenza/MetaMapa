@@ -15,9 +15,6 @@ import server.templates.JavalinRenderer;
 public class Server {
   public void start() {
 
-
-
-
     var app = Javalin.create(config -> {
       initializeStaticFiles(config);
       initializeTemplating(config);
@@ -39,7 +36,8 @@ public class Server {
         throw new UnauthorizedResponse("No autorizado. Necesitas iniciar sesión.");
       }
 
-      if (permittedRoles.contains(userRol)) {
+      if (permittedRoles.contains(userRol)
+          || (userRol == Rol.ADMIN && permittedRoles.contains(Rol.USER))) {
         // PASA
         return;
       } else {

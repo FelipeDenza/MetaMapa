@@ -63,7 +63,7 @@ public class Router {
     app.post("/solicitud_eliminacion", solicitudesEliminacionController::crearSolicitudEliminacion);
 
     app.get("/hecho_nuevo", ctx -> ctx.render("hecho_nuevo.hbs",
-        hController.FormHechoDinamica(ctx)), USER);
+        hController.FormHechoDinamica(ctx)), USER ,ADMIN );
 
     app.post("/hecho_nuevo",
       hController::crearHechoDinamico
@@ -117,6 +117,16 @@ public class Router {
 
     app.post("/admin/fuentes/crear",
         fuenteC::crear, ADMIN);
+
+    app.post("/solicitudes/aceptar",
+        solicitudesEliminacionController :: aceptarSolicitud,
+        ADMIN
+    );
+
+    app.post("/solicitudes/rechazar",
+        solicitudesEliminacionController :: rechazarSolicitud,
+        ADMIN
+    );
 
 
 

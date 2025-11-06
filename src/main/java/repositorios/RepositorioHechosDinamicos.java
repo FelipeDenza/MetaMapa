@@ -44,6 +44,11 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
     return query.getResultList();
   }
 
+
+  public void bloquearHecho(String titulo){
+
+  }
+
   public List<HechoDinamico> buscarTodos() {
     String hql = "FROM HechoDinamico h WHERE h.estado = :estado";
 
