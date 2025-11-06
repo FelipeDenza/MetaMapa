@@ -49,7 +49,9 @@ public class ColeccionTest {
         new StubConcenso()
     );
 
-    List<Hecho> hechos = coleccion.obtenerHechos(true);
+    List<String> bloqueados = new ArrayList<>();
+
+    List<Hecho> hechos = coleccion.obtenerHechos(true, bloqueados);
 
     assertEquals(1, hechos.size());
 //          assertTrue(hechos.stream().allMatch(h -> h.getCategoria().equalsIgnoreCase("Incendio")));
@@ -69,9 +71,9 @@ public class ColeccionTest {
         List.of(),
         new StubConcenso()
     );
-
-    assertEquals(coleccion.obtenerHechos(true).size(), fuenteMock.leerHechos().size());
-    assertEquals(coleccion.obtenerHechos(true), fuenteMock.leerHechos());
+    List<String> bloqueados = new ArrayList<>();
+    assertEquals(coleccion.obtenerHechos(true, bloqueados).size(), fuenteMock.leerHechos().size());
+    assertEquals(coleccion.obtenerHechos(true,bloqueados ), fuenteMock.leerHechos());
   }
 
   @Test
@@ -93,9 +95,10 @@ public class ColeccionTest {
     );
 
     Hecho h = new Hecho(LocalDateTime.of(2025, 6, 1, 0,0), new Ubicacion(-40, -40), "Inundación", "Otra categoría", "Agua");
+    List<String> bloqueados = new ArrayList<>();
 
-    assertEquals(1, coleccion.obtenerHechos(true).size());
-    assertEquals(h, coleccion.obtenerHechos(true).get(0));
+    assertEquals(1, coleccion.obtenerHechos(true, bloqueados).size());
+    assertEquals(h, coleccion.obtenerHechos(true, bloqueados).get(0));
 
 //    assertEquals("Incendio en Misiones", filtrados.get(0).getTitulo());
   }
@@ -124,8 +127,9 @@ public class ColeccionTest {
     List<Hecho> listaDeAmbasFuentes = new ArrayList<>();
     listaDeAmbasFuentes.addAll(fuenteMock1.leerHechos());
     listaDeAmbasFuentes.addAll(fuenteMock2.leerHechos());
+    List<String> bloqueados = new ArrayList<>();
 
-    List<Hecho> listaColeccion = coleccion.obtenerHechos(false);
+    List<Hecho> listaColeccion = coleccion.obtenerHechos(false, bloqueados);
 
     Assertions.assertEquals(listaDeAmbasFuentes.size(), listaColeccion.size());
     IntStream.range(0, listaDeAmbasFuentes.size())

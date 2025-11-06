@@ -1,0 +1,114 @@
+.container-fuentes{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+
+}
+
+
+.form-container {
+    background-color: #ffffff;
+    padding: 32px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 500px;
+}
+
+h2 {
+    text-align: center;
+    color: #111;
+    margin-bottom: 16px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin-bottom: 24px;
+}
+
+.form-group,
+fieldset.form-group {
+    margin-bottom: 20px;
+    border: none;
+}
+
+label,
+legend {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+input[type="text"],
+input[type="file"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    background-color: #f9f9f9;
+    font-size: 16px;
+}
+
+input[type="text"] {
+    background-color: #fff;
+}
+
+input[type="file"] {
+    padding: 10px;
+}
+
+.radio-group div {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.radio-group label {
+    font-weight: 400;
+    margin-bottom: 0;
+    margin-left: 8px;
+}
+
+input[type="radio"] {
+    accent-color: #b100e8;
+    width: 16px;
+    height: 16px;
+}
+
+
+.htmx-indicator {
+    display: none;
+    margin-left: 10px;
+}
+
+
+.htmx-request .htmx-indicator {
+    display: inline; /* O 'block' si preferís */
+}
+.htmx-request.htmx-indicator {
+    display: inline;
+}
+.loading-text {
+    color: #777;
+    font-style: italic;
+    font-size: 14px;
+}
+
+.btn-crear {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background-color: #8b8bf3;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-crear:hover {
+    background-color: #7a7ae0;
+}

@@ -75,6 +75,10 @@ public class HechoDinamico extends Hecho {
     cambiarEstado(EstadoHechoDinamico.ACEPTADO);
   }
 
+  public void rechazar() {
+    cambiarEstado(EstadoHechoDinamico.RECHAZADO);
+  }
+
   public void aceptarConCambios(String comentarios) {
     cambiarEstado(EstadoHechoDinamico.AMODIFICAR);
     this.comentario = comentarios;

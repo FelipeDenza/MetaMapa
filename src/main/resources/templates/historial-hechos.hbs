@@ -20,7 +20,7 @@
                     <span class="status-badge status-modificar">Requiere Modificación</span>
                    {{#if nombreArchivo}}
                     <img src="{{nombreArchivo}}" alt="Foto del hecho">
-{                   {{/if}}
+                 {{/if}}
                     <div class="card-content">
                         <h4>{{this.titulo}}</h4>
                         <p>{{descripcion}}</p>
@@ -45,9 +45,9 @@
                 {{#each a_evaluar}}
                 <div class="hecho-card">
                     <span class="status-badge status-evaluar">En Evaluación</span>
-{{!--                     {{#if nombreArchivo}} --}}
-{{!--                     <img src="/uploads/{{nombreArchivo}}" alt="Foto del hecho"> --}}
-{{!--                     {{/if}} --}}
+                    {{#if nombreArchivo}}
+                    <img src="{{nombreArchivo}}" alt="Foto del hecho">
+                    {{/if}}
                     <div class="card-content">
                         <h4>{{titulo}}</h4>
                         <p>{{descripcion}}</p>
@@ -65,9 +65,9 @@
                 {{#each aceptados}}
                 <div class="hecho-card">
                     <span class="status-badge status-aceptado">Aceptado</span>
-{{!--                     {{#if nombreArchivo}} --}}
-{{!--                     <img src="/uploads/{{nombreArchivo}}" alt="Foto del hecho"> --}}
-{{!--                     {{/if}} --}}
+                    {{#if nombreArchivo}}
+                    <img src="{{nombreArchivo}}" alt="Foto del hecho">
+                    {{/if}}
                     <div class="card-content">
                         <h4>{{titulo}}</h4>
                         <p>{{descripcion}}</p>
@@ -85,9 +85,9 @@
                 {{#each rechazados}}
                 <div class="hecho-card">
                     <span class="status-badge status-rechazado">Rechazado</span>
-{{!--                     {{#if nombreArchivo}} --}}
-{{!--                     <img src="/uploads/{{nombreArchivo}}" alt="Foto del hecho"> --}}
-{{!--                     {{/if}} --}}
+                    {{#if nombreArchivo}}
+                    <img src="{{nombreArchivo}}" alt="Foto del hecho">
+                    {{/if}}
                     <div class="card-content">
                         <h4>{{titulo}}</h4>
                         <p>{{descripcion}}</p>

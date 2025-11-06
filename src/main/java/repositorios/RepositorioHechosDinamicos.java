@@ -46,10 +46,9 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
 
   public List<HechoDinamico> buscarTodos() {
     String hql = "FROM HechoDinamico h WHERE h.estado = :estado";
-// o "SELECT h FROM HechoDinamico h"
 
     Query query = entityManager().createQuery(hql, HechoDinamico.class)
-.setParameter("estado", EstadoHechoDinamico.ACEPTADO);
+  .setParameter("estado", EstadoHechoDinamico.ACEPTADO);
     return query.getResultList();
   }
 
@@ -66,6 +65,12 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
 
   }
 
+  // Desde HechoDinamicoService.java
+  public void cambiarEstadoHecho(HechoDinamico hecho) {
+
+
+    entityManager().merge(hecho);
+  }
   public List<HechoDinamico> buscarPendientesConAutor() {
     String hql = "FROM HechoDinamico h JOIN FETCH h.autor " +
         "WHERE h.estado = :estado";

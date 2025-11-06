@@ -35,8 +35,8 @@ public class Bucket {
 
       PutObjectRequest request = PutObjectRequest.builder()
           .bucket(this.bucketName)
-          .key(fileId) // El "path" o nombre único del archivo en S3
-          .contentType(archivo.contentType()) // Ej: "image/png"
+          .key(fileId)
+          .contentType(archivo.contentType())
           .build();
 
       s3.putObject(request, RequestBody.fromInputStream(is, archivo.size()));

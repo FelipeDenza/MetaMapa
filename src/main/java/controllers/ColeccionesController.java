@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import repositorios.RepositorioColeccion;
 import repositorios.RepositorioFuente;
+import repositorios.RepositorioSolicitudes;
 
 public class ColeccionesController  implements WithSimplePersistenceUnit {
 
@@ -156,16 +157,18 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
     Long idColeccion = ctx.pathParamAsClass("id", Long.class).getOrDefault(null);
 
     RepositorioColeccion rc = RepositorioColeccion.getInstance();
+    RepositorioSolicitudes repoSolicitudes = RepositorioSolicitudes.getInstance();
 
+    List<String> bloqueados = repoSolicitudes.getTitulosBloqueados();
 
     Coleccion coleccion = rc.buscarPorId(idColeccion);
 
     if (coleccion == null) {
       ctx.status(404).result("Colección no encontrada.");
-      return; // Detiene la ejecución
+      return;
     }
 
-    List<Hecho> h = coleccion.obtenerHechos(false);
+    List<Hecho> h = coleccion.obtenerHechos(false, bloqueados);
 
 
     Rol userRol = ctx.sessionAttribute("user_rol");

@@ -4,6 +4,7 @@ import dominio.Informacion.EstadoHechoDinamico;
 import dominio.Informacion.HechoDinamico;
 import dominio.Informacion.Ubicacion.Ubicacion;
 import dominio.Rol;
+import dominio.Solicitud.SolicitudEliminacion;
 import dominio.Usuario;
 import dominio.contribuyentePreg.Contribuyente;
 import dominio.contribuyentePreg.ContribuyenteIdentificado;
@@ -15,10 +16,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import org.jetbrains.annotations.NotNull;
 import repositorios.RepositorioContribuyentes;
 import repositorios.RepositorioHechosDinamicos;
+import repositorios.RepositorioSolicitudes;
 import repositorios.RepositorioUsuarios;
 import io.javalin.http.UploadedFile;
 import server.db.Bucket;
@@ -81,14 +84,12 @@ public class HechosController  implements WithSimplePersistenceUnit {
 
   public void crearHechoDinamico(Context ctx) {
     try {
-      // --- 1. Obtener Repositorios ---
       RepositorioHechosDinamicos repoHechos = RepositorioHechosDinamicos.getInstance();
       RepositorioUsuarios repoUsuarios = RepositorioUsuarios.getInstance();
       RepositorioContribuyentes repoContribuyentes = RepositorioContribuyentes.getInstance();
       Bucket bucket = Bucket.getInstance();
 
-      // --- 2. Parseo de Datos (Validación Temprana) ---
-      // Si algo aquí falla, se salta al 'catch' antes de la transacción.
+
       String fechaSucesoStr = ctx.formParam("fechaDelSuceso");
       boolean esAnonimo = Boolean.parseBoolean(ctx.formParam("esAnonimo"));
       String latStr = ctx.formParam("latitud");
@@ -98,13 +99,11 @@ public class HechosController  implements WithSimplePersistenceUnit {
       String titulo = ctx.formParam("titulo");
       UploadedFile archivoSubido = ctx.uploadedFile("archivo");
 
-      // Validar que los campos no estén vacíos
       if (fechaSucesoStr == null || latStr == null || lonStr == null || categoria == null) {
         ctx.status(400).result("Faltan parámetros obligatorios (fecha, latitud, longitud, categoría).");
         return;
       }
 
-      // Parseo (puede lanzar DateTimeParseException o NumberFormatException)
       LocalDateTime fechaSuceso = LocalDateTime.parse(fechaSucesoStr);
       double latitud = Double.parseDouble(latStr);
       double longitud = Double.parseDouble(lonStr);
@@ -114,65 +113,56 @@ public class HechosController  implements WithSimplePersistenceUnit {
 
       withTransaction(() -> {
         Contribuyente contribuyenteDelHecho;
-        String nombreArchivo = null; // Declarar aquí
 
         if (!esAnonimo) {
           Usuario u = repoUsuarios.buscarPorID(idUsuario);
 
           if (u == null) {
-            // Esto no debería pasar. Abortamos la transacción.
             throw new RuntimeException("Usuario de sesión ID " + idUsuario + " no encontrado en la BD.");
           }
 
-          // Busca si ya existe un contribuyente para este usuario
           Contribuyente contExistente = repoContribuyentes.buscarPorID(idUsuario);
           if (contExistente != null) {
             contribuyenteDelHecho = contExistente;
           } else {
-            // No existe, creamos uno nuevo y lo persistimos
             Contribuyente contNuevo = new ContribuyenteIdentificado(u);
-            repoContribuyentes.registrar(contNuevo); // Asumo que 'registrar' persiste
+            repoContribuyentes.registrar(contNuevo);
             contribuyenteDelHecho = contNuevo;
           }
         } else {
           // Usuario es anónimo
-          contribuyenteDelHecho = null; // O new ContribuyenteAnonimo() si lo tienes
+          contribuyenteDelHecho = null;
         }
 
-        // Lógica de Archivo  ---
         String urlDeImagen = null;
 
         if (archivoSubido != null) {
-            // ¡MIRA QUÉ LIMPIO!
-            // Llama al repositorio para subir el archivo
+
             urlDeImagen = bucket.uploadAndGetURL(archivoSubido);
         }
 
-        // --- 3c. Crear y Guardar el Hecho ---
+
         HechoDinamico hecho = new HechoDinamico(
             fechaSuceso,
             ubicacion,
             categoria,
             descripcion,
             titulo,
-            contribuyenteDelHecho, // Es el existente, el nuevo, o null
+            contribuyenteDelHecho,
             LocalDateTime.now(),
-            urlDeImagen        // Es el nombre del archivo o null
+            urlDeImagen
         );
 
         repoHechos.guardar(hecho);
       });
 
-      // --- 4. Éxito ---
-      // Solo llegamos aquí si withTransaction() se completó sin excepciones
+
       ctx.status(200).redirect("/home");
 
     } catch (DateTimeParseException | NumberFormatException e) {
-      // --- 5. Error de Parseo (Error del Cliente) ---
       ctx.status(400).result("Error en el formato de los datos: " + e.getMessage());
     } catch (Exception e) {
-      // --- 6. Error General (Error del Servidor) ---
-      e.printStackTrace(); // ¡Importante! Para ver el error en la consola
+      e.printStackTrace();
       ctx.status(500).result("Error interno al crear el hecho: " + e.getMessage());
     }
   }
@@ -195,7 +185,6 @@ public class HechosController  implements WithSimplePersistenceUnit {
 
     RepositorioHechosDinamicos rp = RepositorioHechosDinamicos.getInstance();
     List<HechoDinamico> todosMisHechos = rp.buscarPorUsuario(userId);
-   System.out.println("A evaluar es: " + todosMisHechos);
 
     List<HechoDinamico> aEvaluar = new ArrayList<>();
     List<HechoDinamico> aModificar = new ArrayList<>();
@@ -235,7 +224,6 @@ public class HechosController  implements WithSimplePersistenceUnit {
 
     RepositorioHechosDinamicos repo = RepositorioHechosDinamicos.getInstance();
 
-    // Usamos la nueva consulta optimizada
     List<HechoDinamico> pendientes = repo.buscarPendientesConAutor();
 
     Map<String, Object> model = new HashMap<>();
@@ -247,5 +235,93 @@ public class HechosController  implements WithSimplePersistenceUnit {
 
     ctx.render("admin/admin-hechos.hbs", model);
   }
+
+
+  public void aceptarHecho(Context ctx) {
+    try{
+      withTransaction(() -> {
+        RepositorioHechosDinamicos rh = RepositorioHechosDinamicos.getInstance();
+
+        String idStr = ctx.pathParam("id");
+        Long id = Long.parseLong(idStr);
+
+        if (id == null) {
+          throw new RuntimeException("Hecho no encontrado con id: " + id);
+        }
+
+        HechoDinamico h = rh.buscarPorId(id);
+
+        if (h == null) {
+          throw new RuntimeException("Hecho no encontrado con id: " + id);
+        }
+
+        h.aceptar();
+
+        rh.cambiarEstadoHecho(h);
+
+      });
+
+      ctx.redirect("/");
+    }catch(Exception e){
+      e.printStackTrace();
+      ctx.status(500);
+    }
+  }
+
+  public void aceptarConModificaciones(Context ctx) {
+    try{
+      withTransaction(() -> {
+        RepositorioHechosDinamicos rh = RepositorioHechosDinamicos.getInstance();
+
+        String idStr = ctx.pathParam("id");
+        Long id = Long.parseLong(idStr);
+        String comentario = ctx.formParam("comentario");
+
+        HechoDinamico h = rh.buscarPorId(id);
+
+        if (h == null) {
+          throw new RuntimeException("Hecho no encontrado con id: " + id);
+        }
+
+        h.aceptarConCambios(comentario);
+
+        rh.cambiarEstadoHecho(h);
+
+      });
+
+      ctx.redirect("/");
+    }catch(Exception e){
+      e.printStackTrace();
+      ctx.status(500);
+    }
+  }
+
+  public void rechazarHecho(Context ctx) {
+    try{
+      withTransaction(() -> {
+        RepositorioHechosDinamicos rh = RepositorioHechosDinamicos.getInstance();
+
+        String idStr = ctx.pathParam("id");
+        Long id = Long.parseLong(idStr);
+
+        HechoDinamico h = rh.buscarPorId(id);
+
+        if (h == null) {
+          throw new RuntimeException("Hecho no encontrado con id: " + id);
+        }
+
+        h.rechazar();
+
+        rh.cambiarEstadoHecho(h);
+
+      });
+
+      ctx.redirect("/");
+    }catch(Exception e){
+      e.printStackTrace();
+      ctx.status(500);
+    }
+  }
+
 
 }

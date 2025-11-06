@@ -4,6 +4,7 @@ import static dominio.Rol.ADMIN;
 import static dominio.Rol.USER;
 
 import controllers.ColeccionesController;
+import controllers.FuenteController;
 import controllers.HechosController;
 import controllers.SessionController;
 import controllers.SolicitudesEliminacionController;
@@ -11,24 +12,26 @@ import io.javalin.Javalin;
 import controllers.HomeController;
 
 public class Router {
+
+  // TODO -> ELIMINAR TODOS LOS COMENTARIOS Y SYSTEM.OUT.PRINTL
+
+
   // TODO GENERAL
   //  -> Que vamos a poner en la pagina Home
   //  -> Users recorrer colecciones
-  //  -> Mejorar pagina de login y register
   //  -> Fuente metamapta y demo
 
   //TODO - USER
-  // -> Mis hechos (historial de creacion de hechos dinamicos)
   // -> Mis solicitudes (historial de solicitudes de eliminacion)
   // -> Perfil
 
   //TODO - ADMIN
   // -> Estadisitcias
-  // -> solicitudes_hechos (VER, ACEPTAR, ACEPTAR CON CAMBIOS, ELIMINAR)
-  // -> Fuentes( CREAR, ELIMINAR)
+  // -> Fuentes( funcion ELIMINAR), (preguntar como se pueden probar la dema y la metamapa)
   // -> Colecciones (EDITAR, ELIMINAR)
-  // -> Eliminar y cancelar eliminacion de hechos(Probar si andan hechos bloqueados)
+  // -> Eliminar y cancelar eliminacion de hechos
   // -> Puede cambiar el consenso de una coleccion
+  // -> Detector de spam,
 
   public void configure(Javalin app) {
 
@@ -39,6 +42,7 @@ public class Router {
     SessionController sController = new SessionController();
     ColeccionesController coleccionesController = new ColeccionesController();
     SolicitudesEliminacionController solicitudesEliminacionController = new SolicitudesEliminacionController();
+    FuenteController fuenteC = new FuenteController();
 
     app.get("/home", ctx -> ctx.render("home.hbs", controller.index(ctx)));
     app.get("/", ctx -> ctx.redirect("/home"));
@@ -61,10 +65,8 @@ public class Router {
     app.get("/hecho_nuevo", ctx -> ctx.render("hecho_nuevo.hbs",
         hController.FormHechoDinamica(ctx)), USER);
 
-    app.post("/hecho_nuevo",  ctx -> {
-      hController.crearHechoDinamico(ctx);
-      ctx.status(201);
-    }
+    app.post("/hecho_nuevo",
+      hController::crearHechoDinamico
     );
 
     app.get("/user/mis_hechos", hController::mostrarHistorialUsuario, USER);
@@ -79,9 +81,7 @@ public class Router {
            , ADMIN);
 
     app.post("/admin/colecciones/crear",
-        ctx -> { coleccionesController.crear(ctx);
-      ctx.status(201);
-    }, ADMIN);
+        coleccionesController::crear, ADMIN);
 
     app.get("/admin/colecciones/{id}/hechos",
         ctx -> ctx.render("admin/detalle-coleccion.hbs",
@@ -93,22 +93,32 @@ public class Router {
         solicitudesEliminacionController.mostrarSolicitudes(ctx))
         , ADMIN);
 
-      app.post("/admin/hechos/:id/aceptar",
-              ctx -> solicitudesEliminacionController.aceptarHecho(ctx),
+      app.post("/admin/hechos/{id}/aceptar",
+          hController::aceptarHecho,
               ADMIN
       );
 
-      app.post("/admin/hechos/:id/rechazar",
-              ctx -> solicitudesEliminacionController.rechazarHecho(ctx),
+      app.post("/admin/hechos/{id}/rechazar",
+          hController::rechazarHecho,
               ADMIN
       );
 
-      app.post("/admin/hechos/:id/modificar",
-              ctx -> solicitudesEliminacionController.solicitarModificacion(ctx),
+      app.post("/admin/hechos/{id}/modificar",
+          hController::aceptarConModificaciones,
               ADMIN
       );
 
       app.get("/admin/solicitudes_hechos", hController::mostrarHechosPendientes, ADMIN);
+
+        app.get("/admin/crearFuente", fuenteC::formFuentes, ADMIN);
+
+        app.get("/admin/fuentes/campos-dinamicos",
+        fuenteC::mostrarCamposDinamicos);
+
+    app.post("/admin/fuentes/crear",
+        fuenteC::crear, ADMIN);
+
+
 
   }
 }

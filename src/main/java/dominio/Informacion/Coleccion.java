@@ -37,7 +37,7 @@ public class Coleccion {
   @JoinColumn(name = "fuente_id")
   private Fuente fuente;
 
-  @ManyToMany(cascade = { CascadeType.PERSIST, CascadeType.MERGE }) // <-- ¡ESTO ES LO MÁS IMPORTANTE!
+  @ManyToMany(cascade = { CascadeType.PERSIST, CascadeType.MERGE })
   @JoinTable(
       name = "Coleccion_Criterio",
       joinColumns = @JoinColumn(name = "Coleccion_id"),
@@ -120,9 +120,9 @@ public class Coleccion {
     return id;
   }
 
-  public List<Hecho> obtenerHechos(boolean recorrerCurado) {
+  public List<Hecho> obtenerHechos(boolean recorrerCurado, List<String> bloqueados ) {
     List<Hecho> hechos;
-    RepositorioSolicitudes repoSolicitudes = RepositorioSolicitudes.getInstance();
+
 
     if(recorrerCurado) {
       hechos = hechosCurado();
@@ -132,15 +132,14 @@ public class Coleccion {
 
     List<Hecho> hechosFiltradosPorCat = filtrarPorCriterio(hechos, criteriosPertenencia);
 
-    if(repoSolicitudes == null) return hechosFiltradosPorCat;
+    if(bloqueados.isEmpty()) return hechosFiltradosPorCat;
 
-    List<String> bloqueados = repoSolicitudes.getTitulosBloqueados();
 
     return filtrarBloqueados(hechosFiltradosPorCat, bloqueados);
   }
 
-  public List<Hecho> obtenerHechosConFiltro(boolean recorrerCurado, List<Criterio> filtros) {
-    return filtrarPorCriterio(this.obtenerHechos(recorrerCurado), filtros);
-  }
+//  public List<Hecho> obtenerHechosConFiltro(boolean recorrerCurado, List<Criterio> filtros) {
+//    return filtrarPorCriterio(this.obtenerHechos(recorrerCurado), filtros);
+//  }
 
 }

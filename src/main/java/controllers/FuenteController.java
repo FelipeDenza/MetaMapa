@@ -1,0 +1,124 @@
+package controllers;
+
+import dominio.Informacion.Fuente;
+import dominio.Rol;
+import fuenteEstatica.FuenteEstatica;
+import fuenteEstatica.adaptador.TipoFuenteEstatica;
+import fuenteProxy.MetaMapa.FuenteMetaMapa;
+import fuenteProxy.demo.Conexion;
+import fuenteProxy.demo.FuenteDemo;
+import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
+import io.javalin.http.Context;
+import io.javalin.http.UploadedFile;
+import java.util.HashMap;
+import java.util.Map;
+import repositorios.RepositorioFuente;
+import server.db.Bucket;
+
+public class FuenteController implements WithSimplePersistenceUnit {
+  public void mostrarCamposDinamicos(Context ctx) {
+
+
+    String tipoFuente = ctx.queryParam("tipoFuente");
+
+    if (tipoFuente == null) {
+      ctx.html("");
+      return;
+    }
+
+    switch (tipoFuente) {
+      case "ESTATICA":
+        ctx.render("partials/campos-estatica.hbs");
+        break;
+
+      case "DEMO":
+      case "METAMAPA":
+        ctx.render("partials/campos-url.hbs");
+        break;
+
+      default:
+        ctx.html("");
+    }
+  }
+
+  public void formFuentes(Context ctx) {
+    Map<String, Object> model = new HashMap<>();
+    Rol userRol = ctx.sessionAttribute("user_rol");
+
+    model.put("esAdmin", userRol == Rol.ADMIN);
+    model.put("estaLogueado", userRol != null);
+
+    ctx.render("/admin/nueva-fuente.hbs", model);
+  }
+
+
+  public void crear(Context ctx) {
+
+    String nombre = ctx.formParam("nombre");
+    String tipoFuente = ctx.formParam("tipoFuente");
+    Bucket bucket = Bucket.getInstance();
+    RepositorioFuente rf = RepositorioFuente.getInstance();
+
+    try {
+      withTransaction(() -> {
+        String urlFuente = null;
+        TipoFuenteEstatica tipoMapeo = null;
+        Fuente fuente = null;
+
+
+      if ("ESTATICA".equals(tipoFuente)) {
+
+        UploadedFile archivo = ctx.uploadedFile("archivo");
+        if (archivo == null || archivo.size() == 0) {
+          ctx.status(400).result("Error: Debe seleccionar un archivo para la fuente estática.");
+          return;
+        }
+
+        urlFuente = bucket.uploadAndGetURL(archivo);
+
+
+        String tipoMapeoStr = ctx.formParam("tipoMapeo");
+
+        if (tipoMapeoStr == null || tipoMapeoStr.isBlank()) {
+          ctx.status(400).result("Error: Debe seleccionar un formato de CSV.");
+          return;
+        }
+
+
+        tipoMapeo = TipoFuenteEstatica.valueOf(tipoMapeoStr);
+         fuente = new FuenteEstatica(nombre, urlFuente, tipoMapeo, null);
+
+      } else if ("DEMO".equals(tipoFuente)) {
+        urlFuente = ctx.formParam("url");
+
+        if (urlFuente == null || urlFuente.isBlank()) {
+          ctx.status(400).result("Error: Debe ingresar una URL.");
+          return;
+        }
+        //CONEXION y ADAPTADOR ???????
+         fuente = new FuenteDemo(nombre, urlFuente, null,null);
+
+
+      }else{
+        urlFuente = ctx.formParam("url");
+
+        if (urlFuente == null || urlFuente.isBlank()) {
+          ctx.status(400).result("Error: Debe ingresar una URL.");
+          return;
+        }
+
+         fuente = new FuenteMetaMapa(nombre, urlFuente);
+      }
+
+      rf.guardar(fuente);
+      });
+      ctx.redirect("/admin/colecciones");
+
+    } catch (IllegalArgumentException e) {
+      ctx.status(400).result("Error: Tipo de fuente o formato no válido.");
+    } catch (Exception e) {
+      e.printStackTrace(); // Loguear el error
+      ctx.status(500).result("Error interno al crear la fuente: " + e.getMessage());
+    }
+  }
+}

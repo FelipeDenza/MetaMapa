@@ -1,4 +1,3 @@
-/* --- Contenedor Principal (Layout de 2 columnas) --- */
 .container-colecciones {
     display: flex;
     padding: 2rem;
@@ -8,9 +7,8 @@
     margin: 0 auto;
 }
 
-/* --- Columna Izquierda (Colecciones) --- */
 .collections-section {
-    flex: 3; /* Ocupa más espacio */
+    flex: 3;
 }
 
 .section-header {
@@ -27,7 +25,6 @@
     font-size: 2rem;
 }
 
-/* --- Botones --- */
 .btn {
     padding: 0.6rem 1rem;
     border: none;
@@ -39,7 +36,7 @@
 }
 
 .btn-primary {
-    background-color: #4A4A9C; /* Color azul/púrpura del botón */
+    background-color: #4A4A9C;
     color: white;
 }
 
@@ -47,17 +44,15 @@
     background-color: #5A5AAD;
 }
 
-/* --- Grid de Tarjetas --- */
 .collections-grid {
     display: grid;
-    /* Columnas flexibles, mínimo 220px */
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 1.5rem;
 }
 
 .collection-card {
-    background-color: #E0E0E0; /* Fondo claro de las tarjetas */
-    color: #333; /* Texto oscuro para las tarjetas */
+    background-color: #E0E0E0;
+    color: #333;
     padding: 1.5rem;
     border-radius: 8px;
 
@@ -79,15 +74,14 @@
     font-style: italic;
 }
 
-/* --- Columna Derecha (Sidebar) --- */
 .sidebar-fuentes {
-    flex: 1; /* Ocupa menos espacio */
-    background-color: #E0E0E0; /* Fondo claro de la barra lateral */
-    color: #333; /* Texto oscuro */
+    flex: 1;
+    background-color: #E0E0E0;
+    color: #333;
     padding: 1.5rem;
     border-radius: 8px;
-    height: fit-content; /* Para que no ocupe toda la altura */
-    min-width: 250px; /* Ancho mínimo */
+    height: fit-content;
+    min-width: 250px;
 }
 
 .sidebar-fuentes h3 {
@@ -105,12 +99,11 @@
     margin: 1.5rem 0;
 }
 
-/* Lista de Fuentes */
 .fuentes-list {
     list-style: none;
     padding: 0;
     margin: 0;
-    max-height: 400px; /* Altura máxima antes de hacer scroll */
+    max-height: 400px;
     overflow-y: auto;
 }
 
@@ -130,19 +123,18 @@
 }
 
 
-/* --- NUEVO: Contenedor del Formulario --- */
 .container-form {
     padding: 2rem;
 }
 
 .form-container {
     max-width: 800px;
-    margin: 0 auto; /* Centra el formulario */
-    background-color: #E0E0E0; /* Fondo gris claro del formulario */
-    color: #333; /* Texto oscuro para el formulario */
+    margin: 0 auto;
+    background-color: #E0E0E0;
+    color: #333;
     padding: 2.5rem;
     border-radius: 8px;
-    border: 1px solid #A0A0A0; /* Borde sutil como en la imagen */
+    border: 1px solid #A0A0A0;
 }
 
 .form-container h2 {
@@ -152,7 +144,6 @@
     font-size: 1.8rem;
 }
 
-/* --- NUEVO: Estilos de Formulario --- */
 .form-group {
     margin-bottom: 1.5rem;
 }
@@ -164,7 +155,6 @@
     font-size: 0.9rem;
 }
 
-/* Estilos para inputs de texto, fecha y select */
 input[type="text"],
 input[type="date"],
 select {
@@ -175,15 +165,13 @@ select {
     border-radius: 6px;
     background-color: #FFFFFF;
     color: #333;
-    font-family: inherit; /* Hereda la fuente del body */
+    font-family: inherit;
 }
 
-/* Estilo específico para el SELECT MÚLTIPLE */
 select[multiple] {
-    height: 120px; /* Dale una altura fija */
+    height: 120px;
 }
 
-/* --- NUEVO: Fieldset (Criterios de pertenencia) --- */
 .form-fieldset {
     border: 1px solid #BDBDBD;
     border-radius: 6px;
@@ -194,40 +182,37 @@ select[multiple] {
 .form-fieldset legend {
     font-weight: bold;
     padding: 0 0.5rem;
-    margin-left: 0.5rem; /* Alineación de la leyenda */
+    margin-left: 0.5rem;
     font-size: 1.1rem;
 }
 
-/* --- NUEVO: Grupo de Rango de Fechas --- */
 .date-range-group {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    flex-wrap: wrap; /* Para que se ajuste en pantallas pequeñas */
+    flex-wrap: wrap;
 }
 
 .date-range-group label {
-    margin-bottom: 0; /* Anula el 'display: block' */
+    margin-bottom: 0;
     font-weight: normal;
 }
 
 .date-range-group input[type="date"] {
-    width: auto; /* Evita que ocupen el 100% */
-    flex-grow: 1; /* Permite que crezcan para llenar el espacio */
+    width: auto; /
+    flex-grow: 1;
 }
 
-/* --- NUEVO: Botón de Acción Centrado --- */
 .form-actions {
     text-align: center;
     margin-top: 2rem;
 }
 
 .form-actions .btn {
-    padding: 0.8rem 2.5rem; /* Botón más grande */
+    padding: 0.8rem 2.5rem;
     font-size: 1rem;
 }
 
-/* --- NUEVO: Contenedor de Detalle --- */
 .container-detail {
     padding: 2rem;
 }
@@ -241,7 +226,6 @@ select[multiple] {
     border-radius: 8px;
 }
 
-/* --- NUEVO: Encabezado de Detalle --- */
 .detail-header {
     display: flex;
     justify-content: space-between;
@@ -261,7 +245,6 @@ select[multiple] {
     gap: 1rem;
 }
 
-/* Botón secundario para "Editar" */
 .btn-secondary {
     background-color: #757575;
     color: white;
@@ -270,7 +253,6 @@ select[multiple] {
     background-color: #8E8E8E;
 }
 
-/* --- NUEVO: Info (Fuente y Criterios) --- */
 .detail-info {
     margin-bottom: 2rem;
 }
@@ -286,20 +268,17 @@ select[multiple] {
     color: #555;
 }
 
-/* --- NUEVO: Sección de Hechos --- */
 .hechos-section h3 {
     font-size: 1.5rem;
     margin-bottom: 1rem;
 }
 
-/* --- MODIFICACIÓN: Contenedor de Hechos (CON SCROLL) --- */
 .hechos-list-container {
     background-color: #FFF;
     border: 1px solid #CCC; /* Borde gris más sutil */
     border-radius: 6px;
     padding: 0; /* Quitamos el padding interno de la caja */
 
-    /* --- LA MAGIA DEL SCROLL --- */
     max-height: 500px;  /* Define una altura máxima fija (ajusta esto a tu gusto) */
     overflow-y: auto;   /* ¡Añade el scrollbar vertical SÓLO si es necesario! */
 }
@@ -310,13 +289,11 @@ select[multiple] {
     margin: 0;
 }
 
-/* --- MODIFICACIÓN: Filas de Hechos (MÁS CHICAS) --- */
 .hecho-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    /* Padding reducido para filas más compactas */
     padding: 0.75rem 1rem;
 
     border-bottom: 1px solid #EEE;
@@ -325,17 +302,13 @@ select[multiple] {
     border-bottom: none;
 }
 
-/* --- NUEVO: Estilos para el texto (basado en tu imagen) --- */
-/* Esto reemplaza los estilos de ".data-bar" que te di antes.
-  Asume que tu texto está dentro de un div con esta clase.
-*/
+
 .hecho-data {
     font-family: 'Times New Roman', Times, serif; /* Se parece a la fuente de la imagen */
     color: #333;
     font-size: 0.9rem; /* Tamaño de letra un poco más chico */
 }
 
-/* Quita márgenes extra del texto para hacerlo compacto */
 .hecho-data p,
 .hecho-data span {
     margin: 0;
@@ -343,25 +316,21 @@ select[multiple] {
     line-height: 1.4; /* Espacio entre líneas compacto */
 }
 
-/* La primera línea en negrita */
 .hecho-data p {
     font-weight: bold;
 }
 
-/* El texto secundario */
 .hecho-data span {
     display: block; /* Para que aparezcan uno debajo del otro */
     font-size: 0.85rem;
     color: #555;
 }
 
-/* --- MODIFICACIÓN: Botón de Borrado (Más chico) --- */
 .btn-delete {
     background-color: #D0021B;
     border: none;
     border-radius: 4px;
 
-    /* Botón más chico */
     width: 40px;
     height: 24px;
 
@@ -374,12 +343,10 @@ select[multiple] {
     background-color: #F5515F;
 }
 
-/* Cuadrado blanco interno (ajustado) */
 .btn-delete span {
     display: block;
     width: 10px;
     height: 10px;
     border: 2px solid white;
-    /* Centra el cuadradito (requiere que el botón sea flex o grid) */
     margin: auto;
 }

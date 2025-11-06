@@ -17,6 +17,7 @@ import repositorios.RepositorioSolicitudes;
 public class SolicitudesEliminacionController implements WithSimplePersistenceUnit {
 
 
+
   public  Map<String, Object> mostrarSolicitudes(Context ctx){
     RepositorioSolicitudes rs = RepositorioSolicitudes.getInstance();
     Map<String, Object> model = new HashMap<>();
@@ -48,11 +49,15 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
         String titulo = ctx.formParam("tituloDelHecho");
         String motivo = ctx.formParam("motivo");
 
+        if (titulo == null || motivo == null) {
+          throw new RuntimeException("No se puede crear el solicitud el hecho");
+        }
+
         //TODO - Como era lo del detector
         //DetectorDeSpam ds = new DetectorDeSpam(null);
         SolicitudEliminacion solicitud = new SolicitudEliminacion(
                 titulo,
-            motivo,
+                motivo,
             null
         );
 
@@ -69,11 +74,6 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
   }
 
 
-  public void aceptarHecho(Context ctx) {}
-
-    public void rechazarHecho(Context ctx) {}
-
-    public void solicitarModificacion(Context ctx) {}
 
 
 

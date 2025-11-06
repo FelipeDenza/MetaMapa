@@ -6,6 +6,8 @@ import dominio.Informacion.Hecho;
 import dominio.Solicitud.SolicitudEliminacion;
 import fuenteEstatica.FuenteEstatica;
 import fuenteEstatica.adaptador.TipoFuenteEstatica;
+import fuenteEstatica.utils.Scanner;
+import fuenteEstatica.utils.ScannerCSV;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -18,8 +20,8 @@ public class MainGuardadoColeccion {
     // ESTO FUNCIONA GUARDA LA SOLICITUD EN LA TABLA
     // PARA PROBAR HAY QUE CAMBIAR LAS CONGIGS DE LA DB EN persistence.xml
     RepositorioColeccion repo = RepositorioColeccion.getInstance();
-
-    FuenteEstatica fuente = new FuenteEstatica("FEMfires-all", "src/test/resources/muertes_viales.csv", TipoFuenteEstatica.MUERTES_VIALES);
+    Scanner s = new ScannerCSV();
+    FuenteEstatica fuente = new FuenteEstatica("FEMfires-all", "src/test/resources/muertes_viales.csv", TipoFuenteEstatica.MUERTES_VIALES, s);
 
 
     CriterioPorCategoria criterioPorCategoria = new CriterioPorCategoria("Incendio");

@@ -92,7 +92,7 @@ public class SolicitudesTest {
 
     assertFalse(repositorioSolicitudes.getTitulosBloqueados().isEmpty(), "No se bloqueo ningun hecho");
     assertFalse(
-        coleccion.obtenerHechos(false).stream()
+        coleccion.obtenerHechos(false, null).stream()
             .anyMatch(hecho -> "Muerte en Neuquén, identificador: 13075".equals(hecho.getTitulo())),
         "El hecho bloqueado aún está presente en la colección"
     );

@@ -8,6 +8,8 @@ import fuenteEstatica.adaptador.AdaptarStandard;
 import dominio.Informacion.Hecho;
 import dominio.Informacion.Ubicacion.Ubicacion;
 import fuenteEstatica.adaptador.TipoFuenteEstatica;
+import fuenteEstatica.utils.Scanner;
+import fuenteEstatica.utils.ScannerCSV;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -21,7 +23,9 @@ public class FuenteEstaticaTest {
   // === REQUERIMIENTO 2 - PRIMERA ENTREGA ===
   @Test
   public void sePuedeImportarArchivoFormatoStandard() {
-    FuenteEstatica fuente = new FuenteEstatica("fuenteEstatica","src/test/resources/fuentePrueba1.csv", TipoFuenteEstatica.STANDARD);
+    Scanner s = new ScannerCSV();
+
+    FuenteEstatica fuente = new FuenteEstatica("fuenteEstatica","src/test/resources/fuentePrueba1.csv", TipoFuenteEstatica.STANDARD, s);
 
     List<Hecho> hechosArchivo = fuente.leerHechos();
     List<Hecho> hechosPreCargados = primerosHechosStandard();
@@ -33,7 +37,8 @@ public class FuenteEstaticaTest {
   @Test
   public void sePuedeImportarArchivoDesastresNaturales() {
     AdaptadorCsv adaptadorCsv = new AdaptadorDesastresNaturales();
-    FuenteEstatica fuente = new FuenteEstatica("fuenteEstatica", "src/test/resources/desastres_naturales.csv", TipoFuenteEstatica.DESASTRES_NATURALES);
+    Scanner s = new ScannerCSV();
+    FuenteEstatica fuente = new FuenteEstatica("fuenteEstatica", "src/test/resources/desastres_naturales.csv", TipoFuenteEstatica.DESASTRES_NATURALES, s);
 
     List<Hecho> hechosArchivo = fuente.leerHechos();
     List<Hecho> hechosPreCargados = primerosHechosValidosDesastresNaturales();
@@ -44,7 +49,9 @@ public class FuenteEstaticaTest {
 
   @Test
   public void sePuedenImportarArchivoMuertesViales() {
-    FuenteEstatica fuente = new FuenteEstatica("fuenteEstatica", "src/test/resources/muertes_viales.csv", TipoFuenteEstatica.MUERTES_VIALES);
+    Scanner s = new ScannerCSV();
+
+    FuenteEstatica fuente = new FuenteEstatica("fuenteEstatica", "src/test/resources/muertes_viales.csv", TipoFuenteEstatica.MUERTES_VIALES, s);
 
     List<Hecho> hechosArchivo = fuente.leerHechos();
 

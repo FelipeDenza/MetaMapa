@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Fuente</title>
+
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/estilo-fuente.css">
+    <script src="https://unpkg.com/htmx.org@1.9.12" xintegrity="sha384-HvrKqrIWqcStzVd1JvqaESJmyvB2+1P+PiV/ah2lIUCFhLChvAOTulVTaKrLIZBG" crossorigin="anonymous"></script>
+</head>
+<body>
+   {{>templates/partials/_header}}
+   <div class="container-fuentes" >
+
+    <div class="form-container">
+        <form action="/admin/fuentes/crear" method="POST" enctype="multipart/form-data">
+
+            <h2>Nueva Fuente</h2>
+            <hr>
+
+            <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <fieldset class="form-group">
+                <legend>Tipo de fuente</legend>
+                <div class="radio-group">
+
+                    <div>
+                        <input type="radio" id="estatica" name="tipoFuente" value="ESTATICA"
+                               hx-get="/admin/fuentes/campos-dinamicos"
+                               hx-target="#campos-dinamicos-container"
+                               hx-indicator="#loading-spinner"
+                               hx-trigger="change"
+                               required>
+                        <label for="estatica">fuente estatica</label>
+                    </div>
+
+                    <div>
+                        <input type="radio" id="demo" name="tipoFuente" value="DEMO"
+                               hx-get="/admin/fuentes/campos-dinamicos"
+                               hx-target="#campos-dinamicos-container"
+                               hx-indicator="#loading-spinner"
+                               hx-trigger="change">
+                        <label for="demo">Demo</label>
+                    </div>
+
+                    <div>
+                        <input type="radio" id="metamapa" name="tipoFuente" value="METAMAPA"
+                               hx-get="/admin/fuentes/campos-dinamicos"
+                               hx-target="#campos-dinamicos-container"
+                               hx-indicator="#loading-spinner"
+                               hx-trigger="change">
+                        <label for="metamapa">Instancia metaMapa</label>
+                    </div>
+
+                    <span id="loading-spinner" class="htmx-indicator loading-text">Cargando...</span>
+
+                </div>
+            </fieldset>
+
+
+            <div id="campos-dinamicos-container">
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn-crear">Crear</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+ {{>templates/partials/_footer}}
+</body>
+</html>

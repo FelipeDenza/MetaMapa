@@ -59,7 +59,8 @@
                                 <span>{{this.tipo}}</span>
                                 <span>{{this.fecha}}</span> </div>
 
-                            <form action="/colecciones/{{../coleccion.id}}/hechos/{{this.titulo}}/eliminar" method="POST" class="form-delete-hecho">
+                            <form action="/solicitud_eliminacion" method="GET" class="form-delete-hecho">
+                                 <input type="hidden" name="tituloDelHecho" value="{{this.titulo}}">
                                 <button type="submit" class="btn-delete" title="Eliminar hecho">
                                     borrar
                                  </button>

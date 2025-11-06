@@ -4,6 +4,7 @@ import dominio.Informacion.Fuente;
 import fuenteEstatica.adaptador.AdaptadorCsv;
 import fuenteEstatica.adaptador.AdaptadorFactory;
 import fuenteEstatica.adaptador.TipoFuenteEstatica;
+import fuenteEstatica.utils.Scanner;
 import fuenteEstatica.utils.ScannerCSV;
 import dominio.Informacion.Hecho;
 
@@ -26,17 +27,27 @@ public class FuenteEstatica extends Fuente {
   @Enumerated(EnumType.STRING)
   private TipoFuenteEstatica tipoFuenteEstatica;
 
+  @Transient
+  private Scanner scanner;
+
   public FuenteEstatica() {}
 
-  public FuenteEstatica(String nombre,String rutaArchivo, TipoFuenteEstatica tipoFuenteEstatica) {
+  public FuenteEstatica(String nombre,String rutaArchivo, TipoFuenteEstatica tipoFuenteEstatica, Scanner scanner) {
     this.rutaArchivo = rutaArchivo;
     this.tipoFuenteEstatica = tipoFuenteEstatica;
     this.setNombre(nombre);
     this.setEsExterna(false);
+    if (this.scanner == null) {
+      this.scanner = new ScannerCSV();
+    }
   }
 
   public String getRutaArchivo() {
     return rutaArchivo;
+  }
+
+  public void setScanner(Scanner scanner) {
+    this.scanner = scanner;
   }
 
   @Override
@@ -44,7 +55,6 @@ public class FuenteEstatica extends Fuente {
 
     AdaptadorCsv adaptador = AdaptadorFactory.crear(tipoFuenteEstatica);
 
-    ScannerCSV scanner = new ScannerCSV();
     System.out.println(getRutaArchivo());
     return scanner.scannear(rutaArchivo, adaptador)
         .stream()

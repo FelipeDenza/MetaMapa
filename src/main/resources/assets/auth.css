@@ -1,14 +1,13 @@
 
-/* 3. La "Tarjeta" (Container) */
 .container {
     background: #ffffff;
-    border-radius: 12px; /* Más redondeado */
+    border-radius: 12px;
     padding: 2.5rem 2rem;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07); /* Sombra más suave */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
     min-width: 320px;
     max-width: 380px;
     width: 90%;
-    box-sizing: border-box; /* Importante para el padding */
+    box-sizing: border-box;
 }
 
 h2 {
@@ -20,7 +19,6 @@ h2 {
     color: #111827;
 }
 
-/* 4. Grupos del Formulario */
 .form-group {
     margin-bottom: 1.25rem;
 }
@@ -36,21 +34,19 @@ h2 {
 .form-group input {
     width: 100%;
     padding: 0.75rem 0.5rem;
-    box-sizing: border-box; /* Clave para que el padding no rompa */
+    box-sizing: border-box;
     border: 1px solid #d1d5db;
     border-radius: 8px;
     font-size: 1rem;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/* Efecto de Foco en Inputs */
 .form-group input:focus {
-    border-color: #4f46e5; /* Color primario */
+    border-color: #4f46e5;
     box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
     outline: none;
 }
 
-/* 5. El Botón Principal */
 .btn {
     width: 100%;
     padding: 0.85rem 1rem;
@@ -59,20 +55,17 @@ h2 {
     font-size: 1rem;
     font-weight: 600;
     color: #ffffff;
-    /* Un degradado sutil */
     background-image: linear-gradient(to right, #4f46e5 0%, #6366f1 100%);
     cursor: pointer;
     transition: all 0.2s ease-in-out;
 }
 
-/* Efecto Hover del Botón */
 .btn:hover {
     opacity: 0.9;
     box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
     transform: translateY(-2px);
 }
 
-/* 6. Link inferior (Login <-> Register) */
 .link {
     text-align: center;
     margin-top: 1.5rem;
@@ -80,7 +73,7 @@ h2 {
 }
 
 .link a {
-    color: #4f46e5; /* Color primario */
+    color: #4f46e5;
     text-decoration: none;
     font-weight: 500;
     transition: color 0.2s;
@@ -91,7 +84,6 @@ h2 {
     color: #3730a3;
 }
 
-/* 7. Alertas (Error y Éxito) */
 .error, .success {
     padding: 0.75rem 1rem;
     margin-bottom: 1.5rem;
