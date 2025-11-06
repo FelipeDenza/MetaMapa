@@ -1,66 +1,89 @@
-/* --- Estilo general --- */
+/* ======= ESTILO PÁGINA 404 ======= */
+
 body {
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background-color: #f9f3f3;
-    color: #333;
-    height: 100vh;
+    background-color: #f4f6f8;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
+    height: 100vh;
 }
 
-/* --- Contenedor principal --- */
+/* Contenedor principal */
 .container {
     text-align: center;
-    background: white;
-    padding: 3rem 4rem;
-    border-radius: 16px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-    max-width: 500px;
+    background-color: #ffffff;
+    padding: 40px 60px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
     width: 90%;
 }
 
-/* --- Código de estado (500) --- */
+/* Código 404 grande y destacado */
 .status-code {
-    font-size: 6rem;
+    font-size: 90px;
     font-weight: bold;
-    color: #007bff;
+    color: #c3626c; /* tu color de botones de eliminación */
     margin: 0;
 }
 
-/* --- Título --- */
-h1 {
-    font-size: 1.8rem;
-    margin: 0.5rem 0 1.2rem;
-    color: #222;
+/* Título */
+.container h1 {
+    font-size: 28px;
+    color: #2c3e50;
+    margin: 15px 0;
 }
 
-/* --- Texto descriptivo --- */
-p {
-    font-size: 1rem;
+/* Texto informativo */
+.container p {
     color: #555;
-    margin-bottom: 2rem;
-    line-height: 1.5;
+    font-size: 16px;
+    margin-bottom: 25px;
 }
 
-/* --- Botón volver a inicio --- */
-.home {
+/* Botón de volver */
+.container a.home {
     display: inline-block;
-    text-decoration: none;
-    background-color: #007bff;
+    padding: 10px 20px;
+    background-color: #3c84c2;
     color: white;
-    padding: 0.75rem 1.5rem;
-    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
     transition: background-color 0.3s ease, transform 0.2s ease;
-    font-weight: 500;
 }
 
-.home:hover {
-    background-color: #1c81b7;
+.container a.home:hover {
+    background-color: #2a5f8a;
     transform: translateY(-2px);
 }
 
+/* Header (si se usa el parcial compartido) */
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: #f4f4f4;
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
 
+/* Adaptación móvil */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 20px;
+    }
+
+    .status-code {
+        font-size: 70px;
+    }
+
+    .container h1 {
+        font-size: 22px;
+    }
+}

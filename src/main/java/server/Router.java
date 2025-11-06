@@ -6,6 +6,7 @@ import static dominio.Rol.USER;
 import controllers.ColeccionesController;
 import controllers.FuenteController;
 import controllers.HechosController;
+import controllers.PanelController;
 import controllers.SessionController;
 import controllers.SolicitudesEliminacionController;
 import io.javalin.Javalin;
@@ -42,6 +43,7 @@ public class Router {
     ColeccionesController coleccionesController = new ColeccionesController();
     SolicitudesEliminacionController solicitudesEliminacionController = new SolicitudesEliminacionController();
     FuenteController fuenteC = new FuenteController();
+    PanelController panelController = new PanelController();
 
     app.get("/home", ctx -> ctx.render("home.hbs", controller.index(ctx)));
     app.get("/", ctx -> ctx.redirect("/home"));
