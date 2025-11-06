@@ -36,7 +36,6 @@ public class Router {
   public void configure(Javalin app) {
 
 
-
     HomeController controller = new HomeController();
     HechosController hController = new HechosController();
     SessionController sController = new SessionController();
@@ -47,7 +46,7 @@ public class Router {
     app.get("/home", ctx -> ctx.render("home.hbs", controller.index(ctx)));
     app.get("/", ctx -> ctx.redirect("/home"));
 
-    app.get("/hecho/{id}", ctx ->ctx.render("hecho.hbs", hController.mostrarHecho(ctx)));
+    app.get("/hecho/{id}", ctx -> ctx.render("hecho.hbs", hController.mostrarHecho(ctx)));
 
     app.get("/login", sController::show);
     app.post("/login", sController::login);
@@ -57,78 +56,80 @@ public class Router {
     app.get("/register", sController::showRegister);
     app.post("/register", sController::register);
 
-    app.get("/solicitud_eliminacion",ctx ->ctx.render("solicitud_eliminacion.hbs",
+    app.get("/solicitud_eliminacion", ctx -> ctx.render("solicitud_eliminacion.hbs",
         hController.showSolicitudEliminacion(ctx)));
 
     app.post("/solicitud_eliminacion", solicitudesEliminacionController::crearSolicitudEliminacion);
 
     app.get("/hecho_nuevo", ctx -> ctx.render("hecho_nuevo.hbs",
-        hController.FormHechoDinamica(ctx)), USER ,ADMIN );
+        hController.FormHechoDinamica(ctx)), USER, ADMIN);
 
     app.post("/hecho_nuevo",
-      hController::crearHechoDinamico
+        hController::crearHechoDinamico
     );
 
     app.get("/user/mis_hechos", hController::mostrarHistorialUsuario, USER);
 
     app.get("/admin/colecciones",
-        ctx ->ctx.render("admin/colecciones.hbs",
+        ctx -> ctx.render("admin/colecciones.hbs",
             coleccionesController.mostrarColecciones(ctx)),
-            ADMIN);
+        ADMIN);
     app.get("/admin/colecciones/crear",
         ctx -> ctx.render("admin/nueva-coleccion.hbs",
             coleccionesController.mostrarFormularioCrear(ctx))
-           , ADMIN);
+        , ADMIN);
 
     app.post("/admin/colecciones/crear",
         coleccionesController::crear, ADMIN);
 
     app.get("/admin/colecciones/{id}/hechos",
         ctx -> ctx.render("admin/detalle-coleccion.hbs",
-        coleccionesController.mostrarHechosColeccion(ctx)),
+            coleccionesController.mostrarHechosColeccion(ctx)),
         ADMIN);
 
     app.get("/admin/solicitudes_eliminacion",
         ctx -> ctx.render("admin/solicitudes_eliminacion.hbs",
-        solicitudesEliminacionController.mostrarSolicitudes(ctx))
+            solicitudesEliminacionController.mostrarSolicitudes(ctx))
         , ADMIN);
 
-      app.post("/admin/hechos/{id}/aceptar",
-          hController::aceptarHecho,
-              ADMIN
-      );
+    app.post("/admin/hechos/{id}/aceptar",
+        hController::aceptarHecho,
+        ADMIN
+    );
 
-      app.post("/admin/hechos/{id}/rechazar",
-          hController::rechazarHecho,
-              ADMIN
-      );
+    app.post("/admin/hechos/{id}/rechazar",
+        hController::rechazarHecho,
+        ADMIN
+    );
 
-      app.post("/admin/hechos/{id}/modificar",
-          hController::aceptarConModificaciones,
-              ADMIN
-      );
+    app.post("/admin/hechos/{id}/modificar",
+        hController::aceptarConModificaciones,
+        ADMIN
+    );
 
-      app.get("/admin/solicitudes_hechos", hController::mostrarHechosPendientes, ADMIN);
+    app.get("/admin/solicitudes_hechos", hController::mostrarHechosPendientes, ADMIN);
 
-        app.get("/admin/crearFuente", fuenteC::formFuentes, ADMIN);
+    app.get("/admin/crearFuente", fuenteC::formFuentes, ADMIN);
 
-        app.get("/admin/fuentes/campos-dinamicos",
+    app.get("/admin/fuentes/campos-dinamicos",
         fuenteC::mostrarCamposDinamicos);
 
     app.post("/admin/fuentes/crear",
         fuenteC::crear, ADMIN);
 
     app.post("/solicitudes/aceptar",
-        solicitudesEliminacionController :: aceptarSolicitud,
+        solicitudesEliminacionController::aceptarSolicitud,
         ADMIN
     );
 
     app.post("/solicitudes/rechazar",
-        solicitudesEliminacionController :: rechazarSolicitud,
+        solicitudesEliminacionController::rechazarSolicitud,
         ADMIN
     );
 
-
-
+    app.get("/admin/panel-control",
+      panelController :: mostrarPanel,
+        ADMIN
+    );
   }
 }

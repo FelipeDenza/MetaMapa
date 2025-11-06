@@ -136,10 +136,12 @@ public class HechosController  implements WithSimplePersistenceUnit {
 
         String urlDeImagen = null;
 
-        if (archivoSubido != null) {
+        System.out.println("URL de imagen: " + archivoSubido);
 
-            urlDeImagen = bucket.uploadAndGetURL(archivoSubido);
-        }
+//        if (archivoSubido != null) {
+//
+//            urlDeImagen = bucket.uploadAndGetURL(archivoSubido);
+//        }
 
 
         HechoDinamico hecho = new HechoDinamico(

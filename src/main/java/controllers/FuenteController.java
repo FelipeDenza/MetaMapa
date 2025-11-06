@@ -4,6 +4,8 @@ import dominio.Informacion.Fuente;
 import dominio.Rol;
 import fuenteEstatica.FuenteEstatica;
 import fuenteEstatica.adaptador.TipoFuenteEstatica;
+import fuenteEstatica.utils.Scanner;
+import fuenteEstatica.utils.ScannerCSV;
 import fuenteProxy.MetaMapa.FuenteMetaMapa;
 import fuenteProxy.demo.Conexion;
 import fuenteProxy.demo.FuenteDemo;
@@ -14,6 +16,9 @@ import java.util.HashMap;
 import java.util.Map;
 import repositorios.RepositorioFuente;
 import server.db.Bucket;
+import server.db.LocalFileStorage;
+import server.db.S3Storage;
+import server.db.StorageProvider;
 
 public class FuenteController implements WithSimplePersistenceUnit {
   public void mostrarCamposDinamicos(Context ctx) {
@@ -56,7 +61,6 @@ public class FuenteController implements WithSimplePersistenceUnit {
 
     String nombre = ctx.formParam("nombre");
     String tipoFuente = ctx.formParam("tipoFuente");
-    Bucket bucket = Bucket.getInstance();
     RepositorioFuente rf = RepositorioFuente.getInstance();
 
     try {
@@ -74,7 +78,15 @@ public class FuenteController implements WithSimplePersistenceUnit {
           return;
         }
 
-        urlFuente = bucket.uploadAndGetURL(archivo);
+
+        // Poner si se quiere que guardar archivos del serivdor
+       // StorageProvider bucket = new S3Storage();
+
+        // En desarollo, archivos locales
+
+        StorageProvider bucket = new LocalFileStorage();
+
+        urlFuente = bucket.upload(archivo);
 
 
         String tipoMapeoStr = ctx.formParam("tipoMapeo");
@@ -86,6 +98,9 @@ public class FuenteController implements WithSimplePersistenceUnit {
 
 
         tipoMapeo = TipoFuenteEstatica.valueOf(tipoMapeoStr);
+
+
+
          fuente = new FuenteEstatica(nombre, urlFuente, tipoMapeo, null);
 
       } else if ("DEMO".equals(tipoFuente)) {

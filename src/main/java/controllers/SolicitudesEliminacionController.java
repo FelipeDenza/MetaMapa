@@ -80,10 +80,16 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
     withTransaction(() -> {
       RepositorioSolicitudes repo = RepositorioSolicitudes.getInstance();
       String titulo = ctx.formParam("tituloHecho");
-     System.out.println("titulo" + titulo);
-      SolicitudEliminacion solicitud = repo.buscarPorTitulo(titulo);
-      System.out.println("solicitud" + solicitud);
+      RepositorioHechosDinamicos rh = RepositorioHechosDinamicos.getInstance();
 
+      SolicitudEliminacion solicitud = repo.buscarPorTitulo(titulo);
+      HechoDinamico h = rh.buscarPorTexto(titulo).get(0);
+
+
+      if(h != null){
+        h.rechazar();
+        rh.guardar(h);
+      }
 
       if (solicitud != null) {
         solicitud.aceptar();
@@ -100,13 +106,8 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
 
       String titulo = ctx.formParam("tituloHecho");
 
-        HechoDinamico h = rh.buscarPorTexto(titulo).get(0);
-
-            if(h != null){
-              h.rechazar();
-            }
-
         SolicitudEliminacion solicitud = repo.buscarPorTitulo(titulo);
+
       if (solicitud != null) {
         solicitud.rechazar();
       }

@@ -8,6 +8,7 @@ import fuenteEstatica.utils.Scanner;
 import fuenteEstatica.utils.ScannerCSV;
 import dominio.Informacion.Hecho;
 
+import fuenteEstatica.utils.ScannerS3;
 import java.util.List;
 import java.util.Objects;
 import javax.persistence.Column;
@@ -27,8 +28,7 @@ public class FuenteEstatica extends Fuente {
   @Enumerated(EnumType.STRING)
   private TipoFuenteEstatica tipoFuenteEstatica;
 
-  @Transient
-  private Scanner scanner;
+
 
   public FuenteEstatica() {}
 
@@ -37,25 +37,28 @@ public class FuenteEstatica extends Fuente {
     this.tipoFuenteEstatica = tipoFuenteEstatica;
     this.setNombre(nombre);
     this.setEsExterna(false);
-    if (this.scanner == null) {
-      this.scanner = new ScannerCSV();
-    }
+
+
   }
 
   public String getRutaArchivo() {
     return rutaArchivo;
   }
 
-  public void setScanner(Scanner scanner) {
-    this.scanner = scanner;
-  }
+//  public void setScanner(Scanner scanner) {
+//    this.scanner = scanner;
+//  }
 
   @Override
   public List<Hecho> leerHechos() {
 
     AdaptadorCsv adaptador = AdaptadorFactory.crear(tipoFuenteEstatica);
+    // Productivo - >// this.scanner = new ScannerS3();
 
-    System.out.println(getRutaArchivo());
+  Scanner scanner =  new ScannerCSV();
+
+    System.out.println(adaptador);
+
     return scanner.scannear(rutaArchivo, adaptador)
         .stream()
         .filter(Objects::nonNull)

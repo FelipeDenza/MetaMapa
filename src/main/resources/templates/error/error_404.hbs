@@ -1,0 +1,26 @@
+
+ <!DOCTYPE html>
+ <html lang="es">
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="/assets/error.css">
+   <title>Página no encontrada</title>
+ </head>
+ <body>
+  {{>templates/partials/_header}}
+   <div class="container">
+     <h2 class="status-code">404</h2>
+     <h1>Página no encontrada</h1>
+
+     {{#if error}}
+       <p>{{error}}</p>
+     {{else}}
+       <p>La página que estás buscando no existe o fue movida.</p>
+     {{/if}}
+
+     <a href="/" class="home">Volver a la página de inicio</a>
+   </div>
+
+ </body>
+ </html>

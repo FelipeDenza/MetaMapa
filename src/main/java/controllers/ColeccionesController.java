@@ -160,6 +160,8 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
     RepositorioSolicitudes repoSolicitudes = RepositorioSolicitudes.getInstance();
 
     List<String> bloqueados = repoSolicitudes.getTitulosBloqueados();
+      System.out.println("bloqueados" + bloqueados);
+
 
     Coleccion coleccion = rc.buscarPorId(idColeccion);
 
@@ -170,6 +172,7 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
 
     List<Hecho> h = coleccion.obtenerHechos(false, bloqueados);
 
+      System.out.println("h" + h.get(0));
 
     Rol userRol = ctx.sessionAttribute("user_rol");
 

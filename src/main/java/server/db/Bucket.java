@@ -10,7 +10,7 @@ import java.io.InputStream;
 import java.util.UUID;
 
 
-public class Bucket {
+public class Bucket  {
   private static Bucket instance;
   private final S3Client s3;
   private final String bucketName = AppConfig.AWS_S3_BUCKET_NAME;

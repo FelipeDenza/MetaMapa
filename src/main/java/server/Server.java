@@ -74,13 +74,13 @@ public class Server {
 
     // Manejador para 404 - No Encontrado
     app.exception(NotFoundResponse.class, (e, ctx) -> {
-      ctx.status(404).render("auth/login.hbs");
+      ctx.status(404).render("auth/error_404.hbs");
     });
 
     // Manejador para 500 - Errores Internos del Servidor
     app.exception(Exception.class, (e, ctx) -> {
 
-      ctx.status(500).render("exception/server-error.html",
+      ctx.status(500).render("auth/error_500.html",
           Map.of("error", "Ocurrió un error inesperado en el servidor.")
       );
     });

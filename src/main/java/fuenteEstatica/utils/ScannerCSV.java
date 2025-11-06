@@ -26,6 +26,7 @@ public class ScannerCSV implements Scanner{
   public List<Hecho> scannear(String rutaArchivo, AdaptadorCsv adaptador) {
     List<Hecho> hechos = new ArrayList<>();
 
+    // Usamos try-with-resources. CSVReader también cerrará el 'abrirArchivo'
     try (CSVReader reader = new CSVReader(abrirArchivo(rutaArchivo), adaptador.separador())) {
       String[] headers = reader.readNext();
       String[] fila;
@@ -39,7 +40,7 @@ public class ScannerCSV implements Scanner{
           hechos.add(hechoACargar);
         }
       }
-    } catch (IOException e) {
+    } catch (Exception e) { // Capturamos IOException, CsvException, etc.
       throw new RuntimeException("Error leyendo CSV", e);
     }
 
@@ -48,12 +49,20 @@ public class ScannerCSV implements Scanner{
 
   public ScannerCSV() {}
 
-  private FileReader abrirArchivo(String pathCsv) {
+
+  private Reader abrirArchivo(String pathCsv) {
     try {
-      FileReader file = new FileReader(pathCsv);
-      return file;
+      // 1. Creamos el FileReader (especificando UTF-8)
+      FileReader fileReader = new FileReader(pathCsv, StandardCharsets.UTF_8);
+
+      // 2. Lo envolvemos en un BufferedReader (¡ESTA ES LA OPTIMIZACIÓN!)
+      return new BufferedReader(fileReader);
+
     } catch (FileNotFoundException fileNotFoundException) {
-      throw new RuntimeException("Error al abrir el archivo " + fileNotFoundException.getMessage());
+      throw new RuntimeException("Error al abrir el archivo (no encontrado): " + pathCsv, fileNotFoundException);
+    } catch (IOException e) {
+      // Capturamos el error de Charset (aunque es raro)
+      throw new RuntimeException("Error de I/O al abrir el archivo: " + pathCsv, e);
     }
   }
 }

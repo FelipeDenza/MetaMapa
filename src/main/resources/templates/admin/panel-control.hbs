@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de control</title>
+    <link rel="stylesheet" href="/assets/error.css">
+</head>
+<body>
+<!-- Header compartido -->
+{{>templates/partials/_header}}
+
+<main>
+    <!-- Barra de búsqueda centralizada -->
+    <div class="search-bar">
+        <form action="/colecciones" method="GET">
+            <input type="text" id="searchTitulo" name="likeTitulo" placeholder="Buscar colección..." value="{{ likeTitulo }}">
+            <button type="submit">Buscar</button>
+        </form>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="container">
+        <h1>Muestrario de Colecciones</h1>
+
+        <div class="colecciones-grid">
+            {{#each colecciones}}
+                <div class="coleccion-card">
+                    <a href="/coleccion/{{this.id}}">
+                        {{this.titulo}}
+                    </a>
+                </div>
+            {{/each}}
+        </div>
+    </div>
+</main>
+
+{{>templates/partials/_footer}}
+</body>
+</html>
