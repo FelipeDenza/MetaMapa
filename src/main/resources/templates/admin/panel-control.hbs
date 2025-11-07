@@ -27,8 +27,7 @@
         <div class="colecciones-grid">
             {{#each colecciones}}
                 <div class="coleccion-card">
-                    <form action="/coleccion/modificar" method="POST">
-                        <input type="hidden" name="id" value="{{id}}">
+                    <form action="/coleccion/{{id}}" method="GET">
                         <button type="submit" class="coleccion-btn">
                             {{titulo}}
                         </button>

@@ -45,6 +45,7 @@ public class Router {
     SolicitudesEliminacionController solicitudesEliminacionController = new SolicitudesEliminacionController();
     FuenteController fuenteC = new FuenteController();
     PanelController panelController = new PanelController();
+    EstadisticasController estadisticasController = new EstadisticasController();
 
     app.get("/home", ctx -> ctx.render("home.hbs", controller.index(ctx)));
     app.get("/", ctx -> ctx.redirect("/home"));
@@ -140,11 +141,25 @@ public class Router {
         ADMIN
     );
 
+    app.post("/coleccion/{id}/modificar-fuente",
+        panelController::modificarFuente,
+        ADMIN
+    );
+
+    app.post("/coleccion/{id}/modificar-consenso",
+        panelController::modificarConsenso,
+        ADMIN
+    );
 
 
-//
-//    app.get("/admin/Estadisticas",
-//        EstadisticasController :: mostrarEstadisticas,
-//        ADMIN);
+
+    app.get("/admin/estadisticas", ctx -> {
+      try {
+        ctx.render("admin/estadisticas.hbs", estadisticasController.mostrarEstadisticas(ctx));
+      } catch (Exception e) {
+        e.printStackTrace();
+        ctx.result("Error al renderizar la vista: " + e.getMessage());
+      }
+    }, ADMIN);
   }
 }

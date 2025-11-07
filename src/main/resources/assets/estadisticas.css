@@ -1,0 +1,85 @@
+/* === RESET & BASE === */
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+main.container {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* === TITULOS === */
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+h2 {
+    color: #34495e;
+    font-size: 1.3rem;
+    border-left: 4px solid #3498db;
+    padding-left: 12px;
+    margin-top: 30px;
+}
+
+/* === SECCIONES === */
+section {
+    background: #fafafa;
+    border-radius: 10px;
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* === TEXTO === */
+p {
+    font-size: 1.1rem;
+    color: #555;
+    margin: 10px 0 0 0;
+}
+
+/* === FOOTER === */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* === OPCIONAL: EFECTO DE COLOR SEGÚN ESTADISTICA === */
+section:nth-of-type(1) { border-left: 5px solid #3498db; } /* azul */
+section:nth-of-type(2) { border-left: 5px solid #27ae60; } /* verde */
+section:nth-of-type(3) { border-left: 5px solid #f39c12; } /* naranja */
+section:nth-of-type(4) { border-left: 5px solid #9b59b6; } /* violeta */
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+    main.container {
+        margin: 20px;
+        padding: 20px;
+    }
+    h1 {
+        font-size: 1.6rem;
+    }
+    h2 {
+        font-size: 1.1rem;
+    }
+    p {
+        font-size: 1rem;
+    }
+}

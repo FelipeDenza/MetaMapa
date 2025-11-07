@@ -18,6 +18,10 @@ public class CriterioPorCategoria extends Criterio {
         this.categoria = categoria;
     }
 
+    @Override
+    public String getNombre() {
+        return "Criterio Por Categoria";
+    }
 
     @Override
     public String toString() {

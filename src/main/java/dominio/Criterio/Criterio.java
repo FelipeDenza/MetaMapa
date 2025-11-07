@@ -21,6 +21,9 @@ public abstract class Criterio {
   public Criterio() {
   }
 
+  public abstract String getNombre();
+
+
   public abstract boolean aplica(Hecho hecho);
 }
 

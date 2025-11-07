@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Estadísticas</title>
+    <link rel="stylesheet" href="/assets/estadisticas.css">
+</head>
+<body>
+
+<main class="container">
+    <h1>Resumen de estadísticas</h1>
+
+    <section>
+        <h2>Categoría con más hechos</h2>
+        <p>{{statCategoria}}</p>
+    </section>
+
+    <section>
+        <h2>Provincia con más hechos</h2>
+        <p>{{statProvincia}}</p>
+    </section>
+
+    <section>
+        <h2>Provincia con más hechos (por categoría)</h2>
+        <p>{{statProvCategoria}}</p>
+    </section>
+
+    <section>
+        <h2>Hora con más hechos (por categoría)</h2>
+        <p>{{statHoraCategoria}}</p>
+    </section>
+
+    <section>
+        <h2>Cantidad de solicitudes de eliminación marcadas como spam</h2>
+        <p>{{cantidadSolicitudesSpam}}</p>
+    </section>
+
+</body>
+</html>

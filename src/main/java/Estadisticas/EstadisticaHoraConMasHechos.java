@@ -18,4 +18,11 @@ public class EstadisticaHoraConMasHechos extends Estadistica {
   public EstadisticaHoraConMasHechos() {
 
   }
+  @Override
+  public String toString() {
+    if (this.hora == null) {
+      return "Sin datos";
+    }
+    return this.hora.getHour() + ":00 hs";
+  }
 }

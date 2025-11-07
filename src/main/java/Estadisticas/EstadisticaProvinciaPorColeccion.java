@@ -16,4 +16,9 @@ public class EstadisticaProvinciaPorColeccion extends Estadistica {
     this.fechaInicio = fechaInicio;
     this.provincia = provincia;
   }
+
+  @Override
+  public String toString() {
+    return (this.provincia != null) ? this.provincia.toString() : "Sin datos";
+  }
 }

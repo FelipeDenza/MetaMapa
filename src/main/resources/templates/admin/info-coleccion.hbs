@@ -12,22 +12,89 @@
 </header>
 
 <main class="container">
-    <section class="coleccion-detalle">
-        <h2>Detalles de la colección</h2>
+    <div class="coleccion-layout">
 
-        <p><strong>ID:</strong> {{coleccion.id}}</p>
-        <p><strong>Handle:</strong> {{coleccion.handle}}</p>
-        <p><strong>Descripción:</strong> {{coleccion.descripcion}}</p>
+        <!-- Bloque izquierdo -->
+        <section class="bloque detalles">
+            <h2>Detalles de la colección</h2>
+            <p><strong>Título:</strong> {{coleccion.getTitulo}}</p>
+            <p><strong>ID:</strong> {{coleccion.id}}</p>
+            <p><strong>Handle:</strong> {{coleccion.handle}}</p>
+            <p><strong>Descripción:</strong> {{coleccion.descripcion}}</p>
 
-        {{#if fuente}}
+            {{#if criteriosPertenencia}}
+                <p><strong>Criterios de Pertenencia:</strong>
+                    {{#each criteriosPertenencia}}
+                        {{this.getNombre}}{{#unless @last}}, {{/unless}}
+                    {{/each}}
+                </p>
+            {{else}}
+                <p><strong>Criterios de Pertenencia:</strong> No hay criterios</p>
+            {{/if}}
+        </section>
+
+        <!-- Bloque derecho -->
+        <section class="bloque-lateral">
+
+            <!-- Fuente -->
             <div class="fuente">
-                <h3>Fuente</h3>
-                <p><strong>Nombre:</strong> {{fuente.getNombre}}</p>
+                <div class="titulo-con-boton">
+                    <h3>Fuente</h3>
+                </div>
+
+                {{#if fuente}}
+                    <p class="item-con-boton">
+                        <strong>Nombre:</strong> {{fuente.getNombre}}
+                    </p>
+                {{else}}
+                    <p>No tiene fuente asignada</p>
+                {{/if}}
+
+                <!-- Selector de fuente -->
+                <div class="selector-fuente">
+                    <form action="/coleccion/{{coleccion.id}}/modificar-fuente" method="POST">
+                        <label for="fuenteSelect"><strong>Elegir fuente nueva:</strong></label>
+                        <select id="fuenteSelect" name="fuente_id" required>
+                            {{#each fuentesDisponibles}}
+                                <option value="{{this.id}}">{{this.getNombre}}</option>
+                            {{/each}}
+                        </select>
+                        <button type="submit" class="btn-seleccionar">Cambiar</button>
+                    </form>
+                </div>
             </div>
-        {{/if}}
+
+            <!-- Consenso -->
+            <div class="consenso">
+                <div class="titulo-con-boton">
+                    <h3>Consenso</h3>
+                </div>
+
+                {{#if consenso}}
+                    <p class="item-con-boton">
+                        <strong>Nombre:</strong> {{consenso.getNombre}}
+                    </p>
+                {{else}}
+                    <p>No tiene consenso</p>
+                {{/if}}
+
+                <!-- Selector de consenso -->
+                <form action="/coleccion/{{coleccion.id}}/modificar-consenso" method="POST">
+                    <label for="consensoSelect"><strong>Elegir consenso nuevo:</strong></label>
+                    <select id="consensoSelect" name="consenso_titulo" required>
+                        {{#each consensosDisponibles}}
+                            <option value="{{this.getNombre}}">{{this.getNombre}}</option>
+                        {{/each}}
+                    </select>
+                    <button type="submit" class="btn-seleccionar">Cambiar</button>
+                </form>
 
 
-    </section>
+            </div>
+
+        </section>
+
+    </div>
 </main>
 
 </body>

@@ -5,8 +5,8 @@ import consenso.RegistroHechoConsenso;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
 import java.util.List;
+import javax.persistence.Entity;
 import repositorios.RepositorioConsensuados;
-
 
 public class MultiplesMenciones extends FiltroConsenso {
 

@@ -35,6 +35,12 @@ public class CriterioPorFecha extends Criterio {
     }
 
     @Override
+    public String getNombre() {
+        return "Criterio Por Fecha";
+    }
+
+
+    @Override
     public boolean aplica(Hecho hecho) {
         LocalDateTime fecha = hecho.getFechaDelSuceso();
         return (fecha.isEqual(desde) || fecha.isAfter(desde)) &&

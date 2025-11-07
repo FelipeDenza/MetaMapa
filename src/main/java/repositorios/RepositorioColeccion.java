@@ -49,8 +49,14 @@ public class RepositorioColeccion implements WithSimplePersistenceUnit {
 
       Query query = entityManager().createNativeQuery(sql, Coleccion.class);
       return query.getResultList();
-
-
   }
+
+  public void actualizar(Coleccion coleccion) {
+    withTransaction(() -> {
+      entityManager().merge(coleccion);
+    });
+  }
+
+
 
 }

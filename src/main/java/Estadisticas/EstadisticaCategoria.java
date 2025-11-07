@@ -17,4 +17,9 @@ public class EstadisticaCategoria extends Estadistica {
     this.categoria= categoria;
     fechaInicio = fecha;
   }
+
+  @Override
+  public String toString() {
+    return this.categoria; // Devuelve el string de la categoría
+  }
 }

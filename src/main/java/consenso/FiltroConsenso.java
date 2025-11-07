@@ -22,6 +22,9 @@ public abstract class FiltroConsenso {
   @GeneratedValue
   private Long id;
 
+  @Column
+  String Nombre;
+
   public abstract String getNombre();
 
   public abstract boolean esConsensuado(RegistroHechoConsenso registro, List<RegistroHechoConsenso> listaRegistros, int fuentesTotales);
