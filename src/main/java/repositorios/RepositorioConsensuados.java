@@ -1,15 +1,81 @@
 package repositorios;
 
+import consenso.FiltroConsenso;
 import consenso.RegistroHechoConsenso;
 import consenso.consensos.TipoConsenso;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
 import java.util.List;
+import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 
-public class RepositorioConsensuados {
-  public void actualizarRegistros(List<RegistroHechoConsenso> registros) {}
 
-  public List<Hecho> getHechosConsensuados(Fuente fuente, TipoConsenso tipo) {
-    return null;
-  }
+
+  public class RepositorioConsensuados implements WithSimplePersistenceUnit {
+    private static RepositorioConsensuados instance;
+
+    private RepositorioConsensuados() {
+    }
+
+ public static RepositorioConsensuados getInstance() {
+      if (instance == null) {
+        instance = new RepositorioConsensuados();
+      }
+      return instance;
+    }
+
+    public void actualizarRegistros(List<RegistroHechoConsenso> registros) {
+      withTransaction(() -> {
+        for (RegistroHechoConsenso registro : registros) {
+          entityManager().merge(registro);
+        }
+      });
+    }
+
+    public void actualizar(RegistroHechoConsenso registro) {
+      withTransaction(() -> {
+        entityManager().merge(registro);
+      });
+    }
+
+    public RegistroHechoConsenso buscarPorId(Long id) {
+      String jpql = "SELECT r FROM RegistroHechoConsenso r " +
+          "LEFT JOIN FETCH r.hecho " +
+          "LEFT JOIN FETCH r.mismosAtributos " +
+          "LEFT JOIN FETCH r.algoritmos " +
+          "WHERE r.id = :id";
+
+      return entityManager()
+          .createQuery(jpql, RegistroHechoConsenso.class)
+          .setParameter("id", id)
+          .getSingleResult();
+    }
+
+
+    public FiltroConsenso findById(Long id) {
+      return entityManager().find(FiltroConsenso.class, id);
+    }
+
+    public List<RegistroHechoConsenso> buscarTodos() {
+      String jpql = "SELECT r FROM RegistroHechoConsenso r";
+      return entityManager()
+          .createQuery(jpql, RegistroHechoConsenso.class)
+          .getResultList();
+    }
+
+
+    public List<Hecho> buscarHechosPorAlgoritmo(FiltroConsenso algoritmo) {
+
+      String jpql = "SELECT r.hecho FROM RegistroHechoConsenso r " +
+          "WHERE :algoritmo MEMBER OF r.algoritmos";
+
+      return entityManager()
+          .createQuery(jpql, Hecho.class)
+          .setParameter("algoritmo", algoritmo)
+          .getResultList();
+    }
+
+    public List<FiltroConsenso> findAll(){
+      return null;
+    }
+
 }

@@ -47,7 +47,8 @@ public class Coleccion {
   )
   private List<Criterio> criteriosPertenencia;
 
-  @ManyToOne
+  @ManyToOne(cascade = CascadeType.ALL)
+  @JoinColumn(name = "consenso_id")
   private FiltroConsenso consenso;
 
 
@@ -109,10 +110,11 @@ public class Coleccion {
 
   }
 
-  private List<Hecho> hechosCurado() {
-    RepositorioConsensuados repositorio = new RepositorioConsensuados();
-    return consenso.devolverHechosConsensuados(fuente, repositorio);
+  private List<Hecho> hechosCurado(RepositorioConsensuados repositorio) {
+
+    return null;
   }
+
 
   private List<Hecho> hechosIrrestricta() {
     return filtrarPorCriterio(fuente.leerHechos(), criteriosPertenencia);
@@ -122,7 +124,7 @@ public class Coleccion {
     return id;
   }
 
-  public List<Hecho> obtenerHechos(boolean recorrerCurado, List<String> bloqueados ) {
+  public List<Hecho> obtenerHechos(boolean recorrerCurado, List<String> bloqueados, RepositorioConsensuados repositorio ) {
     CacheProxy cache = CacheProxy.getInstance();
 
     if (cache.estaEnCache(this.getId())) {
@@ -132,7 +134,7 @@ public class Coleccion {
     List<Hecho> hechos;
 
     if(recorrerCurado) {
-      hechos = hechosCurado();
+      hechos = hechosCurado(repositorio);
     } else {
       hechos = fuente.leerHechos();
     }

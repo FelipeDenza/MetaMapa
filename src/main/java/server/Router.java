@@ -15,25 +15,6 @@ import controllers.HomeController;
 
 public class Router {
 
-  // TODO -> ELIMINAR TODOS LOS COMENTARIOS Y SYSTEM.OUT.PRINTL
-
-
-  // TODO GENERAL
-  //  -> Que vamos a poner en la pagina Home
-  //  -> Users recorrer colecciones
-  //  -> Fuente metamapta y demo
-
-  //TODO - USER
-  // -> Mis solicitudes (historial de solicitudes de eliminacion)
-  // -> Perfil
-
-  //TODO - ADMIN
-  // -> Estadisitcias
-  // -> Fuentes( funcion ELIMINAR), (preguntar como se pueden probar la dema y la metamapa)
-  // -> Colecciones (EDITAR, ELIMINAR)
-  // -> Eliminar y cancelar eliminacion de hechos
-  // -> Puede cambiar el consenso de una coleccion
-  // -> Detector de spam,
 
   public void configure(Javalin app) {
 
@@ -146,7 +127,7 @@ public class Router {
         ADMIN
     );
 
-    app.post("/coleccion/{id}/modificar-consenso",
+  app.post("/coleccion/{id}/modificar-consenso",
         panelController::modificarConsenso,
         ADMIN
     );

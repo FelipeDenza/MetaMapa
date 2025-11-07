@@ -1,0 +1,127 @@
+
+.container {
+    width: 90%;
+    max-width: 1200px; /* Ancho máximo para grid y listas */
+    margin: 2.5rem auto; /* Más espacio entre secciones */
+    padding: 0 15px;
+}
+
+.search-bar {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+    border-bottom: 1px solid #333;
+}
+.search-bar form {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+}
+.search-bar input[type="text"] {
+    flex-grow: 1;
+    padding: 12px 15px;
+    font-size: 1rem;
+    border: 1px solid #333;
+    border-radius: 6px 0 0 6px;
+    color: #e0e0e0;
+    outline: none;
+}
+.search-bar input[type="text"]:focus {
+    border-color: #4dabf7;
+    box-shadow: 0 0 0 2px rgba(77, 171, 247, 0.3);
+}
+.search-bar button {
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: 1px solid #4dabf7;
+    border-left: 0;
+    border-radius: 0 6px 6px 0;
+    background-color: #4dabf7;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* --- Caja del Mapa (Placeholder) --- */
+.caja-mapa {
+    width: 90%;
+    max-width: 1200px; /* Mismo ancho que container */
+    height: 350px;
+    margin: 2.5rem auto 0 auto;
+    background-color: #1e1e1e;
+    border: 1px dashed #444;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777;
+    font-style: italic;
+}
+.caja-mapa::after {
+    content: "(Espacio reservado para el mapa)";
+}
+
+/* --- Títulos de Sección (h1, h2) --- */
+.container h1,
+.container h2 {
+    color: #ffffff;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 1.5rem;
+}
+
+/* --- Lista de Resultados (Hechos) --- */
+.result-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+.result-list li {
+    padding: 15px 10px;
+    border-bottom: 1px solid #2a2a2a;
+    transition: background-color 0.2s;
+}
+.result-list li:last-child {
+    border-bottom: none;
+}
+.result-list li:hover {
+    background-color: #1e1e1e;
+}
+.result-list li strong {
+    font-size: 1.1rem;
+    color: #4dabf7;
+}
+
+/* --- Grid de Colecciones (NUEVO) --- */
+.coleccion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px; /* Espacio entre tarjetas */
+}
+
+/* --- Tarjetas de Colección (NUEVO) --- */
+.coleccion-card {
+    display: block;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 20px;
+    text-decoration: none;
+    color: #c5c5c5;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.coleccion-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #ffffff;
+    font-size: 1.4rem;
+}
+.coleccion-card p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.subtitulo{
+    color: #2a5f8a;
+}

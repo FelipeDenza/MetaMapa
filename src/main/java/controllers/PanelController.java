@@ -1,6 +1,8 @@
   package controllers;
 
+  import consenso.Factory.ConsensoFactory;
   import consenso.FiltroConsenso;
+  import consenso.consensos.TipoConsenso;
   import dominio.Informacion.Coleccion;
   import dominio.Informacion.Fuente;
   import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
@@ -8,17 +10,21 @@
   import io.javalin.rendering.template.TemplateUtil;
   import java.util.HashMap;
   import java.util.List;
+  import javax.persistence.EntityManager;
   import repositorios.RepositorioColeccion;
   import java.util.Map;
+  import repositorios.RepositorioConsensuados;
   import repositorios.RepositorioFuente;
-  import repositorios.ConsensosDispoinbles;
+
 
   public class PanelController implements WithSimplePersistenceUnit {
     RepositorioColeccion repoColeccion = RepositorioColeccion.getInstance();
     RepositorioFuente repoFuente = RepositorioFuente.getInstance();
-    ConsensosDispoinbles consensosDispoinbles = new ConsensosDispoinbles();
+    RepositorioConsensuados repoConsenso= RepositorioConsensuados.getInstance();
+
     public void mostrarPanel(Context ctx) {
       List<Coleccion> colecciones = repoColeccion.buscarTodas();
+
 
       ctx.render("admin/panel-control.hbs",
           TemplateUtil.model("colecciones", colecciones)
@@ -36,14 +42,15 @@
       }
 
       List<Fuente> fuentesDisponibles = repoFuente.getAllFuentes();
-      List<FiltroConsenso> consensosDisponibles = consensosDispoinbles.todos();
+      TipoConsenso[] consensosDisponibles = TipoConsenso.values();
+
 
       Map<String, Object> model = new HashMap<>();
       model.put("coleccion", coleccion);
       model.put("fuente", coleccion.getFuente());
       model.put("fuentesDisponibles", fuentesDisponibles);
+      model.put("fuentesDisponibles", fuentesDisponibles);
       model.put("consensosDisponibles", consensosDisponibles);
-
 
 
       if (coleccion.getConsenso() != null) {
@@ -89,25 +96,38 @@
     }
 
     public void modificarConsenso(Context ctx) {
+      System.out.println("➡ Iniciando modificarConsenso...");
+
       try {
         Long idColeccion = Long.parseLong(ctx.pathParam("id"));
-        String consensoTitulo = ctx.formParam("consenso_titulo"); // ← usar el nombre, no id
+        String tipoSeleccionado = ctx.formParam("consenso");
+
+        System.out.println("📦 ID Colección recibido: " + idColeccion);
+        System.out.println("🧩 Tipo de consenso seleccionado (string): " + tipoSeleccionado);
 
         Coleccion coleccion = repoColeccion.buscarPorId(idColeccion);
-        FiltroConsenso consenso = consensosDispoinbles.porNombre(consensoTitulo); // ← busca el consenso por nombre
-
-        if (coleccion == null || consenso == null) {
-          ctx.status(404).result("Colección o consenso no encontrado");
+        if (coleccion == null) {
+          System.out.println("❌ Colección no encontrada.");
+          ctx.status(404).result("Colección no encontrada");
           return;
         }
 
-        coleccion.setConsenso(consenso);
+        TipoConsenso tipo = TipoConsenso.valueOf(tipoSeleccionado);
+        FiltroConsenso nuevoConsenso = ConsensoFactory.crearConsenso(tipo);
+
+        System.out.println("✅ Convertido a enum: " + tipo);
+        System.out.println("🧠 Instancia creada: " + nuevoConsenso.getClass().getSimpleName());
+
+        coleccion.setConsenso(nuevoConsenso);
+
+        System.out.println("💾 Actualizando colección...");
         repoColeccion.actualizar(coleccion);
+        System.out.println("🎉 Colección actualizada correctamente.");
 
         mostrarColeccion(ctx);
-
       } catch (Exception e) {
         e.printStackTrace();
+        System.out.println("🔥 Error general al modificar el consenso de la colección: " + e.getMessage());
         ctx.status(500).result("Error al modificar el consenso de la colección");
       }
     }

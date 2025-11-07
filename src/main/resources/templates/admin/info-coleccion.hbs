@@ -8,7 +8,7 @@
 </head>
 <body>
 <header>
-    <a href="/admin/panel-control" class="volver">← Volver al panel</a>
+    <a href="/admin/panel-control" class="volver">← Volver al panel de control</a>
 </header>
 
 <main class="container">
@@ -81,14 +81,13 @@
                 <!-- Selector de consenso -->
                 <form action="/coleccion/{{coleccion.id}}/modificar-consenso" method="POST">
                     <label for="consensoSelect"><strong>Elegir consenso nuevo:</strong></label>
-                    <select id="consensoSelect" name="consenso_titulo" required>
+                    <select id="consensoSelect" name="consenso" required>
                         {{#each consensosDisponibles}}
-                            <option value="{{this.getNombre}}">{{this.getNombre}}</option>
+                            <option value="{{this}}">{{this}}</option>
                         {{/each}}
                     </select>
                     <button type="submit" class="btn-seleccionar">Cambiar</button>
                 </form>
-
 
             </div>
 

@@ -5,27 +5,22 @@ import consenso.RegistroHechoConsenso;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
 import java.util.List;
+import javax.persistence.DiscriminatorValue;
 import javax.persistence.Entity;
 import repositorios.RepositorioConsensuados;
 import static consenso.consensos.TipoConsenso.ABSOLUTO;
 
+@Entity
+@DiscriminatorValue("ABSOLUTA")
 public class Absoluta extends FiltroConsenso {
 
   public String getNombre() {
-    return ("Abosoluta");
+    return "Absoluta"; // Corregido "Abosoluta"
   }
 
   @Override
   public boolean esConsensuado(RegistroHechoConsenso registro, List<RegistroHechoConsenso> listaRegistros, int fuentesTotales) {
-    int cantidadSeRepiteElMismoHecho = registro.cantidadHechosIguales();
-
-    return cantidadSeRepiteElMismoHecho == fuentesTotales;
+    // El hecho debe estar en TODAS las fuentes
+    return registro.cantidadHechosIguales() == fuentesTotales;
   }
-
-  @Override
-  public List<Hecho> devolverHechosConsensuados(Fuente fuente, RepositorioConsensuados repo) {
-    return repo.getHechosConsensuados(fuente, ABSOLUTO);
-  }
-
-
 }

@@ -21,6 +21,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import repositorios.RepositorioColeccion;
+import repositorios.RepositorioConsensuados;
 import repositorios.RepositorioFuente;
 import repositorios.RepositorioSolicitudes;
 
@@ -159,7 +160,7 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
 
     RepositorioColeccion rc = RepositorioColeccion.getInstance();
     RepositorioSolicitudes repoSolicitudes = RepositorioSolicitudes.getInstance();
-
+      RepositorioConsensuados repositorio = RepositorioConsensuados.getInstance();
     List<SolicitudEliminacion> bloqueadosS = repoSolicitudes.getTitulosBloqueados();
 
     List<String> bloqueados = bloqueadosS.stream().map(SolicitudEliminacion::getTituloHecho).toList();
@@ -179,7 +180,7 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
     final int tam = 100;
 
 
-      List<Hecho> hechosCompletos = coleccion.obtenerHechos(esCurada, bloqueados);
+      List<Hecho> hechosCompletos = coleccion.obtenerHechos(esCurada, bloqueados, repositorio);
 
       int totalHechos = hechosCompletos.size();
       int totalPaginas = (int) Math.ceil((double) totalHechos / tam);

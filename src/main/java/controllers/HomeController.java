@@ -1,5 +1,6 @@
 package controllers;
 import com.google.gson.Gson;
+import dominio.Informacion.Coleccion;
 import dominio.Informacion.HechoDinamico;
 import dominio.Rol;
 import dto.HechoParaMapaDTO;
@@ -11,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
+import repositorios.RepositorioColeccion;
 import repositorios.RepositorioHechosDinamicos;
 
 public class HomeController implements WithSimplePersistenceUnit {
@@ -23,7 +25,7 @@ public class HomeController implements WithSimplePersistenceUnit {
 
 
     RepositorioHechosDinamicos rp = RepositorioHechosDinamicos.getInstance();
-
+    List<Coleccion> c = RepositorioColeccion.getInstance().buscarTodas();
     List<HechoDinamico> capturas;
 
 
@@ -53,7 +55,7 @@ public class HomeController implements WithSimplePersistenceUnit {
     System.out.println(capturasJson);
 
     model.put("filtroActual", filtroParametro);
-
+    model.put("colecciones", c);
     model.put("capturas", capturas);
 
     model.put("capturasJson", capturasJson);
@@ -66,6 +68,9 @@ public class HomeController implements WithSimplePersistenceUnit {
     return model;
 
   }
+
+
+
 
 
 }
