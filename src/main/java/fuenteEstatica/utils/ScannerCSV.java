@@ -53,7 +53,7 @@ public class ScannerCSV implements Scanner{
   private Reader abrirArchivo(String pathCsv) {
     try {
       // 1. Creamos el FileReader (especificando UTF-8)
-      FileReader fileReader = new FileReader(pathCsv, StandardCharsets.UTF_8);
+      FileReader fileReader = new FileReader(pathCsv,StandardCharsets.ISO_8859_1);
 
       // 2. Lo envolvemos en un BufferedReader (¡ESTA ES LA OPTIMIZACIÓN!)
       return new BufferedReader(fileReader);

@@ -2,6 +2,7 @@ package dominio.Informacion;
 
 import consenso.FiltroConsenso;
 import dominio.Criterio.Criterio;
+import fuenteProxy.CacheProxy;
 import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.CascadeType;
@@ -13,6 +14,7 @@ import javax.persistence.JoinColumn;
 import javax.persistence.JoinTable;
 import javax.persistence.ManyToMany;
 import javax.persistence.ManyToOne;
+import javax.persistence.Transient;
 import repositorios.RepositorioConsensuados;
 import repositorios.RepositorioSolicitudes;
 
@@ -47,6 +49,8 @@ public class Coleccion {
 
   @ManyToOne
   private FiltroConsenso consenso;
+
+
 
   public Coleccion() {}
 
@@ -110,8 +114,6 @@ public class Coleccion {
     return consenso.devolverHechosConsensuados(fuente, repositorio);
   }
 
-
-
   private List<Hecho> hechosIrrestricta() {
     return filtrarPorCriterio(fuente.leerHechos(), criteriosPertenencia);
   }
@@ -121,20 +123,35 @@ public class Coleccion {
   }
 
   public List<Hecho> obtenerHechos(boolean recorrerCurado, List<String> bloqueados ) {
+    CacheProxy cache = CacheProxy.getInstance();
+
+    if (cache.estaEnCache(this.getId())) {
+
+      return cache.get(this.getId());
+    }
     List<Hecho> hechos;
 
     if(recorrerCurado) {
       hechos = hechosCurado();
-    }else{
+    } else {
       hechos = fuente.leerHechos();
     }
 
+
     List<Hecho> hechosFiltradosPorCat = filtrarPorCriterio(hechos, criteriosPertenencia);
 
-    if(bloqueados.isEmpty()) return hechosFiltradosPorCat;
+    List<Hecho> hechosFiltradosFinal;
+    if(bloqueados.isEmpty()) {
+      hechosFiltradosFinal = hechosFiltradosPorCat;
+    } else {
+      hechosFiltradosFinal = filtrarBloqueados(hechosFiltradosPorCat, bloqueados);
+    }
 
-    return filtrarBloqueados(hechosFiltradosPorCat, bloqueados);
+    cache.put(this.getId(), hechosFiltradosFinal);
+
+    return hechosFiltradosFinal;
   }
+
 
 
   public List<Hecho> obtenerPagina(List<Hecho> hechosCompletos, int pagina, int tamanioPagina) {

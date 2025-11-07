@@ -2,7 +2,9 @@ package fuenteProxy;
 
 import dominio.Informacion.Hecho;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class CacheProxy {
   private static CacheProxy instance;
@@ -10,6 +12,8 @@ public class CacheProxy {
   private List<Hecho> cacheMetaMapa = new ArrayList<>();
 
   private List<Hecho> cacheDemo = new ArrayList<>();
+
+  private final Map<Long, List<Hecho>> cacheFuenteEstatica = new HashMap<>();
 
   private CacheProxy() {
   }
@@ -29,5 +33,23 @@ public class CacheProxy {
     return cacheDemo;
   }
 
+
+  public boolean estaEnCache(Long coleccionId) {
+    return this.cacheFuenteEstatica.containsKey(coleccionId);
+  }
+
+
+  public List<Hecho> get(Long coleccionId) {
+    return this.cacheFuenteEstatica.get(coleccionId);
+  }
+
+  public void put(Long coleccionId, List<Hecho> hechos) {
+    this.cacheFuenteEstatica.put(coleccionId, hechos);
+  }
+
+
+  public void invalidar(Long coleccionId) {
+    this.cacheFuenteEstatica.remove(coleccionId);
+  }
 
 }

@@ -168,38 +168,37 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
 
     Coleccion coleccion = rc.buscarPorId(idColeccion);
 
+    boolean esCurada = ctx.queryParamAsClass("modo", String.class).getOrDefault("irrestricto").equals("curado");
+
     if (coleccion == null) {
       ctx.status(404).result("Colección no encontrada.");
       return;
     }
 
     int paginaActual = ctx.queryParamAsClass("page", Integer.class).getOrDefault(1);
-    final int TAMANIO_PAGINA = 100;
+    final int tam = 100;
 
-      List<Hecho> hechosCompletos = coleccion.obtenerHechos(false, bloqueados);
 
-      // 2. Calculamos todo desde la lista completa (instantáneo)
+      List<Hecho> hechosCompletos = coleccion.obtenerHechos(esCurada, bloqueados);
+
       int totalHechos = hechosCompletos.size();
-      int totalPaginas = (int) Math.ceil((double) totalHechos / TAMANIO_PAGINA);
+      int totalPaginas = (int) Math.ceil((double) totalHechos / tam);
       if (totalPaginas == 0) totalPaginas = 1;
 
       List<Hecho> hechosPaginados = coleccion.obtenerPagina(
           hechosCompletos,
           paginaActual,
-          TAMANIO_PAGINA
+          tam
       );
 
       boolean tienePaginaAnterior = paginaActual > 1;
       boolean tienePaginaSiguiente = paginaActual < totalPaginas;
 
-      Rol userRol = ctx.sessionAttribute("user_rol");
-
-      model.put("esAdmin", userRol == Rol.ADMIN);
-      model.put("estaLogueado", userRol != null);
       model.put("hechos", hechosPaginados);
       model.put("coleccion", coleccion);
       model.put("cantidadHechos", totalHechos);
-
+      model.put("modoCurado", esCurada);
+      model.put("cantHechosPagina", hechosPaginados.size());
       model.put("paginaActual", paginaActual);
       model.put("totalPaginas", totalPaginas);
       model.put("tienePaginaAnterior", tienePaginaAnterior);
@@ -207,7 +206,11 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
       model.put("tienePaginaSiguiente", tienePaginaSiguiente);
       model.put("paginaSiguiente", paginaActual + 1);
 
-    List<HechoParaMapaDTO> listaParaElMapa = new ArrayList<>();
+      Rol userRol = ctx.sessionAttribute("user_rol");
+
+      model.put("esAdmin", userRol == Rol.ADMIN);
+      model.put("estaLogueado", userRol != null);
+      List<HechoParaMapaDTO> listaParaElMapa = new ArrayList<>();
 
     for (Hecho hecho : hechosPaginados) {
 

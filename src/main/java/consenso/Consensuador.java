@@ -62,16 +62,19 @@ public class Consensuador {
   }
 
   private List<RegistroHechoConsenso> devolverHechosConsensuados() {
-    return tablaConsenso.entrySet().stream()
-        .flatMap(entry -> {
-          List<RegistroHechoConsenso> lista = entry.getValue();
-          return lista.stream()
-              .filter(registro -> cumpleAlgunConsenso(registro, lista))
-              .peek(registro -> registro.setAlgoritmos(consensosCumplidos(registro, lista)));
-        })
+    return tablaConsenso.values().stream()
+        .flatMap(lista -> lista.stream()
+            .map(registro -> {
+              List<FiltroConsenso> cumplidos = algoritmosConcenso.stream()
+                  .filter(a -> a.esConsensuado(registro, lista, cantidadFuentesTotales))
+                  .collect(Collectors.toList());
+
+              registro.setAlgoritmos(cumplidos);
+              return registro;
+            })
+            .filter(registro -> !registro.getAlgoritmos().isEmpty()))
         .collect(Collectors.toList());
   }
-
   private boolean cumpleAlgunConsenso(RegistroHechoConsenso registro, List<RegistroHechoConsenso> listaRegistros) {
     return algoritmosConcenso.stream().anyMatch(a -> a.esConsensuado(registro, listaRegistros, cantidadFuentesTotales));
   }

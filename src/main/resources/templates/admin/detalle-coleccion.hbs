@@ -15,7 +15,6 @@
  {{>templates/partials/_header}}
  <main class="container-detail">
 
-     <!-- Columna Izquierda: Detalles y Hechos -->
      <div class="detail-content">
          <div class="detail-container">
 
@@ -34,7 +33,6 @@
                  <p>Criterios de Pertenencia:</p>
                  <ul class="criteria-list">
                      {{#each coleccion.criteriosPertenencia}}
-                         <!-- Asumo que el criterio tiene una propiedad 'nombre' o 'descripcion' -->
                          <li>{{this.nombre}}</li>
                      {{/each}}
                      {{#unless coleccion.criteriosPertenencia}}
@@ -46,9 +44,18 @@
              <section class="hechos-section">
                  <h3>Hechos </h3>
                  <h4>Cantidad total: {{cantidadHechos}}</h4>
+                 <div class="modo-navegacion">
+                     {{#if modoCurado}}
+                         <span>Mostrando: <b>Hechos Curados</b></span>
+                         <a href="?modo=irrestricto" class="btn btn-secondary btn-sm">Ver todos</a>
+                     {{else}}
+                         <span>Mostrando: <b>Todos los Hechos</b></span>
+                         <a href="?modo=curado" class="btn btn-primary btn-sm">Ver Curados</a>
+                     {{/if}}
+                 </div>
 
-                 <!-- CONTROLES DE PAGINACIÓN (Arriba) -->
                  <nav class="paginacion">
+                     <span>Cantidad de hechos en la pagina: {{cantHechosPagina}}</span>
                      <span>Página {{paginaActual}} de {{totalPaginas}}</span>
                      {{#if tienePaginaAnterior}}
                          <a href="?page={{paginaAnterior}}" class="btn btn-paginacion">&larr; Anterior</a>
@@ -62,7 +69,6 @@
                      {{/if}}
                  </nav>
 
-                 <!-- LISTA DE HECHOS (PAGINADA) -->
                  <div class="hechos-list-container">
                      <ul class="hechos-list">
                          {{#each hechos}}
@@ -71,7 +77,7 @@
                                      <p><strong>{{this.titulo}}</strong></p>
                                      <span>{{this.descripcion}}</span>
                                      <span>Categoría: {{this.categoria}}</span>
-                                     <span>Fecha: {{this.fecha}}</span> <!-- Formatear esto sería ideal -->
+                                     <span>Fecha: {{this.fecha}}</span>
                                  </div>
                                  <form action="/solicitud_eliminacion" method="GET" class="form-delete-hecho">
                                      <input type="hidden" name="tituloDelHecho" value="{{this.titulo}}">
@@ -89,18 +95,18 @@
          </div>
      </div>
 
-     <!-- Columna Derecha: Mapa -->
      <div class="detail-map-container">
 
-         <gmp-map center="-23,-23" zoom="4" map-id="DEMO_MAP_ID" class="mapa">
+         <gmp-map center="-53,-53" zoom="4" map-id="DEMO_MAP_ID" class="mapa">
              {{#each capturas}}
                  <gmp-advanced-marker
-                         position="{{this.lat}},{{this.lng}}"
+                         position="{{this.latitud}},{{this.longitud}}"
                          title="{{this.titulo}}"
                  ></gmp-advanced-marker>
              {{/each}}
          </gmp-map>
      </div>
+ </main>
   {{>templates/partials/_footer}}
 </body>
 </html>

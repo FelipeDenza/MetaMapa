@@ -427,3 +427,67 @@ select[multiple] {
     color: #6c757d;
     cursor: not-allowed;
 }
+
+.btn-primary.btn-sm,
+.btn-paginacion {
+    background-color: #6a6af3;
+    color: white;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all 0.2s ease-out;
+}
+
+.btn-primary.btn-sm:hover,
+.btn-paginacion:hover {
+    background-color: #5a5acd;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-paginacion {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+
+
+
+.btn-secondary.btn-sm {
+    background-color: transparent;
+
+    color: #555;
+
+    border: 1px solid #ccc;
+
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease-out;
+}
+
+.btn-secondary.btn-sm:hover {
+    background-color: #f8f8f8;
+    color: #333;
+    border-color: #bbb;
+    transform: translateY(-1px);
+}
+
+
+
+.btn-paginacion-disabled {
+    background-color: #f0f0f0;
+    color: #aaa;
+    cursor: not-allowed;
+    padding: 8px 16px;
+    margin: 0 4px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+}

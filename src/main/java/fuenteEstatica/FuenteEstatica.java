@@ -45,9 +45,6 @@ public class FuenteEstatica extends Fuente {
     return rutaArchivo;
   }
 
-//  public void setScanner(Scanner scanner) {
-//    this.scanner = scanner;
-//  }
 
   @Override
   public List<Hecho> leerHechos() {
@@ -57,6 +54,7 @@ public class FuenteEstatica extends Fuente {
      Scanner scanner;
 
     if (this.rutaArchivo != null && this.rutaArchivo.startsWith("http")) {
+      System.out.println("Scanner aws");
       scanner = new ScannerS3();
     } else {
       scanner =  new ScannerCSV();

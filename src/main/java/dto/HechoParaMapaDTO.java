@@ -12,7 +12,7 @@ public class HechoParaMapaDTO {
     this.longitud = longitud;
   }
 
-  // Gson usará estos getters para crear el JSON
+
   public String getTitulo() { return titulo; }
   public double getLatitud() { return latitud; }
   public double getLongitud() { return longitud; }

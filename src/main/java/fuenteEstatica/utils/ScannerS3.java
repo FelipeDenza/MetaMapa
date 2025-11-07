@@ -38,11 +38,18 @@ public class ScannerS3 implements Scanner {
           datos.put(headers[i].trim().toLowerCase(), fila[i].trim());
         }
         Hecho hechoACargar = adaptador.adaptar(datos);
+
+        // System.out.println(hechoACargar.getTitulo());
+        // ¡CAMBIO 1! -> Comentamos el System.out.println que frena el loop.
+
         if (hechoACargar != null) {
           hechos.add(hechoACargar);
         }
       }
     } catch (Exception e) { // Captura IOException, CsvException, etc.
+      // Si el adaptador falla (ej. NumberFormatException), el 'catch' de
+      // adentro del adaptador (que devuelve null) lo maneja.
+      // Este 'catch' es para errores de lectura de S3.
       throw new RuntimeException("Error leyendo CSV desde S3", e);
     }
 
@@ -66,7 +73,7 @@ public class ScannerS3 implements Scanner {
 
 
       return new BufferedReader(
-          new InputStreamReader(s3ObjectStream, StandardCharsets.UTF_8)
+          new InputStreamReader(s3ObjectStream, StandardCharsets.ISO_8859_1)
       );
 
     } catch (Exception e) {
@@ -75,8 +82,7 @@ public class ScannerS3 implements Scanner {
       System.err.println("URL que falló: " + rutaArchivoUrl);
       System.err.println("Excepción: " + e.getClass().getSimpleName());
 
-      // Imprimí el "stack trace" completo. Esto te dirá
-      // si es un 'Access Denied', 'NoSuchKey', 'MalformedURLException', etc.
+      // Imprimí el "stack trace" completo.
       e.printStackTrace();
 
       System.err.println("---------------------------------");
