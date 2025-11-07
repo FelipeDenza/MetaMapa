@@ -146,5 +146,12 @@ public class Coleccion {
         .toList();
   }
 
+  public void setFuente(Fuente fuente) {
+    this.fuente = fuente;
+  }
+  public void setConsenso(FiltroConsenso consenso) {
+    this.consenso = consenso;
+  }
+
 
 }

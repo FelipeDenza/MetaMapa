@@ -130,10 +130,22 @@ public class Router {
         ADMIN
     );
 
-//    app.get("/admin/panel-control",
-//      panelController :: mostrarPanel,
-//        ADMIN
-//    );
+    app.get("/admin/panel-control",
+      panelController :: mostrarPanel,
+        ADMIN
+    );
+
+    app.get("/coleccion/{id}",
+        panelController::mostrarColeccion,
+        ADMIN
+    );
+
+    app.post("/coleccion/modificar",
+        panelController::mostrarColeccion,
+        ADMIN
+    );
+
+
 //
 //    app.get("/admin/Estadisticas",
 //        EstadisticasController :: mostrarEstadisticas,
