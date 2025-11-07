@@ -159,6 +159,10 @@ public class SolicitudesTest {
       // No hace nada, es un stub
     }
 
+    @Override
+    public String getNombre() {
+      return "stubConcenso";
+    }
 
     @Override
     public  List<Hecho> devolverHechosConsensuados(Fuente fuente, RepositorioConsensuados repo){

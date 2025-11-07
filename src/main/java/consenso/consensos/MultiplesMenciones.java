@@ -10,6 +10,10 @@ import repositorios.RepositorioConsensuados;
 
 public class MultiplesMenciones extends FiltroConsenso {
 
+  public String getNombre() {
+    return ("MultiplesElecciones");
+  }
+
   @Override
   public boolean esConsensuado(RegistroHechoConsenso registro, List<RegistroHechoConsenso> listaRegistros, int fuentesTotales) {
     int cantidadSeRepiteElMismoHecho = registro.cantidadHechosIguales();
@@ -23,4 +27,5 @@ public class MultiplesMenciones extends FiltroConsenso {
   public List<Hecho> devolverHechosConsensuados(Fuente fuente, RepositorioConsensuados repo) {
     return repo.getHechosConsensuados(fuente, TipoConsenso.MULTIPLES_MENCIONES);
   }
+
 }

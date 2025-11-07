@@ -20,16 +20,35 @@
     }
 
     public void mostrarColeccion(Context ctx) {
-      Long id = Long.parseLong(ctx.formParam("id"));
+
+      Long id = Long.parseLong(ctx.pathParam("id"));
       Coleccion coleccion = repo.buscarPorId(id);
+
+      System.out.println(coleccion.getTitulo());
+      System.out.println(coleccion.getConsenso());
+      System.out.println(coleccion.getFuente());
 
       if (coleccion == null) {
         ctx.status(404).result("Colección no encontrada");
         return;
       }
 
-      ctx.render("admin/info-coleccion.hbs", Map.of("coleccion", coleccion));
+      Map<String, Object> model = Map.of(
+          "coleccion", coleccion,
+          "fuente", coleccion.getFuente()
+      );
+
+      if (coleccion.getConsenso() != null) {
+        model.put("consenso", coleccion.getConsenso());
+      } else {
+        model.put("consenso", null);
+      }
+
+
+      ctx.render("admin/info-coleccion.hbs", model);
     }
+
+
 
 
 

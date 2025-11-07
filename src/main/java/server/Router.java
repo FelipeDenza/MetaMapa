@@ -140,10 +140,6 @@ public class Router {
         ADMIN
     );
 
-    app.post("/coleccion/modificar",
-        panelController::mostrarColeccion,
-        ADMIN
-    );
 
 
 //

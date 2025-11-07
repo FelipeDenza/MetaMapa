@@ -27,14 +27,10 @@
         <div class="colecciones-grid">
             {{#each colecciones}}
                 <div class="coleccion-card">
-                    <form action="/coleccion-modificar" method="POST">
-
-                        <!-- También podrías mandar el título si lo necesitás -->
-                        <input type="hidden" name="titulo" value="{{this.titulo}}">
-
-                        <!-- El botón actúa como enlace -->
+                    <form action="/coleccion/modificar" method="POST">
+                        <input type="hidden" name="id" value="{{id}}">
                         <button type="submit" class="coleccion-btn">
-                            {{this.titulo}}
+                            {{titulo}}
                         </button>
                     </form>
                 </div>

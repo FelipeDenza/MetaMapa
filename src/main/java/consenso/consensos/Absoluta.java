@@ -10,6 +10,10 @@ import static consenso.consensos.TipoConsenso.ABSOLUTO;
 
 public class Absoluta extends FiltroConsenso {
 
+  public String getNombre() {
+    return ("Abosoluta");
+  }
+
   @Override
   public boolean esConsensuado(RegistroHechoConsenso registro, List<RegistroHechoConsenso> listaRegistros, int fuentesTotales) {
     int cantidadSeRepiteElMismoHecho = registro.cantidadHechosIguales();
@@ -21,5 +25,6 @@ public class Absoluta extends FiltroConsenso {
   public List<Hecho> devolverHechosConsensuados(Fuente fuente, RepositorioConsensuados repo) {
     return repo.getHechosConsensuados(fuente, ABSOLUTO);
   }
+
 
 }

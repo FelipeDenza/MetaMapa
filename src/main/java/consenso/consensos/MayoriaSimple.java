@@ -10,6 +10,10 @@ import static consenso.consensos.TipoConsenso.MAYORIA_SIMPLE;
 
 public class MayoriaSimple extends FiltroConsenso {
 
+  public String getNombre() {
+    return ("MayoriaSimple");
+  }
+
   @Override
   public boolean esConsensuado(RegistroHechoConsenso registro, List<RegistroHechoConsenso> listaRegistros, int fuentesTotales) {
     int cantidadSeRepiteElMismoHecho = registro.cantidadHechosIguales();

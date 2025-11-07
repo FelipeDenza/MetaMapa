@@ -195,7 +195,12 @@ public class ColeccionTest {
       return true;
     }
 
-   public void liberarTabla() {
+    @Override
+    public String getNombre() {
+      return "stubConcenso";
+    }
+
+    public void liberarTabla() {
       // No hace nada, es un stub
     }
 

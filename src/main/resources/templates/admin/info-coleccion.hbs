@@ -2,101 +2,33 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Editar Colección</title>
-    <link rel="stylesheet" href="/assets/main.css">
-    <link rel="stylesheet" href="/assets/form-coleccion.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{coleccion.titulo}}</title>
+    <link rel="stylesheet" href="/assets/info-colecciones.css">
 </head>
 <body>
-{{> templates/partials/_header}}
+<header>
+    <a href="/admin/panel-control" class="volver">← Volver al panel</a>
+</header>
 
-<div class="container form-coleccion">
-    <h2>Editar Colección</h2>
+<main class="container">
+    <section class="coleccion-detalle">
+        <h2>Detalles de la colección</h2>
 
-    <form action="/coleccion/{{coleccion.id}}/editar" method="POST">
+        <p><strong>ID:</strong> {{coleccion.id}}</p>
+        <p><strong>Handle:</strong> {{coleccion.handle}}</p>
+        <p><strong>Descripción:</strong> {{coleccion.descripcion}}</p>
 
-        <!-- Handle -->
-        <div class="form-group">
-            <label for="handle">Handle:</label>
-            <input
-                    type="text"
-                    id="handle"
-                    name="handle"
-                    value="{{coleccion.handle}}"
-                    placeholder="Ej: miColeccion123"
-                    required>
-        </div>
-
-        <!-- Título -->
-        <div class="form-group">
-            <label for="titulo">Título:</label>
-            <input
-                    type="text"
-                    id="titulo"
-                    name="titulo"
-                    value="{{coleccion.titulo}}"
-                    placeholder="Ej: Colección de noticias"
-                    required>
-        </div>
-
-        <!-- Descripción -->
-        <div class="form-group">
-            <label for="descripcion">Descripción:</label>
-            <textarea
-                    id="descripcion"
-                    name="descripcion"
-                    rows="4"
-                    placeholder="Describe brevemente la colección..."
-                    required>{{coleccion.descripcion}}</textarea>
-        </div>
-
-        <!-- Fuente -->
-        <div class="form-group">
-            <label for="fuente">Fuente:</label>
-            <select id="fuente" name="fuenteId" required>
-                {{#each fuentes}}
-                    <option value="{{this.id}}" {{#ifCond this.id '==' ../coleccion.fuente.id}}selected{{/ifCond}}>
-                        {{this.nombre}}
-                    </option>
-                {{/each}}
-            </select>
-        </div>
-
-        <!-- Criterios -->
-        <div class="form-group">
-            <label for="criterios">Criterios de pertenencia:</label>
-            <div class="checkbox-group">
-                {{#each criteriosDisponibles}}
-                    <label>
-                        <input
-                                type="checkbox"
-                                name="criteriosSeleccionados"
-                                value="{{this.id}}"
-                                {{#if (criterioIncluido this.id ../coleccion.criteriosPertenencia)}}checked{{/if}}>
-                        {{this.nombre}}
-                    </label><br>
-                {{/each}}
+        {{#if fuente}}
+            <div class="fuente">
+                <h3>Fuente</h3>
+                <p><strong>Nombre:</strong> {{fuente.getNombre}}</p>
             </div>
-        </div>
+        {{/if}}
 
-        <!-- Filtro Consenso -->
-        <div class="form-group">
-            <label for="consenso">Filtro de Consenso:</label>
-            <select id="consenso" name="consensoId" required>
-                {{#each consensos}}
-                    <option value="{{this.id}}" {{#ifCond this.id '==' ../coleccion.consenso.id}}selected{{/ifCond}}>
-                        {{this.nombre}}
-                    </option>
-                {{/each}}
-            </select>
-        </div>
 
-        <div class="form-actions">
-            <button type="submit">Guardar Cambios</button>
-            <a href="/panel-control" class="btn-cancel">Cancelar</a>
-        </div>
-    </form>
-</div>
+    </section>
+</main>
 
-{{> templates/partials/_footer}}
 </body>
 </html>
