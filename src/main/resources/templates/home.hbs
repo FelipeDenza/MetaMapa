@@ -38,16 +38,16 @@
             {{/each}}
         </ul>
     </div>
-
+ {{#if estaLogueado}}
     <div class="container">
-        <h2 class="subtitulo">Explorar Colecciones</h2>
+        <h2 class="subtitulo-c">Explorar Colecciones</h2>
 
         <div class="coleccion-grid">
             {{#each colecciones}}
 
                 <a href="/admin/colecciones/{{this.id}}/hechos" class="coleccion-card">
-                    <h3 class="subtitulo">{{this.nombre}}</h3>
-                    <p class="subtitulo">{{this.descripcion}}</p>
+                    <h3 class="subtitulo-c">{{this.titulo}}</h3>
+                    <p class="subtitulo-c">{{this.descripcion}}</p>
                 </a>
 
             {{else}}
@@ -55,7 +55,7 @@
             {{/each}}
         </div>
     </div>
-
+  {{/if}}
 </main>
 
 {{>templates/partials/_footer}}

@@ -129,7 +129,7 @@ public class Coleccion {
 
     if (cache.estaEnCache(this.getId())) {
 
-      return cache.get(this.getId());
+      return filtrarBloqueados(cache.get(this.getId()), bloqueados);
     }
     List<Hecho> hechos;
 
