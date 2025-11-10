@@ -1,23 +1,31 @@
+import dominio.Informacion.Hecho;
+import fuenteProxy.demo.Conexion;
 import fuenteProxy.demo.FuenteDemo;
+import fuenteProxy.demo.adapter.AdaptadorFuenteDemo;
 import fuenteProxy.demo.adapter.AdaptadorSistemaExternoEjemplo;
-import repositorios.RepositorioFuentes;
+import fuenteProxy.demo.adapter.ConexionGenerica;
+import fuenteProxy.demo.adapter.IProveedorDeHechos;
+import fuenteProxy.demo.adapter.ProveedorApiJson;
+import java.util.List;
+import repositorios.RepositorioFuente;
 
 public class MainPruebasTemporales {
   public static void main(String[] args) {
-    RepositorioFuentes repo = RepositorioFuentes.getInstance();
 
-    // Crear una FuenteDemo de prueba
-    FuenteDemo demo = new FuenteDemo("Fuente demo 1", "http://localhost:8080/api/hechos", null, new AdaptadorSistemaExternoEjemplo());
+    // 2. Creas la Conexión Genérica (la parte reutilizable)
+    Conexion conexionApi1 = new ConexionGenerica();
 
-    // Persistir en la BD
-    repo.AgregarDemo(demo);
+    // 3. Creas el Adaptador (el que arregla los tipos)
+    AdaptadorFuenteDemo adaptadorApi1 = new AdaptadorSistemaExternoEjemplo();
 
-    // Consultar de vuelta
-    var demos = repo.getFuentesDemo();
-    System.out.println("Cantidad de FuenteDemo persistidas: " + demos.size());
-    demos.forEach(f -> {
-      System.out.println("Id=" + f.getId() + ", nombre=" + f.getNombre() + ", ultimaConsulta=" + f.getUltimaConsulta());
-    });
+    // 4. Creas la FuenteDemo
+    FuenteDemo demo1 = new FuenteDemo("Fuente Beeceptor", "https://ddssss.free.beeceptor.com/api/hechos", conexionApi1, adaptadorApi1);
+
+    System.out.println("--- Actualizando Fuente 1 ---");
+    demo1.actualizarHechos();
+    System.out.println("Hechos en caché (Fuente 1): " + demo1.leerHechos().size());
+
+
   }
 
 

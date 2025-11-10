@@ -9,6 +9,11 @@ import fuenteEstatica.utils.ScannerCSV;
 import fuenteProxy.MetaMapa.FuenteMetaMapa;
 import fuenteProxy.demo.Conexion;
 import fuenteProxy.demo.FuenteDemo;
+import fuenteProxy.demo.adapter.AdaptadorFuenteDemo;
+import fuenteProxy.demo.adapter.AdaptadorSistemaExternoEjemplo;
+import fuenteProxy.demo.adapter.ConexionGenerica;
+import fuenteProxy.demo.adapter.IProveedorDeHechos;
+import fuenteProxy.demo.adapter.ProveedorApiJson;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import io.javalin.http.Context;
 import io.javalin.http.UploadedFile;
@@ -111,7 +116,14 @@ public class FuenteController implements WithSimplePersistenceUnit {
           return;
         }
         //CONEXION y ADAPTADOR ???????
-         fuente = new FuenteDemo(nombre, urlFuente, null,null);
+
+        Conexion conexion = new ConexionGenerica();
+
+        // Si hay mas deberiamos hacer como en estatica
+        AdaptadorFuenteDemo adaptador = new AdaptadorSistemaExternoEjemplo();
+
+
+        fuente = new FuenteDemo(nombre, urlFuente, conexion, adaptador);
 
 
       }else{

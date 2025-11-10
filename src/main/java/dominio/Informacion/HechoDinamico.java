@@ -13,11 +13,10 @@ import javax.persistence.Id;
 import javax.persistence.*;
 
 @Entity
+@DiscriminatorValue("DINAMICO")
 public class HechoDinamico extends Hecho {
 
-  @Id
-  @GeneratedValue
-  private Long id;
+
 
   @Enumerated(EnumType.STRING)
   EstadoHechoDinamico estado;
@@ -59,9 +58,6 @@ public class HechoDinamico extends Hecho {
     this.nombreArchivo = nombreArchivo;
   }
 
-  public Long getId() {
-    return id;
-  }
 
   public EstadoHechoDinamico getEstado() {
     return estado;

@@ -3,6 +3,7 @@ package fuenteProxy.MetaMapa;
 
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
+import dominio.Informacion.HechoDinamico;
 import dominio.Informacion.Ubicacion.Ubicacion;
 import dominio.Solicitud.SolicitudEliminacion;
 import fuenteProxy.CacheProxy;
@@ -11,12 +12,15 @@ import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
-import javax.ws.rs.client.Client;
-import javax.ws.rs.core.MediaType;
+import jakarta.ws.rs.client.Client;
+import jakarta.ws.rs.client.ClientBuilder;
+import jakarta.ws.rs.core.MediaType;
 import java.util.stream.IntStream;
 import org.json.JSONArray;
 import org.json.JSONObject;
-
+import jakarta.ws.rs.client.Client;
+import jakarta.ws.rs.client.ClientBuilder;
+import jakarta.ws.rs.core.MediaType;
 @Entity
 public class FuenteMetaMapa extends Fuente {
 
@@ -66,7 +70,7 @@ public class FuenteMetaMapa extends Fuente {
     client.target(baseUrl)
         .path("/solicitudes")
         .request(MediaType.APPLICATION_JSON)
-        .post(javax.ws.rs.client.Entity.json(solicitudJson.toString())); //ponemos el nombre completo de Entity
+        .post(jakarta.ws.rs.client.Entity.json(solicitudJson.toString())); //ponemos el nombre completo de Entity
   }                                                                       // y no importamos porque sino choca con el entity de la db
 
   private List<Hecho> pasarJsonStrAListaHechos(String jsonStr) {

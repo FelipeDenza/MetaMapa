@@ -6,7 +6,10 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 import javax.persistence.*;
 
-@MappedSuperclass
+@Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "TIPO_HECHO")
+@DiscriminatorValue("HECHO_BASE")
 public class Hecho {
 
   @Column
@@ -21,6 +24,9 @@ public class Hecho {
   private LocalDateTime fechaDeCarga; //fecha que se creó el hecho
   @Column
   private Ubicacion ubicacion;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
   protected Hecho() {
   }
@@ -101,4 +107,11 @@ public class Hecho {
     return descripcion;
   }
 
+  public void setId(Long id) {
+    this.id = id;
+  }
+
+  public Long getId() {
+    return id;
+  }
 }

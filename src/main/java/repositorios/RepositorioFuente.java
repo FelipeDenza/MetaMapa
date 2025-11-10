@@ -18,8 +18,10 @@ public class RepositorioFuente implements WithSimplePersistenceUnit  {
   }
 
   public void guardar(Fuente fuente) {
+withTransaction(() ->{
 
-    entityManager().persist(fuente);
+  entityManager().persist(fuente);
+});
 
   }
 

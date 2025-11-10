@@ -23,6 +23,7 @@ public class Consensuador {
     fuentes.forEach(fuente -> agregarFuente(fuente.leerHechos(), fuente));
     List<RegistroHechoConsenso> registros = devolverHechosConsensuados();
      RepositorioConsensuados rh = RepositorioConsensuados.getInstance();
+
     rh.actualizarRegistros(registros); // Esto ahora guarda las entidades en la DB
     liberarTabla();
   }
@@ -34,7 +35,6 @@ public class Consensuador {
 
   private void agregarHecho(Hecho hecho, Fuente fuente) {
     String titulo = hecho.getTitulo();
-
     // Obtiene la lista de registros para este título
     List<RegistroHechoConsenso> registrosConMismoTitulo = tablaConsenso.get(titulo);
 
@@ -55,8 +55,7 @@ public class Consensuador {
       }
 
     } else {
-      // --- ¡BUG CORREGIDO! ---
-      // Es un título nuevo, creamos una NUEVA LISTA MUTABLE
+
       RegistroHechoConsenso reg = new RegistroHechoConsenso(hecho, fuente);
       List<RegistroHechoConsenso> nuevaLista = new ArrayList<>(); // No usar List.of()
       nuevaLista.add(reg);
@@ -81,6 +80,7 @@ public class Consensuador {
           List<FiltroConsenso> cumplidos = algoritmosConcenso.stream()
               .filter(a -> a.esConsensuado(registro, grupoDeTitulo, cantidadFuentesTotales))
               .collect(Collectors.toList());
+          System.out.println(cumplidos);
 
           registro.setAlgoritmos(cumplidos); // Asigna los algoritmos cumplidos
           return registro;

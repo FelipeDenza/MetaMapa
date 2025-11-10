@@ -10,6 +10,7 @@ import dominio.Informacion.HechoDinamico;
 
 import javax.persistence.Entity;
 import javax.persistence.ManyToMany;
+import repositorios.RepositorioHechosDinamicos;
 
 @Entity
 public class FuenteDinamica extends Fuente {
@@ -26,22 +27,29 @@ public class FuenteDinamica extends Fuente {
 
   @Override
   public List<Hecho> leerHechos() {
-    List<Hecho> hechos = new ArrayList<>();
-    for (HechoDinamico h : hechosDinamicosLocales) {
-      Hecho comun = new Hecho(
-          h.getFechaDelSuceso(),
-          h.getUbicacion(),
-          h.getCategoria(),
-          h.getDescripcion(),
-          h.getTitulo()
-      );
-      hechos.add(comun);
-    }
-    return hechos;}
+//    List<Hecho> hechos = new ArrayList<>();
+//    for (HechoDinamico h : hechosDinamicosLocales) {
+//      Hecho comun = new Hecho(
+//          h.getFechaDelSuceso(),
+//          h.getUbicacion(),
+//          h.getCategoria(),
+//          h.getDescripcion(),
+//          h.getTitulo()
+//      );
+//      hechos.add(comun);
+//    }
+//    return hechos;
+    RepositorioHechosDinamicos rd =  RepositorioHechosDinamicos.getInstance();
+    List<Hecho> h = rd.buscarTodosParaColeccion();
+
+    return h;
+
+  }
 
   public List<HechoDinamico> leerHechosDinamicos() {
     return hechosDinamicosLocales;
   }
+
 
   @Override
   public boolean esExterna() {

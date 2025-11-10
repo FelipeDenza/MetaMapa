@@ -8,6 +8,8 @@ import java.util.List;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
@@ -49,6 +51,7 @@ public class Coleccion {
 
   @ManyToOne(cascade = CascadeType.ALL)
   @JoinColumn(name = "consenso_id")
+  @Enumerated(EnumType.STRING)
   private FiltroConsenso consenso;
 
 
@@ -109,20 +112,20 @@ public class Coleccion {
         .toList();
 
   }
-
-  private List<Hecho> hechosCurado(RepositorioConsensuados repositorio) {
-
-    return null;
-  }
-
-
-  private List<Hecho> hechosIrrestricta() {
-    return filtrarPorCriterio(fuente.leerHechos(), criteriosPertenencia);
-  }
-
   public Long getId() {
     return id;
   }
+
+  private List<Hecho> hechosCurado(RepositorioConsensuados repositorio) {
+
+
+      return repositorio.buscarHechosPorAlgoritmo(this.consenso);
+
+  }
+
+
+
+
 
   public List<Hecho> obtenerHechos(boolean recorrerCurado, List<String> bloqueados, RepositorioConsensuados repositorio ) {
     CacheProxy cache = CacheProxy.getInstance();
@@ -131,16 +134,26 @@ public class Coleccion {
 
       return filtrarBloqueados(cache.get(this.getId()), bloqueados);
     }
-    List<Hecho> hechos;
+    List<Hecho> hechosObtenidos;
 
-    if(recorrerCurado) {
-      hechos = hechosCurado(repositorio);
+    if (recorrerCurado) {
+
+      if (this.consenso == null) {
+
+        hechosObtenidos = repositorio.buscarTodos() ;
+
+      } else {
+        hechosObtenidos = this.hechosCurado(repositorio);
+      }
+
     } else {
-      hechos = fuente.leerHechos();
+      hechosObtenidos = fuente.leerHechos();
+      System.out.println(fuente.getNombre());
+
+      System.out.println(hechosObtenidos);
     }
 
-
-    List<Hecho> hechosFiltradosPorCat = filtrarPorCriterio(hechos, criteriosPertenencia);
+    List<Hecho> hechosFiltradosPorCat = filtrarPorCriterio(hechosObtenidos, criteriosPertenencia);
 
     List<Hecho> hechosFiltradosFinal;
     if(bloqueados.isEmpty()) {

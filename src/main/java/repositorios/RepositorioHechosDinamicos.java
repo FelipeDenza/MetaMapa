@@ -1,6 +1,7 @@
 package repositorios;
 
 import dominio.Informacion.EstadoHechoDinamico;
+import dominio.Informacion.Hecho;
 import dominio.Informacion.HechoDinamico;
 import dominio.Solicitud.SolicitudEliminacion;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
@@ -78,6 +79,13 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
     return query.getResultList();
   }
 
+  public List<Hecho> buscarTodosParaColeccion() {
+    String hql = "FROM HechoDinamico h WHERE h.estado = :estado";
+
+    Query query = entityManager().createQuery(hql, Hecho.class)
+        .setParameter("estado", EstadoHechoDinamico.ACEPTADO);
+    return query.getResultList();
+  }
   public List<HechoDinamico> buscarPorUsuario(Long id) {
 
 
@@ -91,14 +99,14 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
 
   }
 
-  // Desde HechoDinamicoService.java
+
   public void cambiarEstadoHecho(HechoDinamico hecho) {
 
 
     entityManager().merge(hecho);
   }
   public List<HechoDinamico> buscarPendientesConAutor() {
-    String hql = "FROM HechoDinamico h JOIN FETCH h.autor " +
+    String hql = "FROM HechoDinamico h LEFT JOIN FETCH h.autor " +
         "WHERE h.estado = :estado";
 
     return entityManager().createQuery(hql, HechoDinamico.class)

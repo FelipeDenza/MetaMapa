@@ -1,12 +1,13 @@
 package fuenteEstatica;
 
 import dominio.Informacion.Fuente;
+import dominio.Informacion.Hecho;
+import dominio.Informacion.HechoDinamico;
 import fuenteEstatica.adaptador.AdaptadorCsv;
 import fuenteEstatica.adaptador.AdaptadorFactory;
 import fuenteEstatica.adaptador.TipoFuenteEstatica;
 import fuenteEstatica.utils.Scanner;
 import fuenteEstatica.utils.ScannerCSV;
-import dominio.Informacion.Hecho;
 
 import fuenteEstatica.utils.ScannerS3;
 import java.util.List;
@@ -15,9 +16,6 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.Transient;
 
 @Entity
 public class FuenteEstatica extends Fuente {

@@ -5,12 +5,12 @@ import consenso.RegistroHechoConsenso;
 import dominio.Informacion.Coleccion;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
+import dominio.Informacion.HechoDinamico;
 import dominio.Informacion.Ubicacion.Ubicacion;
 import dominio.Solicitud.DetectorDeSpam;
 import dominio.Solicitud.EstadoSolicitud;
 import dominio.Solicitud.SolicitudEliminacion;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -125,7 +125,7 @@ public class SolicitudesTest {
 
   public static class StubFuente extends Fuente {
     @Override
-    public List<Hecho> leerHechos() {
+    public List<HechoDinamico> leerHechos() {
       List<Hecho> hechos = new ArrayList<>();
       hechos.add(new Hecho(LocalDateTime.of(2017, 1, 5,0,0), new Ubicacion(-68.0, -39.0), "Colisión vehículo-vehículo", "Persona involucrada: Imputado idRegistro 13483", "Muerte en Neuquén, identificador: 13075"));
       hechos.add(new Hecho(LocalDateTime.of(2017, 1, 5,0,0), new Ubicacion(-68.0, -39.0), "Colisión vehículo-vehículo", "Persona involucrada: Víctima idRegistro 16629", "Muerte en Neuquén, identificador: 13075"));

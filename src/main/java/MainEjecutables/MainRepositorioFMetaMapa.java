@@ -1,6 +1,7 @@
 package MainEjecutables;
 
-import javax.ws.rs.client.Client;
+import jakarta.ws.rs.client.Client;
+
 import repositorios.RepositorioFuentes;
 
 public class MainRepositorioFMetaMapa {

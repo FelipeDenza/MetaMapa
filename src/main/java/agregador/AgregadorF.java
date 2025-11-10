@@ -2,9 +2,9 @@ package agregador;
 
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
+import dominio.Informacion.HechoDinamico;
 import java.util.stream.Collectors;
 import java.util.ArrayList;
-import java.util.Collection;
 
 import java.util.List;
 import javax.persistence.Entity;

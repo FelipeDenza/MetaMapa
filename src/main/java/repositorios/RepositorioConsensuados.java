@@ -24,11 +24,15 @@ import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
     }
 
     public void actualizarRegistros(List<RegistroHechoConsenso> registros) {
-      withTransaction(() -> {
-        for (RegistroHechoConsenso registro : registros) {
-          entityManager().merge(registro);
-        }
-      });
+
+      System.out.println("Actualizando registros" + registros);
+//      withTransaction(() -> {
+//        entityManager().createQuery("DELETE FROM RegistroHechoConsenso").executeUpdate();
+//
+//        for (RegistroHechoConsenso registro : registros) {
+//          entityManager().merge(registro);
+//        }
+//      });
     }
 
     public void actualizar(RegistroHechoConsenso registro) {
@@ -55,10 +59,9 @@ import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
       return entityManager().find(FiltroConsenso.class, id);
     }
 
-    public List<RegistroHechoConsenso> buscarTodos() {
-      String jpql = "SELECT r FROM RegistroHechoConsenso r";
+    public List<Hecho> buscarTodos() {
       return entityManager()
-          .createQuery(jpql, RegistroHechoConsenso.class)
+          .createQuery("FROM Hecho", Hecho.class)
           .getResultList();
     }
 

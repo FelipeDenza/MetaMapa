@@ -3,20 +3,22 @@ package fuenteProxy.demo;
 import dominio.Informacion.Fuente;
 import fuenteProxy.CacheProxy;
 import fuenteProxy.demo.adapter.AdaptadorFuenteDemo;
+import fuenteProxy.demo.adapter.ConexionGenerica;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.Map;
 import java.util.List;
 import dominio.Informacion.Hecho;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.ManyToOne;
-import javax.persistence.OneToOne;
-import javax.persistence.Transient;
 
 @Entity
 public class FuenteDemo extends Fuente {
 
-  @ManyToOne
+  @ManyToOne(cascade = CascadeType.ALL)
   private Conexion conexion;
 
   @Column
@@ -25,7 +27,7 @@ public class FuenteDemo extends Fuente {
   @Column
   private LocalDateTime ultimaConsulta;
 
-  @ManyToOne
+  @ManyToOne(cascade = CascadeType.ALL)
   private AdaptadorFuenteDemo adaptador;
 
 
@@ -44,8 +46,17 @@ public class FuenteDemo extends Fuente {
 
   @Override
   public List<Hecho> leerHechos() {
+
     CacheProxy cache = CacheProxy.getInstance();
-    return cache.retornarCacheDemo();
+    List<Hecho> h = cache.retornarCacheDemo();
+
+    if (h.isEmpty()) {
+      actualizarHechos();
+
+    }
+
+    return h;
+
   }
 
   public LocalDateTime getUltimaConsulta() {
@@ -55,7 +66,6 @@ public class FuenteDemo extends Fuente {
   public void actualizarHechos() {
   Map<String, Object> hechoAParsear = conexion.siguienteHecho(urlConexion, ultimaConsulta); // En lugar de hacerlo en el while lo asigna afuera para primera vez
     CacheProxy cache = CacheProxy.getInstance();
-
     while (hechoAParsear != null) {
       Hecho nuevoHecho = adaptador.adaptar(hechoAParsear);
       cache.retornarCacheDemo().add(nuevoHecho);
@@ -66,5 +76,4 @@ public class FuenteDemo extends Fuente {
 
     ultimaConsulta = LocalDateTime.now();
   }
-
 }
