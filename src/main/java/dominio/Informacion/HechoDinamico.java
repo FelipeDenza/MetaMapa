@@ -13,7 +13,7 @@ import javax.persistence.Id;
 import javax.persistence.*;
 
 @Entity
-@DiscriminatorValue("DINAMICO")
+@Table(name = "hechodinamico")
 public class HechoDinamico extends Hecho {
 
 

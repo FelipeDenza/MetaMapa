@@ -70,7 +70,7 @@ public class Router {
 
     app.get("/admin/colecciones/{id}/hechos",
         ctx -> ctx.render("admin/detalle-coleccion.hbs",
-            coleccionesController.mostrarHechosColeccion(ctx)));
+            coleccionesController.mostrarHechosColeccion(ctx)), USER);
 
     app.get("/admin/solicitudes_eliminacion",
         ctx -> ctx.render("admin/solicitudes_eliminacion.hbs",

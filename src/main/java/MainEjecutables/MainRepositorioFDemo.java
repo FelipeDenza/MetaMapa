@@ -1,11 +1,17 @@
 package MainEjecutables;
 
+import fuenteProxy.demo.FuenteDemo;
+import java.util.List;
+import repositorios.RepositorioFuente;
 import repositorios.RepositorioFuentes;
 
 public class MainRepositorioFDemo {
   public static void main(String[] args) {
-    RepositorioFuentes repositorio = RepositorioFuentes.getInstance();
+    List<FuenteDemo> fuentesDemo = RepositorioFuente.getInstance().getAllFuentesDemo();
 
-    repositorio.getFuentesDemo().forEach(f-> f.actualizarHechos());
+    for (FuenteDemo demo : fuentesDemo) {
+      System.out.println("Actualizando fuente: " + demo.getNombre());
+      demo.actualizarHechos();
+    }
   }
 }

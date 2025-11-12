@@ -10,10 +10,7 @@ import jakarta.ws.rs.core.MediaType;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Implementación de Proveedor que sabe cómo
- * hablar con nuestra API de Beeceptor (JSON sobre HTTP).
- */
+
 public class ProveedorApiJson implements IProveedorDeHechos {
 
   private String urlApi;
@@ -30,15 +27,15 @@ public class ProveedorApiJson implements IProveedorDeHechos {
     try {
       Client client = ClientBuilder.newClient();
       String jsonStr = client.target(urlApi)
-          //.path("/api/hechos")
           .request(MediaType.APPLICATION_JSON)
           .get(String.class);
-  System.out.println("jsonStr" + jsonStr);
+
+
       return objectMapper.readValue(jsonStr, new TypeReference<List<Map<String, Object>>>() {});
 
     } catch (Exception e) {
       e.printStackTrace();
-      return null; // Si algo falla, devuelve null
+      return null;
     }
   }
 }

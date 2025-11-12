@@ -2,6 +2,7 @@ package repositorios;
 
 import dominio.Informacion.Fuente;
 import dominio.Solicitud.SolicitudEliminacion;
+import fuenteProxy.demo.FuenteDemo;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import java.util.List;
 
@@ -38,7 +39,12 @@ withTransaction(() ->{
         .getResultList();
   }
 
+  public List<FuenteDemo> getAllFuentesDemo() {
 
+    String hql = "FROM FuenteDemo";
+
+    return entityManager().createQuery(hql, FuenteDemo.class).getResultList();
+  }
 
 
 }

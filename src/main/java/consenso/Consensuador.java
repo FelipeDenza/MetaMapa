@@ -24,7 +24,7 @@ public class Consensuador {
     List<RegistroHechoConsenso> registros = devolverHechosConsensuados();
      RepositorioConsensuados rh = RepositorioConsensuados.getInstance();
 
-    rh.actualizarRegistros(registros); // Esto ahora guarda las entidades en la DB
+    rh.actualizarRegistros(registros);
     liberarTabla();
   }
 
@@ -35,22 +35,18 @@ public class Consensuador {
 
   private void agregarHecho(Hecho hecho, Fuente fuente) {
     String titulo = hecho.getTitulo();
-    // Obtiene la lista de registros para este título
     List<RegistroHechoConsenso> registrosConMismoTitulo = tablaConsenso.get(titulo);
 
     if (registrosConMismoTitulo != null) {
-      // El título ya existe, buscamos si los atributos coinciden
       RegistroHechoConsenso mismoRegistro = registrosConMismoTitulo.stream()
           .filter(r -> r.tieneLosMismosAtributos(hecho))
           .findFirst()
           .orElse(null);
 
       if (mismoRegistro == null) {
-        // Mismo título, pero nuevo set de atributos
         RegistroHechoConsenso registro = new RegistroHechoConsenso(hecho, fuente);
         registrosConMismoTitulo.add(registro);
       } else {
-        // Mismo título y mismos atributos, solo agregamos la fuente
         mismoRegistro.agregarFuente(fuente);
       }
 
@@ -73,19 +69,16 @@ public class Consensuador {
     return tablaConsenso.values().stream() // Stream<List<RegistroHechoConsenso>>
         .flatMap(lista -> lista.stream()) // Stream<RegistroHechoConsenso> (todos)
         .map(registro -> {
-          // Obtiene la lista de registros con el mismo título
-          List<RegistroHechoConsenso> grupoDeTitulo = tablaConsenso.get(registro.getHecho().getTitulo());
+          List<RegistroHechoConsenso> grupoDeTitulo = tablaConsenso.get(registro.getTitulo());
 
-          // Calcula todos los consensos que este registro cumple
           List<FiltroConsenso> cumplidos = algoritmosConcenso.stream()
               .filter(a -> a.esConsensuado(registro, grupoDeTitulo, cantidadFuentesTotales))
               .collect(Collectors.toList());
-          System.out.println(cumplidos);
 
-          registro.setAlgoritmos(cumplidos); // Asigna los algoritmos cumplidos
+          registro.setAlgoritmos(cumplidos);
           return registro;
         })
-        .filter(registro -> !registro.getAlgoritmos().isEmpty()) // Filtra los que cumplieron al menos uno
+        .filter(registro -> !registro.getAlgoritmos().isEmpty())
         .collect(Collectors.toList());
   }
 

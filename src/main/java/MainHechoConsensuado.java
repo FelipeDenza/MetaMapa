@@ -24,17 +24,10 @@ public class MainHechoConsensuado {
 
     List<Fuente> todasLasFuentes = repositorioFuente.getAllFuentes();
 
-    FiltroConsenso a = new Absoluta();
-    FiltroConsenso ms = new MayoriaSimple();
-    FiltroConsenso mm = new MultiplesMenciones();
 
-    List<FiltroConsenso> todosLosAlgoritmos = new ArrayList<>();
+    List<FiltroConsenso> filtrosDeLaBD = repositorioFiltroConsenso.findAll();
 
-    todosLosAlgoritmos.add(a);
-    todosLosAlgoritmos.add(ms);
-    todosLosAlgoritmos.add(mm);
-
-    Consensuador consensuador = new Consensuador(todosLosAlgoritmos);
+    Consensuador consensuador = new Consensuador(filtrosDeLaBD);
 
     consensuador.actualizarHechosConsensuados(todasLasFuentes);
 
