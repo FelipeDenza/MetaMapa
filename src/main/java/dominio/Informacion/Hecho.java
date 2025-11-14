@@ -131,4 +131,8 @@ public class Hecho {
   protected void setFecha(LocalDateTime fechaDelSuceso) {
     this.fechaDelSuceso = fechaDelSuceso;
   }
+
+  public String getProvincia() {
+    return ubicacion.getProvincia();
+  }
 }

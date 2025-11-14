@@ -19,22 +19,23 @@ public class AdaptadorDesastresNaturales implements AdaptadorCsv {
   public Hecho adaptar(Map<String, String> fila) {
     //System.out.println("Claves del mapa: " + fila.keySet());
     try {
-      String latStr = fila.getOrDefault("latitude", "").trim();
-      String lonStr = fila.getOrDefault("longitude", "").trim();
-      String pais = fila.getOrDefault("country", "País no especificado").trim();
-      String anioStr = fila.getOrDefault("start year", "").trim();
-      String mesStr = fila.getOrDefault("start month", "").trim();
-      String diaStr = fila.getOrDefault("start day", "").trim();
+      String latStr = fila.getOrDefault("latitude", "").trim().toLowerCase();
+      String lonStr = fila.getOrDefault("longitude", "").trim().toLowerCase();
+      String pais = fila.getOrDefault("country", "País no especificado").trim().toLowerCase();
+      String anioStr = fila.getOrDefault("start year", "").trim().toLowerCase();
+      String mesStr = fila.getOrDefault("start month", "").trim().toLowerCase();
+      String diaStr = fila.getOrDefault("start day", "").trim().toLowerCase();
+      String provincia = fila.getOrDefault("Region", "Otro").trim().toLowerCase();
 
       Ubicacion ubicacion;
       LocalDateTime fecha;
 
       if (latStr.isBlank() || lonStr.isBlank()) {
-        ubicacion = new Ubicacion(0, 0); // se podria poner el pais y sacalo por ahi
+        ubicacion = new Ubicacion(0, 0, ""); // se podria poner el pais y sacalo por ahi
       } else {
         int lat = (int) Double.parseDouble(latStr);
         int lon = (int) Double.parseDouble(lonStr);
-        ubicacion = new Ubicacion(lat, lon);
+        ubicacion = new Ubicacion(lat, lon, provincia);
       }
 
       if(anioStr.isBlank() || mesStr.isBlank() || diaStr.isBlank()){

@@ -39,6 +39,17 @@ withTransaction(() ->{
         .getResultList();
   }
 
+  public List<Fuente> getFuentesNoAgregadoras() {
+
+    String hql = "SELECT f FROM Fuente f " +
+        "WHERE f.class != AgregadorF";
+
+    return entityManager()
+        .createQuery(hql, Fuente.class)
+        .getResultList();
+  }
+
+
   public List<FuenteDemo> getAllFuentesDemo() {
 
     String hql = "FROM FuenteDemo";

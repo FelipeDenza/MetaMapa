@@ -180,7 +180,7 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
     final int tam = 100;
 
 
-      List<Hecho> hechosCompletos = coleccion.obtenerHechos(esCurada, bloqueados, repositorio);
+      List<Hecho> hechosCompletos = coleccion.obtenerHechos(esCurada, bloqueados);
 
       int totalHechos = hechosCompletos.size();
       int totalPaginas = (int) Math.ceil((double) totalHechos / tam);

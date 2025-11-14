@@ -5,6 +5,7 @@ import consenso.RegistroHechoConsenso;
 import consenso.consensos.TipoConsenso;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
+import java.util.ArrayList;
 import java.util.List;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 
@@ -65,16 +66,44 @@ import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
           .getResultList();
     }
 
+    public List<Hecho> filtrarHechosExistentes(List<Hecho> hechosVirtuales, FiltroConsenso consenso) {
 
-    public List<Hecho> buscarHechosPorAlgoritmo(FiltroConsenso algoritmo) {
+      List<RegistroHechoConsenso> hechosCuradosEnDB = this.buscarHechosPorAlgoritmo(consenso);
 
-      String jpql = "SELECT r.hecho FROM RegistroHechoConsenso r " +
-          "WHERE :algoritmo MEMBER OF r.algoritmos";
+      if (hechosCuradosEnDB.isEmpty()) {
 
-      return entityManager()
-          .createQuery(jpql, Hecho.class)
+        return new ArrayList<>();
+      }
+
+      return hechosVirtuales.stream()
+          .filter(hechoVirtual -> {
+            return hechosCuradosEnDB.stream()
+                .anyMatch(hechoCurado ->
+                    hechoCurado.tieneLosMismosAtributos(hechoVirtual)
+                );
+          })
+          .toList();
+    }
+
+
+    public List<RegistroHechoConsenso> buscarHechosPorAlgoritmo(FiltroConsenso algoritmo) {
+
+
+      String jpql = "SELECT r FROM RegistroHechoConsenso r " +
+          "JOIN r.algoritmos f " +
+          "WHERE f = :algoritmo";
+
+      List<RegistroHechoConsenso> h = entityManager()
+          .createQuery(jpql, RegistroHechoConsenso.class)
           .setParameter("algoritmo", algoritmo)
           .getResultList();
+
+      if (h.isEmpty()) {
+        System.out.println("SIN HECHOS POR ALGORITMO");
+        return new ArrayList<>();
+      }
+
+      return h;
     }
 
     public List<FiltroConsenso> findAll(){

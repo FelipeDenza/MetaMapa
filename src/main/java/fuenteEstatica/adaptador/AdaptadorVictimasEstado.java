@@ -20,7 +20,8 @@ public class AdaptadorVictimasEstado implements AdaptadorCsv {
         LocalDateTime.parse(fila.get("Fecha de Deceso")),
         new Ubicacion(
             Double.parseDouble(fila.get("Latitud")),
-            Double.parseDouble(fila.get("Longitud"))
+            Double.parseDouble(fila.get("Longitud")),
+            fila.get("Provincia").trim().toLowerCase()
             ),
         "Femicidios",
         fila.get("Circunstancias"),

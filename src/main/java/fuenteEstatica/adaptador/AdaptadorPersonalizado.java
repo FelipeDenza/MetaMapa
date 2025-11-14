@@ -17,10 +17,11 @@ public class AdaptadorPersonalizado implements AdaptadorCsv {
   private String latitud;
   private String longitud;
   private String fecha;
+  private String provincia;
 
 
   public AdaptadorPersonalizado(String fecha, String latitud, String longitud,
-                                String categoria, String descripcion, String titulo, char separador) {
+                                String categoria, String descripcion, String titulo, char separador, String provincia) {
     if (fecha == null || latitud == null || longitud == null || titulo == null || descripcion == null || categoria == null) {
       throw new IllegalArgumentException("Faltan campos obligatorios para el adaptador personalizado.");
     }
@@ -35,6 +36,7 @@ public class AdaptadorPersonalizado implements AdaptadorCsv {
     this.descripcion = descripcion.toLowerCase();
     this.titulo = titulo.toLowerCase();
     this.separador = separador;
+    this.provincia = provincia;
   }
 
   @Override
@@ -51,6 +53,7 @@ public class AdaptadorPersonalizado implements AdaptadorCsv {
       String titulo = fila.get(this.titulo);
       String descripcion = fila.get(this.descripcion);
       String categoria = fila.get(this.categoria);
+      String provincia = fila.get(this.provincia);
 
       if (
           fechaStr == null || fechaStr.isBlank() ||
@@ -69,7 +72,7 @@ public class AdaptadorPersonalizado implements AdaptadorCsv {
       LocalDate fecha = FechaParser.parsear(fechaStr.trim());
 
       LocalDateTime fechaHecho = fecha.atStartOfDay();
-      return new Hecho(fechaHecho, new Ubicacion(lat, lon), categoria, descripcion, titulo);
+      return new Hecho(fechaHecho, new Ubicacion(lat, lon, provincia), categoria, descripcion, titulo);
 
     } catch (Exception e) {
       System.out.println("Error adaptando fila: " + fila);

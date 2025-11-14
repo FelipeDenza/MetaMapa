@@ -20,7 +20,7 @@ public class PruebaBusquedaHechos {
     System.out.println("Guardando un nuevo hecho...");
     ContribuyenteAnonimo anonimo = new ContribuyenteAnonimo();
 
-    Ubicacion ubicacion = new Ubicacion(-32.8908,-68.8458);
+    Ubicacion ubicacion = new Ubicacion(-32.8908,-68.8458, "Buenos Aires");
     Hecho hecho = new Hecho(
         LocalDateTime.of(2005, 1, 1,0,0),
         ubicacion,

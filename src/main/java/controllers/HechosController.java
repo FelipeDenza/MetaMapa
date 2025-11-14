@@ -97,6 +97,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
       String categoria = ctx.formParam("categoria");
       String descripcion = ctx.formParam("descripcion");
       String titulo = ctx.formParam("titulo");
+      String provincia = ctx.formParam("provincia");
       UploadedFile archivoSubido = ctx.uploadedFile("archivo");
 
       if (fechaSucesoStr == null || latStr == null || lonStr == null || categoria == null) {
@@ -107,7 +108,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
       LocalDateTime fechaSuceso = LocalDateTime.parse(fechaSucesoStr);
       double latitud = Double.parseDouble(latStr);
       double longitud = Double.parseDouble(lonStr);
-      Ubicacion ubicacion = new Ubicacion(longitud, latitud);
+      Ubicacion ubicacion = new Ubicacion(longitud, latitud, provincia);
 
       Long idUsuario = ctx.sessionAttribute("user_id");
 
@@ -229,6 +230,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
     List<HechoDinamico> pendientes = repo.buscarPendientesConAutor();
 
     Map<String, Object> model = new HashMap<>();
+    System.out.println(pendientes.get(0));
     model.put("hechosPendientes", pendientes);
 
     Rol userRol = ctx.sessionAttribute("user_rol");

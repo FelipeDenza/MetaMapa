@@ -20,6 +20,6 @@ public class EstadisticaCategoria extends Estadistica {
 
   @Override
   public String toString() {
-    return this.categoria; // Devuelve el string de la categoría
+    return this.categoria;
   }
 }

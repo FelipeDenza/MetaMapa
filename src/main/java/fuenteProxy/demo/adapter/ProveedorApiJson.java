@@ -17,7 +17,7 @@ public class ProveedorApiJson implements IProveedorDeHechos {
   private ObjectMapper objectMapper;
 
   public ProveedorApiJson(String urlApi) {
-    this.urlApi = urlApi; // La URL específica de la API
+    this.urlApi = urlApi;
     this.objectMapper = new ObjectMapper();
     this.objectMapper.registerModule(new JavaTimeModule());
   }

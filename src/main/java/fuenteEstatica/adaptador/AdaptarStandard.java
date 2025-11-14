@@ -24,13 +24,14 @@ public class AdaptarStandard implements AdaptadorCsv {
 
       double lat = Double.parseDouble(latStr.trim());
       double lon = Double.parseDouble(lonStr.trim());
-      String titulo = fila.getOrDefault("Titulo", "Sin título");
-      String descripcion = fila.getOrDefault("Descripcion", "");
-      String categoria = fila.getOrDefault("Categoria", "Otro");
+      String titulo = fila.getOrDefault("Titulo", "Sin título").trim().toLowerCase();
+      String descripcion = fila.getOrDefault("Descripcion", "").trim().toLowerCase();
+      String categoria = fila.getOrDefault("Categoria", "Otro").trim().toLowerCase();
+      String provincia = fila.getOrDefault("Provincia", "Otro").trim().toLowerCase();
       LocalDate fecha = FechaParser.parsear(fechaStr.trim());
       LocalDateTime fechaHecho = fecha.atStartOfDay();
 
-      return new Hecho(fechaHecho, new Ubicacion(lat, lon), categoria, descripcion, titulo);
+      return new Hecho(fechaHecho, new Ubicacion(lat, lon, provincia), categoria, descripcion, titulo);
     } catch (Exception e) {
       throw new RuntimeException("Error adaptando fila estándar: " + fila, e);
     }

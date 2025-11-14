@@ -13,7 +13,7 @@ public class CacheProxy {
 
   private List<Hecho> cacheDemo = new ArrayList<>();
 
-  private final Map<Long, List<Hecho>> cacheFuenteEstatica = new HashMap<>();
+  private final Map<String, List<Hecho>> cacheFuenteEstatica = new HashMap<>();
 
   private CacheProxy() {
   }
@@ -34,21 +34,21 @@ public class CacheProxy {
   }
 
 
-  public boolean estaEnCache(Long coleccionId) {
+  public boolean estaEnCache(String coleccionId) {
     return this.cacheFuenteEstatica.containsKey(coleccionId);
   }
 
 
-  public List<Hecho> get(Long coleccionId) {
+  public List<Hecho> get(String coleccionId) {
     return this.cacheFuenteEstatica.get(coleccionId);
   }
 
-  public void put(Long coleccionId, List<Hecho> hechos) {
+  public void put(String coleccionId, List<Hecho> hechos) {
     this.cacheFuenteEstatica.put(coleccionId, hechos);
   }
 
 
-  public void invalidar(Long coleccionId) {
+  public void invalidar(String coleccionId) {
     this.cacheFuenteEstatica.remove(coleccionId);
   }
 

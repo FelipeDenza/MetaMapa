@@ -53,7 +53,7 @@ public class Consensuador {
     } else {
 
       RegistroHechoConsenso reg = new RegistroHechoConsenso(hecho, fuente);
-      List<RegistroHechoConsenso> nuevaLista = new ArrayList<>(); // No usar List.of()
+      List<RegistroHechoConsenso> nuevaLista = new ArrayList<>();
       nuevaLista.add(reg);
       tablaConsenso.put(titulo, nuevaLista);
     }
@@ -66,8 +66,8 @@ public class Consensuador {
 
 
   private List<RegistroHechoConsenso> devolverHechosConsensuados() {
-    return tablaConsenso.values().stream() // Stream<List<RegistroHechoConsenso>>
-        .flatMap(lista -> lista.stream()) // Stream<RegistroHechoConsenso> (todos)
+    return tablaConsenso.values().stream()
+        .flatMap(lista -> lista.stream())
         .map(registro -> {
           List<RegistroHechoConsenso> grupoDeTitulo = tablaConsenso.get(registro.getTitulo());
 

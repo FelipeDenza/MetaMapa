@@ -6,13 +6,15 @@ import javax.persistence.Embeddable;
 public class Ubicacion {
   public double longitud;
   public double latitud;
+  public String provincia;
   public String pais;
 
   protected Ubicacion() {}
 
-  public Ubicacion(double longitud, double latitud) {
+  public Ubicacion(double longitud, double latitud, String provincia) {
     this.longitud = longitud;
     this.latitud = latitud;
+    this.provincia = provincia;
     // this.pais = ubicarPais(longitud,latitud);
 
   }
@@ -47,7 +49,10 @@ public class Ubicacion {
   public void setPais(String pais) {
     this.pais = pais;
   }
-  //private String ubicarPais(int longitud, int latitud) {
-  //en base a la latitud y logintud retorna el pais
-  //}
+
+  public String getProvincia(){
+
+    return provincia;
+  }
+
 }

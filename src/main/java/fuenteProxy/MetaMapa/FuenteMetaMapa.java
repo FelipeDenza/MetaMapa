@@ -86,7 +86,7 @@ public class FuenteMetaMapa extends Fuente {
 
   private Hecho jsonAHecho(JSONObject obj) {
     LocalDateTime fecha = LocalDateTime.parse(obj.getString("fecha"));
-    Ubicacion ubicacion = new Ubicacion(obj.getInt("longitud"), obj.getInt("latitud"));
+    Ubicacion ubicacion = new Ubicacion(obj.getInt("longitud"), obj.getInt("latitud"), obj.getString("provincia"));
     return new Hecho (
         fecha,
         ubicacion,

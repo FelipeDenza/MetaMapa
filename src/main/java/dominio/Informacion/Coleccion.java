@@ -116,55 +116,47 @@ public class Coleccion {
     return id;
   }
 
-  private List<Hecho> hechosCurado(RepositorioConsensuados repositorio) {
-
-
-      return repositorio.buscarHechosPorAlgoritmo(this.consenso);
-
-  }
 
 
 
-
-
-  public List<Hecho> obtenerHechos(boolean recorrerCurado, List<String> bloqueados, RepositorioConsensuados repositorio ) {
+  public List<Hecho> obtenerHechos(boolean recorrerCurado, List<String> bloqueados) {
     CacheProxy cache = CacheProxy.getInstance();
 
-    if (cache.estaEnCache(this.getId())) {
+    String cacheKey = this.getId().toString() + (recorrerCurado ? "_curado" : "_crudo");
+    System.out.println("recorrerCurado" + cacheKey);
 
-      return filtrarBloqueados(cache.get(this.getId()), bloqueados);
-    }
-    List<Hecho> hechosObtenidos;
-
-    if (recorrerCurado) {
-
-      if (this.consenso == null) {
-
-        hechosObtenidos = repositorio.buscarTodos() ;
-
-      } else {
-        hechosObtenidos = this.hechosCurado(repositorio);
-      }
-
-    } else {
-      hechosObtenidos = fuente.leerHechos();
-      System.out.println(fuente.getNombre());
-
-      System.out.println(hechosObtenidos);
+    if (cache.estaEnCache(cacheKey)) {
+      List<Hecho> hechosEnCache = cache.get(cacheKey);
+      return filtrarBloqueados(hechosEnCache, bloqueados);
     }
 
+
+    RepositorioConsensuados repositorio = RepositorioConsensuados.getInstance();
+
+    List<Hecho> hechosObtenidos = fuente.leerHechos();
     List<Hecho> hechosFiltradosPorCat = filtrarPorCriterio(hechosObtenidos, criteriosPertenencia);
 
-    List<Hecho> hechosFiltradosFinal;
-    if(bloqueados.isEmpty()) {
-      hechosFiltradosFinal = hechosFiltradosPorCat;
+    List<Hecho> hechosParaCachear;
+
+    if (recorrerCurado) {
+      if (this.consenso == null) {
+        System.out.println("Sin consenso " + this.consenso.getNombre());
+        hechosParaCachear = hechosFiltradosPorCat;
+      } else {
+        System.out.println("CURADO " + this.consenso.getNombre());
+        hechosParaCachear = repositorio.filtrarHechosExistentes(
+            hechosFiltradosPorCat,
+            this.consenso
+        );
+      }
     } else {
-      hechosFiltradosFinal = filtrarBloqueados(hechosFiltradosPorCat, bloqueados);
+      hechosParaCachear = hechosFiltradosPorCat;
     }
 
-    cache.put(this.getId(), hechosFiltradosFinal);
+    cache.put(cacheKey, hechosParaCachear);
 
-    return hechosFiltradosFinal;
+
+    return filtrarBloqueados(hechosParaCachear, bloqueados);
   }
 
 

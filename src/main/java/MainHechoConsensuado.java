@@ -22,8 +22,9 @@ public class MainHechoConsensuado {
     System.out.println("Iniciando proceso de consenso global... (" + new java.util.Date() + ")");
 
 
-    List<Fuente> todasLasFuentes = repositorioFuente.getAllFuentes();
+    List<Fuente> todasLasFuentes = repositorioFuente.getFuentesNoAgregadoras();
 
+    System.out.println(todasLasFuentes.size());
 
     List<FiltroConsenso> filtrosDeLaBD = repositorioFiltroConsenso.findAll();
 

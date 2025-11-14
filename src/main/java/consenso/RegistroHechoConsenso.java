@@ -29,27 +29,46 @@ public class RegistroHechoConsenso extends Hecho { // 1. Hereda de la plantilla 
   public RegistroHechoConsenso(Hecho hechoVirtual, Fuente primeraFuente) {
     super();
 
-    // 7. COPIA los atributos del hecho virtual a ESTE objeto
     this.setTitulo(hechoVirtual.getTitulo());
     this.setDescripcion(hechoVirtual.getDescripcion());
     this.setUbicacion(hechoVirtual.getUbicacion());
     this.setCategoria(hechoVirtual.getCategoria());
     this.setFecha(hechoVirtual.getFechaDelSuceso());
 
-    // Guarda la fuente en la lista transitoria
     mismosAtributos.add(primeraFuente);
   }
 
 
 
-  // 8. Lógica de Negocio (Ahora se compara a sí misma)
   public boolean tieneLosMismosAtributos(Hecho hechoAComparar) {
-    // Compara los atributos de ESTE objeto con el otro hecho
-    return this.getTitulo().equals(hechoAComparar.getTitulo())
-        && this.getDescripcion().equals(hechoAComparar.getDescripcion())
-        && this.getUbicacion() == hechoAComparar.getUbicacion();
-  }
 
+    final double EPSILON = 0.00001;
+
+    if (hechoAComparar == null || hechoAComparar.getUbicacion() == null || this.getUbicacion() == null) {
+      return false;
+    }
+
+    double latitudCurada = this.getUbicacion().getLatitud();
+    double latitudVirtual = hechoAComparar.getUbicacion().getLatitud();
+
+    double longitudCurada = this.getUbicacion().getLongitud();
+    double longitudVirtual = hechoAComparar.getUbicacion().getLongitud();
+
+    boolean mismaLat = Math.abs(latitudCurada - latitudVirtual) < EPSILON;
+    boolean mismaLon = Math.abs(longitudCurada - longitudVirtual) < EPSILON;
+
+    boolean mismaUbicacion = mismaLat && mismaLon;
+
+
+    boolean mismoTitulo = false;
+    if (this.getTitulo() != null && hechoAComparar.getTitulo() != null) {
+      mismoTitulo = this.getTitulo().trim().equalsIgnoreCase(hechoAComparar.getTitulo().trim());
+    }
+
+
+
+    return mismoTitulo && mismaUbicacion;
+  }
 
   public void agregarFuente(Fuente fuente) {
     if(!mismosAtributos.contains(fuente)) {
