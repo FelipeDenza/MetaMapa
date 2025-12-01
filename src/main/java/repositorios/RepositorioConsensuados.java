@@ -28,7 +28,9 @@ import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 
       System.out.println("Actualizando registros" + registros);
       withTransaction(() -> {
-        entityManager().createQuery("DELETE FROM RegistroHechoConsenso").executeUpdate();
+        entityManager()
+            .createNativeQuery("TRUNCATE TABLE registrohechoconsenso CASCADE")
+            .executeUpdate();;
 
         for (RegistroHechoConsenso registro : registros) {
           entityManager().merge(registro);
@@ -36,11 +38,7 @@ import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
       });
     }
 
-    public void actualizar(RegistroHechoConsenso registro) {
-      withTransaction(() -> {
-        entityManager().merge(registro);
-      });
-    }
+
 
     public RegistroHechoConsenso buscarPorId(Long id) {
       String jpql = "SELECT r FROM RegistroHechoConsenso r " +
@@ -66,13 +64,14 @@ import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
           .getResultList();
     }
 
-    public List<Hecho> filtrarHechosExistentes(List<Hecho> hechosVirtuales, FiltroConsenso consenso) {
+    public List<Hecho> filtrarHechosExistentes(List<Hecho> hechosVirtuales, TipoConsenso consenso) {
 
       List<RegistroHechoConsenso> hechosCuradosEnDB = this.buscarHechosPorAlgoritmo(consenso);
 
       if (hechosCuradosEnDB.isEmpty()) {
 
-        return new ArrayList<>();
+         return new ArrayList<>();
+
       }
 
       return hechosVirtuales.stream()
@@ -86,7 +85,7 @@ import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
     }
 
 
-    public List<RegistroHechoConsenso> buscarHechosPorAlgoritmo(FiltroConsenso algoritmo) {
+    public List<RegistroHechoConsenso> buscarHechosPorAlgoritmo(TipoConsenso algoritmo) {
 
 
       String jpql = "SELECT r FROM RegistroHechoConsenso r " +

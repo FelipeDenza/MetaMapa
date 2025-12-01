@@ -7,8 +7,7 @@ import dominio.Informacion.Hecho;
 import java.util.List;
 import javax.persistence.DiscriminatorValue;
 import javax.persistence.Entity;
-import repositorios.RepositorioConsensuados;
-import static consenso.consensos.TipoConsenso.ABSOLUTO;
+
 
 @Entity
 @DiscriminatorValue("ABSOLUTA")

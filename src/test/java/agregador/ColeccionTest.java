@@ -3,6 +3,7 @@ package agregador;
 
 import consenso.FiltroConsenso;
 import consenso.RegistroHechoConsenso;
+import consenso.consensos.TipoConsenso;
 import dominio.Criterio.CriterioPorCategoria;
 import dominio.Criterio.CriterioPorFecha;
 import dominio.Informacion.Coleccion;
@@ -43,7 +44,7 @@ public class ColeccionTest {
         "Solo incendios en 2025",
         fuenteMock,
         List.of(criterioPorCategoria, criterioPorFecha),
-        new StubConcenso()
+       TipoConsenso.SIN_CONSENSO
     );
 
     List<String> bloqueados = new ArrayList<>();
@@ -66,7 +67,7 @@ public class ColeccionTest {
         "Solo incendios",
         fuenteMock,
         List.of(),
-        new StubConcenso()
+        TipoConsenso.SIN_CONSENSO
     );
     List<String> bloqueados = new ArrayList<>();
     assertEquals(coleccion.obtenerHechos(true, bloqueados).size(), fuenteMock.leerHechos().size());
@@ -88,7 +89,7 @@ public class ColeccionTest {
         "Prueba con bloqueos",
         fuenteMock,
         List.of(criterio),
-        new StubConcenso()
+        TipoConsenso.SIN_CONSENSO
     );
 
     Hecho h = new Hecho(LocalDateTime.of(2025, 6, 1, 0,0), new Ubicacion(-40, -40), "Inundación", "Otra categoría", "Agua");
@@ -166,10 +167,10 @@ public class ColeccionTest {
     @Override
     public List<HechoDinamico> leerHechos() {
       return List.of(
-          new Hecho(LocalDateTime.of(2025, 1, 15,0,0), new Ubicacion(-10, -10), "Incendio", "Incendio en bosque", "Fuego 1"),
-          new Hecho(LocalDateTime.of(2025, 5, 5,0,0), new Ubicacion(-20, -20), "Incendio", "Otro incendio", "Fuego 2"),
-          new Hecho(LocalDateTime.of(2024, 3, 10,0,0), new Ubicacion(-30, -30), "Incendio", "Año anterior", "Fuego 3"),
-          new Hecho(LocalDateTime.of(2025, 6, 1,0,0), new Ubicacion(-40, -40), "Inundación", "Otra categoría", "Agua")
+          new HechoDinamico(LocalDateTime.of(2025, 1, 15,0,0), new Ubicacion(-10, -10, null), "Incendio", "Incendio en bosque", "Fuego 1"),
+          new HechoDinamico(LocalDateTime.of(2025, 5, 5,0,0), new Ubicacion(-20, -20, null), "Incendio", "Otro incendio", "Fuego 2"),
+          new HechoDinamico(LocalDateTime.of(2024, 3, 10,0,0), new Ubicacion(-30, -30, null), "Incendio", "Año anterior", "Fuego 3"),
+          new HechoDinamico(LocalDateTime.of(2025, 6, 1,0,0), new Ubicacion(-40, -40, null), "Inundación", "Otra categoría", "Agua")
       );
     }
 

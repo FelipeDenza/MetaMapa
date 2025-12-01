@@ -56,6 +56,8 @@ public void guardar(Estadistica estadistica) {
     String hql = "FROM EstadisticaProvinciaPorCategoria e " +
         "WHERE e.fechaInicio = :maxFecha";
 
+
+
     return entityManager().createQuery(hql, EstadisticaProvinciaPorCategoria.class)
         .setParameter("maxFecha", maxFecha)
         .getResultList();

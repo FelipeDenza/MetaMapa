@@ -98,7 +98,7 @@ public class SessionController implements WithSimplePersistenceUnit {
         return;
       }
 
-      Rol rol = Rol.ADMIN;
+      Rol rol = Rol.USER;
 
         withTransaction(() -> {
       var usuario = rp.registrar(

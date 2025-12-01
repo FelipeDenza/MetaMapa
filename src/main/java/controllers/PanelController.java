@@ -58,7 +58,6 @@
       model.put("coleccion", coleccion);
       model.put("fuente", coleccion.getFuente());
       model.put("fuentesDisponibles", fuentesDisponibles);
-      model.put("fuentesDisponibles", fuentesDisponibles);
       model.put("consensosDisponibles", consensosDisponibles);
 
 
@@ -78,66 +77,61 @@
     }
 
 
-    public void modificarFuente(Context ctx) {
-      try {
-
-        Long idColeccion = Long.parseLong(ctx.pathParam("id"));
-        Long idFuente = Long.parseLong(ctx.formParam("fuente_id"));
-
-        Coleccion coleccion = repoColeccion.buscarPorId(idColeccion);
-        Fuente fuente = repoFuente.findById(idFuente);
-
-        if (coleccion == null || fuente == null) {
-          ctx.status(404).result("Colección o fuente no encontrada");
-          return;
-        }
-
-        coleccion.setFuente(fuente);
-
-        repoColeccion.actualizar(coleccion);
-
-        mostrarColeccion(ctx);
-
-      } catch (Exception e) {
-        e.printStackTrace();
-        ctx.status(500).result("Error al modificar la fuente de la colección");
-      }
-    }
-
-    public void modificarConsenso(Context ctx) {
-      System.out.println("➡ Iniciando modificarConsenso...");
+    public void actualizarConfiguracion(Context ctx) {
+      System.out.println("➡ Iniciando actualización de configuración...");
 
       try {
+        // 1. Obtener ID de la colección
         Long idColeccion = Long.parseLong(ctx.pathParam("id"));
-        String tipoSeleccionado = ctx.formParam("consenso");
-
-        System.out.println("📦 ID Colección recibido: " + idColeccion);
-        System.out.println("🧩 Tipo de consenso seleccionado (string): " + tipoSeleccionado);
-
         Coleccion coleccion = repoColeccion.buscarPorId(idColeccion);
+
         if (coleccion == null) {
-          System.out.println("❌ Colección no encontrada.");
           ctx.status(404).result("Colección no encontrada");
           return;
         }
 
-        TipoConsenso tipo = TipoConsenso.valueOf(tipoSeleccionado);
-        FiltroConsenso nuevoConsenso = ConsensoFactory.crearConsenso(tipo);
+        // 2. Procesar FUENTE (si se seleccionó una nueva)
+        String fuenteIdStr = ctx.formParam("fuente_id");
 
-        System.out.println("✅ Convertido a enum: " + tipo);
-        System.out.println("🧠 Instancia creada: " + nuevoConsenso.getClass().getSimpleName());
+        // Verificamos que no sea nulo y que no esté vacío (el value="" del select)
+        if (fuenteIdStr != null && !fuenteIdStr.isEmpty()) {
+          Long idFuente = Long.parseLong(fuenteIdStr);
+          Fuente nuevaFuente = repoFuente.findById(idFuente);
 
-        coleccion.setConsenso(nuevoConsenso);
+          if (nuevaFuente != null) {
+            coleccion.setFuente(nuevaFuente);
+            System.out.println("✅ Fuente actualizada a: " + nuevaFuente.getNombre());
+          }
+        }
 
-        System.out.println("💾 Actualizando colección...");
+        // 3. Procesar CONSENSO (usando el nuevo ENUM)
+        String consensoStr = ctx.formParam("consenso");
+
+        // Verificamos que no sea nulo y que no esté vacío
+        if (consensoStr != null && !consensoStr.isEmpty()) {
+          try {
+            // Aquí aplicamos lo nuevo: Convertir String -> Enum
+            TipoConsenso nuevoConsenso = TipoConsenso.valueOf(consensoStr);
+            coleccion.setConsenso(nuevoConsenso);
+            System.out.println("✅ Consenso actualizado a: " + nuevoConsenso);
+          } catch (IllegalArgumentException e) {
+            System.out.println("⚠️ El valor del enum no es válido: " + consensoStr);
+          }
+        }
+
+        // 4. Guardar cambios en Base de Datos
         repoColeccion.actualizar(coleccion);
-        System.out.println("🎉 Colección actualizada correctamente.");
+        System.out.println("💾 Colección guardada exitosamente.");
 
-        mostrarColeccion(ctx);
+        // 5. Redireccionar al detalle (Patrón Post-Redirect-Get para evitar reenvíos)
+        // Ojo: Si prefieres tu método antiguo, usa mostrarColeccion(ctx);
+        // pero lo ideal es redirect.
+        ctx.redirect("/coleccion/" + idColeccion);
+
       } catch (Exception e) {
         e.printStackTrace();
-        System.out.println("🔥 Error general al modificar el consenso de la colección: " + e.getMessage());
-        ctx.status(500).result("Error al modificar el consenso de la colección");
+        ctx.status(500).render("templates/auth/error.hbs",
+            Map.of("message", "Error al actualizar la configuración de la colección."));
       }
     }
   }

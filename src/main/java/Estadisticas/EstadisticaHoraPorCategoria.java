@@ -20,4 +20,12 @@ public class EstadisticaHoraPorCategoria extends Estadistica {
     this.fechaInicio = fecha; // Heredado de Estadistica
   }
 
+  @Override
+  public String toString() {
+    String hora = String.valueOf(this.hora);
+    String cat = (this.categoria != null) ? this.categoria : "Categoría desconocida";
+    return cat + " (" + hora + ")";
+  }
+
+
 }

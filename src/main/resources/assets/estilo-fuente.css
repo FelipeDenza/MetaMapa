@@ -275,6 +275,117 @@ body {
   color: var(--color-text-main);
 }
 
+
+/* =========================================
+   Estilos para Campos Dinámicos (HTMX)
+   ========================================= */
+
+/* 1. INPUT DE ARCHIVO (Estilo "Zona de Carga") */
+input[type="file"] {
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--color-brand-light); /* Fondo azul muy suave */
+  color: var(--color-brand-main);
+  border: 2px dashed var(--color-brand-main); /* Borde punteado característico */
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+input[type="file"]:hover {
+  background-color: #e0e0f5; /* Un poco más oscuro al pasar el mouse */
+  border-color: #353185;
+}
+
+input[type="file"]:focus {
+  outline: 3px solid var(--color-accent); /* Foco Bordó */
+  outline-offset: 2px;
+  background-color: #fff;
+}
+
+/* El botón interno del input file (depende del navegador, pero esto ayuda en Chrome/Edge) */
+input[type="file"]::file-selector-button {
+  background-color: var(--color-brand-main);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  margin-right: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background-color: #353185;
+}
+
+/* 2. SELECT (Dropdown) */
+select {
+  width: 100%;
+  padding: 0.8rem 2.5rem 0.8rem 1rem; /* Espacio extra a la derecha para la flecha */
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--color-text-main);
+  background-color: #fff;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+  appearance: none; /* Quita el estilo nativo feo del navegador */
+
+  /* Flecha personalizada (SVG encodeado) en color Azul Magenta */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%234742A2%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.8rem auto;
+}
+
+select:focus {
+  border-color: var(--color-brand-main);
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Opción deshabilitada (Placeholder) */
+select option[disabled] {
+  color: var(--color-text-muted);
+}
+
+/* 3. INPUT URL (Reutiliza estilos pero aseguramos especificidad) */
+input[type="text"]#url {
+  /* Aseguramos que tenga el mismo alto y estilo que el select */
+  padding: 0.8rem 1rem;
+  background-color: #fff;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text-main);
+  font-family: monospace; /* Fuente monoespaciada para leer mejor las URLs */
+  font-size: 0.95rem;
+}
+
+input[type="text"]#url:focus {
+  border-color: var(--color-brand-main);
+  outline: 3px solid var(--color-accent);
+}
+
+input[type="text"]#url::placeholder {
+  color: #999;
+  font-family: sans-serif; /* Placeholder en fuente normal */
+}
+
+/* 4. CLASE UTILITARIA SR-ONLY (Para los spans de ayuda ocultos) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
 /* Responsive */
 @media (max-width: 600px) {
   .source-form-card {

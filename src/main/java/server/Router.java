@@ -122,16 +122,12 @@ public class Router {
         ADMIN
     );
 
-    app.post("/coleccion/{id}/modificar-fuente",
-        panelController::modificarFuente,
+
+
+    app.post("/coleccion/{id}/actualizar_configuracion",
+        panelController::actualizarConfiguracion,
         ADMIN
     );
-
-  app.post("/coleccion/{id}/modificar-consenso",
-        panelController::modificarConsenso,
-        ADMIN
-    );
-
 
 
     app.get("/admin/estadisticas", ctx -> {

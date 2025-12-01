@@ -1,6 +1,9 @@
 package controllers;
 
 import agregador.AgregadorF;
+import consenso.Factory.ConsensoFactory;
+import consenso.FiltroConsenso;
+import consenso.consensos.TipoConsenso;
 import dominio.Criterio.Criterio;
 import dominio.Criterio.CriterioPorCategoria;
 import dominio.Criterio.CriterioPorFecha;
@@ -31,6 +34,8 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
   public void crear(Context ctx) {
 
 
+
+
     withTransaction(() -> {
     RepositorioColeccion rc = RepositorioColeccion.getInstance();
     RepositorioFuente rf = RepositorioFuente.getInstance();
@@ -41,6 +46,10 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
 
     String fechaInicioStr = ctx.formParam("fechaInicio");
     String fechaFinStr = ctx.formParam("fechaFin");
+
+    TipoConsenso filtroConsenso = TipoConsenso.valueOf(ctx.formParam("filtroConsenso"));
+
+
 
 
     List<Criterio> criterios = new ArrayList<>();
@@ -97,12 +106,13 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
         descripcion,
         fuente,
         criterios,
-        null
+        filtroConsenso
     );
 
 
       rc.guardar(nuevaColeccion);
     });
+
 
     ctx.redirect("/admin/colecciones");
   }
@@ -110,6 +120,7 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
   public Map<String, Object> mostrarFormularioCrear(Context ctx) {
 
     RepositorioFuente rf = RepositorioFuente.getInstance();
+
 
     List<Fuente> listaDeFuentes = rf.getAllFuentes();
 
@@ -160,7 +171,6 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
 
     RepositorioColeccion rc = RepositorioColeccion.getInstance();
     RepositorioSolicitudes repoSolicitudes = RepositorioSolicitudes.getInstance();
-      RepositorioConsensuados repositorio = RepositorioConsensuados.getInstance();
     List<SolicitudEliminacion> bloqueadosS = repoSolicitudes.getTitulosBloqueados();
 
     List<String> bloqueados = bloqueadosS.stream().map(SolicitudEliminacion::getTituloHecho).toList();
@@ -181,6 +191,7 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
 
 
       List<Hecho> hechosCompletos = coleccion.obtenerHechos(esCurada, bloqueados);
+
 
       int totalHechos = hechosCompletos.size();
       int totalPaginas = (int) Math.ceil((double) totalHechos / tam);

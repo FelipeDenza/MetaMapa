@@ -540,12 +540,11 @@ main {
     }
 }
 
-/* --- PANEL IZQUIERDO (Contenido) --- */
 .content-pane {
-    flex: 0 0 450px; /* Ancho fijo de 450px */
+    flex: 0 0 750px;
     background-color: var(--color-bg-page);
     border-right: 1px solid var(--color-border);
-    overflow-y: auto; /* Scroll vertical solo en este panel */
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -948,6 +947,7 @@ main {
     background-color: #f0f0f0;
     color: var(--color-text-main);
 }
+
 
 /* Responsive */
 @media (max-width: 600px) {

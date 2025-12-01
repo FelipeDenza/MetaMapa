@@ -18,15 +18,15 @@ public class EstadisticasController implements WithSimplePersistenceUnit {
     Map<String, Object> model = new HashMap<>();
 
     var statCat = repo.getUltimaEstadisticaCategoria();
-    model.put("statCategoria", statCat != null ? statCat.toString() : "Sin datos");
+    model.put("statCategoria", statCat);
 
 
     var statProvCat = repo.getUltimasEstadisticasProvinciaPorCategoria();
-    model.put("statProvCategoria", statProvCat != null ? statProvCat.toString() : "Sin datos");
+    model.put("statProvCategoria", statProvCat);
 
 
     var statHora = repo.getUltimasEstadisticasHoraPorCategoria();
-    model.put("statHoraCategoria", statHora != null ? statHora.toString() : "Sin datos");
+    model.put("statHoraCategoria", statHora);
 
     var cantidadSpam = repo.cantidadSolicitudesSpam();
     model.put("cantidadSolicitudesSpam", cantidadSpam);

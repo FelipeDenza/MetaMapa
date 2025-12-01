@@ -66,7 +66,7 @@ public class Server {
     // Manejador para 403 - Prohibido (No tiene permisos)
     app.exception(ForbiddenResponse.class, (e, ctx) -> {
 
-      ctx.status(403).render("auth/error.hbs",
+      ctx.status(403).render("error/error.hbs",
           Map.of(
               "error", e.getMessage())
       );
@@ -74,13 +74,13 @@ public class Server {
 
     // Manejador para 404 - No Encontrado
     app.exception(NotFoundResponse.class, (e, ctx) -> {
-      ctx.status(404).render("auth/error_404.hbs");
+      ctx.status(404).render("error/error.hbs");
     });
 
     // Manejador para 500 - Errores Internos del Servidor
     app.exception(Exception.class, (e, ctx) -> {
 
-      ctx.status(500).render("auth/error.hbs",
+      ctx.status(500).render("error/error.hbs",
           Map.of("error", "Ocurrió un error inesperado en el servidor.")
       );
     });

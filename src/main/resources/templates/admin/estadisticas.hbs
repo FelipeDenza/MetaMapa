@@ -16,7 +16,6 @@
 
         <header class="dashboard-header">
             <h1 id="dashboard-title">Panel de Métricas</h1>
-            <p class="subtitle">Visión general del comportamiento de los hechos reportados.</p>
         </header>
 
         <div class="stats-grid">
@@ -29,19 +28,29 @@
                 </div>
             </article>
 
-            <article class="stat-card">
-                <div class="card-icon" aria-hidden="true">📍</div>
-                <div class="card-data">
-                    <h2 class="stat-label">Provincia Top (Global)</h2>
-                    <p class="stat-value">{{statProvincia}}</p>
-                </div>
-            </article>
+<!--            <article class="stat-card">-->
+<!--                <div class="card-icon" aria-hidden="true">📍</div>-->
+<!--                <div class="card-data">-->
+<!--                    <h2 class="stat-label">Provincia Top (Global)</h2>-->
+<!--                        -->
+<!--                    <p class="stat-value">{{statProvincia}}</p>-->
+<!--                </div>-->
+<!--            </article>-->
 
             <article class="stat-card">
                 <div class="card-icon" aria-hidden="true">🗺️</div>
                 <div class="card-data">
                     <h2 class="stat-label">Provincia Top (Por Categoría)</h2>
-                    <p class="stat-value text-medium">{{statProvCategoria}}</p>
+
+                    <ul class="stat-list">
+                        {{#each statProvCategoria}}
+                            <li class="stat-tag">{{this}}</li>
+                        {{/each}}
+                    </ul>
+
+                    {{#unless statProvCategoria}}
+                        <p class="stat-value text-medium">-</p>
+                    {{/unless}}
                 </div>
             </article>
 
@@ -49,7 +58,16 @@
                 <div class="card-icon" aria-hidden="true">⏰</div>
                 <div class="card-data">
                     <h2 class="stat-label">Pico Horario (Por Categoría)</h2>
-                    <p class="stat-value text-medium">{{statHoraCategoria}}</p>
+
+                    <ul class="stat-list">
+                        {{#each statHoraCategoria}}
+                            <li class="stat-tag">{{this}}</li>
+                        {{/each}}
+                    </ul>
+
+                    {{#unless statHoraCategoria}}
+                        <p class="stat-value text-medium">-</p>
+                    {{/unless}}
                 </div>
             </article>
 

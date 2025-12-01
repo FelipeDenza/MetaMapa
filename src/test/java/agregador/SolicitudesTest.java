@@ -2,6 +2,7 @@ package agregador;
 
 import consenso.FiltroConsenso;
 import consenso.RegistroHechoConsenso;
+import consenso.consensos.TipoConsenso;
 import dominio.Informacion.Coleccion;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
@@ -86,7 +87,7 @@ public class SolicitudesTest {
         "Prueba con bloqueos",
         fuenteMock,
         List.of(),
-        new StubConcenso()
+       TipoConsenso.SIN_CONSENSO
     );
 
 

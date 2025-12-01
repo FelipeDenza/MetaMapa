@@ -26,9 +26,8 @@ public class MainHechoConsensuado {
 
     System.out.println(todasLasFuentes.size());
 
-    List<FiltroConsenso> filtrosDeLaBD = repositorioFiltroConsenso.findAll();
 
-    Consensuador consensuador = new Consensuador(filtrosDeLaBD);
+    Consensuador consensuador = new Consensuador();
 
     consensuador.actualizarHechosConsensuados(todasLasFuentes);
 

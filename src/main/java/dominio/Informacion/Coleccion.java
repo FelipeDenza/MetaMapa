@@ -1,6 +1,7 @@
 package dominio.Informacion;
 
 import consenso.FiltroConsenso;
+import consenso.consensos.TipoConsenso;
 import dominio.Criterio.Criterio;
 import fuenteProxy.CacheProxy;
 import java.util.ArrayList;
@@ -49,17 +50,16 @@ public class Coleccion {
   )
   private List<Criterio> criteriosPertenencia;
 
-  @ManyToOne(cascade = CascadeType.ALL)
-  @JoinColumn(name = "consenso_id")
   @Enumerated(EnumType.STRING)
-  private FiltroConsenso consenso;
+  @Column(name = "tipo_consenso") // El nombre de la columna en la tabla 'coleccion'
+  private TipoConsenso consenso;
 
 
 
   public Coleccion() {}
 
   public void crear(String handle, String titulo, String descripcion, Fuente fuente,
-                    List<Criterio> criterios, FiltroConsenso consenso) {
+                    List<Criterio> criterios, TipoConsenso consenso) {
     if (criterios == null) throw new RuntimeException("Sin lista de criterios");
     if (!handle.matches("^[a-zA-Z0-9]+$")) throw new RuntimeException("wrong handle");
 
@@ -71,7 +71,7 @@ public class Coleccion {
     this.consenso = consenso;
   }
 
-  public void cambiarConcenso(FiltroConsenso concensoNuevo){
+  public void cambiarConcenso(TipoConsenso concensoNuevo){
     this.consenso = concensoNuevo;
   }
 
@@ -94,7 +94,7 @@ public class Coleccion {
     return this.descripcion;
   }
 
-  public FiltroConsenso getConsenso() {
+  public TipoConsenso getConsenso() {
     return consenso;
   }
 
@@ -122,6 +122,7 @@ public class Coleccion {
   public List<Hecho> obtenerHechos(boolean recorrerCurado, List<String> bloqueados) {
     CacheProxy cache = CacheProxy.getInstance();
 
+
     String cacheKey = this.getId().toString() + (recorrerCurado ? "_curado" : "_crudo");
     System.out.println("recorrerCurado" + cacheKey);
 
@@ -132,18 +133,20 @@ public class Coleccion {
 
 
     RepositorioConsensuados repositorio = RepositorioConsensuados.getInstance();
-
+  System.out.println("Por leer fuentes ");
     List<Hecho> hechosObtenidos = fuente.leerHechos();
+    System.out.println("Filtrando por criterios " + criteriosPertenencia.toString());
+
     List<Hecho> hechosFiltradosPorCat = filtrarPorCriterio(hechosObtenidos, criteriosPertenencia);
 
     List<Hecho> hechosParaCachear;
 
     if (recorrerCurado) {
-      if (this.consenso == null) {
-        System.out.println("Sin consenso " + this.consenso.getNombre());
+      if (this.consenso == null || this.consenso == TipoConsenso.SIN_CONSENSO) {
+        System.out.println("Sin consenso o es null" + this.consenso);
         hechosParaCachear = hechosFiltradosPorCat;
       } else {
-        System.out.println("CURADO " + this.consenso.getNombre());
+        System.out.println("CURADO " + this.consenso);
         hechosParaCachear = repositorio.filtrarHechosExistentes(
             hechosFiltradosPorCat,
             this.consenso
@@ -173,7 +176,7 @@ public class Coleccion {
   public void setFuente(Fuente fuente) {
     this.fuente = fuente;
   }
-  public void setConsenso(FiltroConsenso consenso) {
+  public void setConsenso(TipoConsenso consenso) {
     this.consenso = consenso;
   }
 

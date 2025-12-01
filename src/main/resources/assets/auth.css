@@ -125,18 +125,14 @@ body {
 }
 
 .btn-primary {
-    background-color: var(--color-brand-main);
+    background-color: var( --color-accent);
     color: #ffffff;
     border: 2px solid transparent; /* Reserva espacio para foco */
 }
 
-.btn-primary:hover {
-    background-color: #353185; /* Versión más oscura del magenta */
-    text-decoration: underline;
-}
 
 .btn-primary:focus-visible {
-    background-color: var(--color-brand-main);
+    background-color: var( --color-accent);
     outline: var(--focus-width) solid var(--color-accent);
     outline-offset: 2px;
 }
@@ -180,15 +176,11 @@ body {
 
 .link-accent {
     color: var(--color-accent); /* Enlaces en Bordó para destacar */
-    font-weight: 700;
+    font-weight: 300;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-.link-accent:hover {
-    color: #400000; /* Bordó aún más oscuro al hover */
-    background-color: #ffe6e6;
-}
 
 .link-accent:focus-visible {
     outline: var(--focus-width) solid var(--color-brand-main); /* Foco azul inverso */

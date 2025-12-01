@@ -25,7 +25,10 @@ withTransaction(() ->{
 });
 
   }
-
+  public void detach(Object entidad) {
+    // No hace falta abrir transacción para esto, solo acceder al EM
+    entityManager().detach(entidad);
+  }
   public Fuente findById(Long id) {
     return entityManager()
         .createQuery("from Fuente where id =: id", Fuente.class)
