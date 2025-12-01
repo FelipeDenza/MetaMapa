@@ -2,25 +2,62 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Solicitud de eliminación</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Eliminación - MetaMapa</title>
     <link rel="stylesheet" href="/assets/main.css">
-
+    <link rel="stylesheet" href="/assets/solicitud.css">
 </head>
 <body>
 
 {{>templates/partials/_header}}
 
+<main id="main-content" role="main" aria-labelledby="page-title">
+    <div class="container">
 
-<div class="form-solicitud">
-    <h2>Solicitud de eliminación</h2>
-    <form action="/solicitud_eliminacion" method="POST">
-        <input type="hidden" name="tituloDelHecho" value="{{tituloDelHecho}}">
-        <label for="motivo">Motivo:</label>
-        <textarea id="motivo" name="motivo" rows="4" maxlength="500" placeholder="Máximo 500 caracteres..."></textarea>
-        <button type="submit">Enviar solicitud</button>
-    </form>
-</div>
+        <div class="request-card">
+            <header class="card-header">
+                <h2 id="page-title">Solicitud de eliminación</h2>
+                <p class="subtitle">Envía una justificación a los administradores.</p>
+            </header>
 
+            <div class="context-alert" role="status">
+                <span class="context-icon" aria-hidden="true">ℹ️</span>
+                <div class="context-text">
+                    Estás solicitando eliminar el hecho:
+                    <strong>{{tituloDelHecho}}</strong>
+                </div>
+            </div>
+
+            <form action="/solicitud_eliminacion" method="POST" novalidate>
+                <input type="hidden" name="tituloDelHecho" value="{{tituloDelHecho}}">
+
+                <div class="form-group">
+                    <label for="motivo" class="form-label">Motivo de la solicitud</label>
+                    <textarea id="motivo"
+                              name="motivo"
+                              class="form-control"
+                              rows="5"
+                              maxlength="500"
+                              placeholder="Explica por qué este hecho debe ser eliminado (ej: información falsa, duplicado, ofensivo)..."
+                              required
+                              aria-required="true"
+                              aria-describedby="motivo-help"></textarea>
+
+                    <div class="form-footer-info">
+                        <small id="motivo-help" class="help-text">Máximo 500 caracteres.</small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="javascript:history.back()" class="btn-cancel">Cancelar</a>
+
+                    <button type="submit" class="btn-submit">Enviar solicitud</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</main>
 
 {{>templates/partials/_footer}}
 

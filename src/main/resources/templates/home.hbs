@@ -4,58 +4,99 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/assets/main.css">
-
     <link rel="stylesheet" href="/assets/home.css">
 
-    <title>MetaMapa - Home</title>
+    <title>MetaMapa - Explorar</title>
 </head>
 <body>
 
 {{>templates/partials/_header}}
 
-<main>
-    <div class="search-bar">
-        <form action="/home" method="GET">
-            <input type="text" id="searchNombre" name="likeNombre" placeholder="Buscar hechos..." value="{{ likeNombre }}">
-            <button type="submit">Buscar</button>
-        </form>
-    </div>
+<main id="main-content" role="main">
 
+    <section class="hero-section" aria-labelledby="search-heading">
+        <div class="container">
+            <h1 id="search-heading" class="hero-title">Descubre hechos en MetaMapa</h1>
 
-    <div class="container">
-        <ul class="result-list">
-            {{#each capturas}}
-                {{#if this.titulo}}
-                    <li>
-                        <a href="/hecho/{{this.id}}">
-                            <strong>{{this.titulo}}</strong>
-                        </a>
-                        {{#if this.descripcion}}: {{this.descripcion}}{{/if}}
-                    </li>
-                {{/if}}
-            {{else}}
-                <li>No se encontraron hechos que coincidan con la búsqueda.</li>
-            {{/each}}
-        </ul>
-    </div>
- {{#if estaLogueado}}
-    <div class="container">
-        <h2 class="subtitulo-c">Explorar Colecciones</h2>
-
-        <div class="coleccion-grid">
-            {{#each colecciones}}
-
-                <a href="/admin/colecciones/{{this.id}}/hechos" class="coleccion-card">
-                    <h3 class="subtitulo-c">{{this.titulo}}</h3>
-                    <p class="subtitulo-c">{{this.descripcion}}</p>
-                </a>
-
-            {{else}}
-                <p>No hay colecciones disponibles para mostrar.</p>
-            {{/each}}
+            <form action="/home" method="GET" class="search-form" role="search">
+                <label for="searchNombre" class="visually-hidden">Buscar hechos</label>
+                <div class="search-wrapper">
+                    <input type="text"
+                           id="searchNombre"
+                           name="likeNombre"
+                           class="search-input"
+                           placeholder="¿Qué estás buscando hoy?"
+                           value="{{ likeNombre }}">
+                    <button type="submit" class="btn-search">
+                        Buscar
+                    </button>
+                </div>
+            </form>
         </div>
-    </div>
-  {{/if}}
+    </section>
+
+    <section class="results-section" aria-labelledby="results-heading">
+        <div class="container">
+            <h2 id="results-heading" class="section-title">Resultados de búsqueda</h2>
+
+            <div class="cards-grid">
+                {{#each capturas}}
+                    {{#if this.titulo}}
+                        <article class="card result-card">
+                            <div class="card-body">
+                                <h3 class="card-title">
+                                    <a href="/hecho/{{this.id}}" class="card-link">
+                                        {{this.titulo}}
+                                        <span class="visually-hidden">Ver detalle</span>
+                                    </a>
+                                </h3>
+                                {{#if this.descripcion}}
+                                    <p class="card-text">{{this.descripcion}}</p>
+                                {{/if}}
+                            </div>
+                            <div class="card-footer">
+                                <span class="arrow-indicator" aria-hidden="true">→</span>
+                            </div>
+                        </article>
+                    {{/if}}
+                {{else}}
+                    <div class="empty-state">
+                        <p>No encontramos hechos que coincidan con tu búsqueda.</p>
+                        <a href="/home" class="reset-link">Ver todos los hechos</a>
+                    </div>
+                {{/each}}
+            </div>
+        </div>
+    </section>
+
+    {{#if estaLogueado}}
+        <section class="collections-section">
+            <div class="container">
+                <h2 class="section-title">Tus Colecciones</h2>
+
+                <div class="cards-grid">
+                    {{#each colecciones}}
+                        <article class="card collection-card">
+                            <a href="/admin/colecciones/{{this.id}}/hechos" class="card-block-link">
+                                <div class="card-body">
+                                    <h3 class="card-title">{{this.titulo}}</h3>
+                                    <p class="card-text">{{this.descripcion}}</p>
+                                </div>
+                                <div class="card-footer-accent">
+                                    Explorar Colección
+                                </div>
+                            </a>
+                        </article>
+                    {{else}}
+                        <div class="empty-state">
+                            <p>Aún no tienes colecciones creadas.</p>
+                        </div>
+                    {{/each}}
+                </div>
+            </div>
+        </section>
+    {{/if}}
+
 </main>
 
 {{>templates/partials/_footer}}

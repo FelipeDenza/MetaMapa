@@ -1,114 +1,288 @@
-.container-fuentes{
-    display: flex;
-    width: 100%;
-    justify-content: center;
-
+/* =========================================
+   1. Configuración Local
+   ========================================= */
+:root {
+  --color-bg-page: #FFFBF2;
+  --color-bg-card: #ffffff;
+  --color-brand-main: #4742A2;  /* Azul Magenta */
+  --color-brand-light: #ecebff;
+  --color-accent: #660000;      /* Bordó */
+  --color-text-main: #121212;
+  --color-text-muted: #595959;
+  --color-border: #d1d5db;
+  --radius: 8px;
+  --shadow-card: 0 4px 12px rgba(71, 66, 162, 0.08);
 }
 
-
-.form-container {
-    background-color: #ffffff;
-    padding: 32px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    width: 100%;
-    max-width: 500px;
+body {
+  background-color: var(--color-bg-page);
+  color: var(--color-text-main);
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
-h2 {
-    text-align: center;
-    color: #111;
-    margin-bottom: 16px;
+.container-fuentes {
+  padding: 3rem 0;
+  display: flex;
+  justify-content: center;
 }
 
-hr {
-    border: none;
-    border-top: 1px solid #e0e0e0;
-    margin-bottom: 24px;
+/* =========================================
+   2. Tarjeta del Formulario
+   ========================================= */
+.source-form-card {
+  background-color: var(--color-bg-card);
+  width: 100%;
+  max-width: 650px;
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  /* Tope decorativo Azul Magenta */
+  border-top: 6px solid var(--color-brand-main);
+  box-shadow: var(--shadow-card);
 }
 
-.form-group,
-fieldset.form-group {
-    margin-bottom: 20px;
-    border: none;
+.form-header {
+  text-align: center;
+  margin-bottom: 2rem;
 }
 
-label,
-legend {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 8px;
-    color: #555;
+.form-header h2 {
+  color: var(--color-brand-main);
+  margin: 0 0 0.5rem 0;
+  font-size: 1.8rem;
 }
 
-input[type="text"],
-input[type="file"] {
-    width: 100%;
-    padding: 12px 15px;
-    border: 1px solid #ccc;
-    border-radius: 25px;
-    background-color: #f9f9f9;
-    font-size: 16px;
+.subtitle {
+  color: var(--color-text-muted);
+  margin: 0;
 }
 
-input[type="text"] {
-    background-color: #fff;
+/* =========================================
+   3. Inputs Básicos
+   ========================================= */
+.form-group {
+  margin-bottom: 1.5rem;
 }
 
-input[type="file"] {
-    padding: 10px;
+.form-label {
+  display: block;
+  font-weight: 700;
+  color: var(--color-brand-main);
+  margin-bottom: 0.5rem;
 }
 
-.radio-group div {
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
+.form-control {
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: #fff;
+  color: var(--color-text-main);
 }
 
-.radio-group label {
-    font-weight: 400;
-    margin-bottom: 0;
-    margin-left: 8px;
+.form-control:focus {
+  border-color: var(--color-brand-main);
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
-input[type="radio"] {
-    accent-color: #b100e8;
-    width: 16px;
-    height: 16px;
+/* =========================================
+   4. Selector de Tipo (Radio Cards)
+   ========================================= */
+.source-type-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
 }
 
+.fieldset-legend {
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin-bottom: 1rem;
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+}
 
+.radio-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.radio-card {
+  position: relative;
+}
+
+/* Ocultar radio nativo visualmente pero mantenerlo accesible */
+.radio-input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.radio-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: #fff;
+  transition: all 0.2s;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.radio-label .icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.label-text {
+  font-weight: 700;
+  color: var(--color-text-main);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.label-desc {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* Estado Check */
+.radio-input:checked + .radio-label {
+  border-color: var(--color-brand-main);
+  background-color: var(--color-brand-light);
+}
+
+.radio-input:checked + .radio-label .label-text {
+  color: var(--color-brand-main);
+}
+
+/* Estado Focus (Teclado) */
+.radio-input:focus-visible + .radio-label {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   5. HTMX Loading Spinner
+   ========================================= */
 .htmx-indicator {
-    display: none;
-    margin-left: 10px;
+  display: none; /* Oculto por defecto */
+  margin-top: 1rem;
+  text-align: center;
+  color: var(--color-brand-main);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-
-.htmx-request .htmx-indicator {
-    display: inline; /* O 'block' si preferís */
-}
-.htmx-request.htmx-indicator {
-    display: inline;
-}
-.loading-text {
-    color: #777;
-    font-style: italic;
-    font-size: 14px;
+/* HTMX añade la clase .htmx-request al indicador cuando carga */
+.htmx-request .htmx-indicator,
+.htmx-indicator.htmx-request {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
-.btn-crear {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 25px;
-    background-color: #8b8bf3;
-    color: white;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-brand-light);
+  border-top: 2px solid var(--color-brand-main);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
 }
 
-.btn-crear:hover {
-    background-color: #7a7ae0;
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* =========================================
+   6. Contenedor Dinámico
+   ========================================= */
+.dynamic-fields-wrapper {
+  background-color: #fafafa;
+  border-radius: var(--radius);
+  /* Estilos para cuando se inyecte contenido */
+  padding: 0;
+  margin-bottom: 2rem;
+  transition: all 0.3s;
+}
+
+/* Si el contenedor tiene hijos (se cargó contenido), añade padding */
+.dynamic-fields-wrapper:not(:empty) {
+  padding: 1.5rem;
+  border: 1px solid #eee;
+}
+
+/* =========================================
+   7. Botones de Acción
+   ========================================= */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.btn-create {
+  flex: 2;
+  background-color: var(--color-accent); /* Bordó */
+  color: white;
+  font-weight: 700;
+  padding: 1rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-create:hover {
+  background-color: #4d0000;
+}
+
+.btn-create:focus-visible {
+  outline: 3px solid var(--color-brand-main);
+  outline-offset: 2px;
+}
+
+.btn-cancel {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-text-muted);
+  padding: 0.9rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.btn-cancel:hover {
+  background-color: #f5f5f5;
+  color: var(--color-text-main);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .source-form-card {
+    padding: 1.5rem;
+    margin: 0 1rem;
+  }
+
+  .radio-cards-container {
+    grid-template-columns: 1fr; /* Una columna en móvil */
+  }
 }

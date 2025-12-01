@@ -3,98 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{coleccion.titulo}}</title>
+    <title>{{coleccion.getTitulo}} - Administración</title>
+    <link rel="stylesheet" href="/assets/main.css">
     <link rel="stylesheet" href="/assets/info-colecciones.css">
 </head>
 <body>
-<header>
-    <a href="/admin/panel-control" class="volver">← Volver al panel de control</a>
-</header>
 
-<main class="container">
-    <div class="coleccion-layout">
+{{>templates/partials/_header}}
 
-        <!-- Bloque izquierdo -->
-        <section class="bloque detalles">
-            <h2>Detalles de la colección</h2>
-            <p><strong>Título:</strong> {{coleccion.getTitulo}}</p>
-            <p><strong>ID:</strong> {{coleccion.id}}</p>
-            <p><strong>Handle:</strong> {{coleccion.handle}}</p>
-            <p><strong>Descripción:</strong> {{coleccion.descripcion}}</p>
+<main id="main-content" role="main">
+    <div class="container">
 
-            {{#if criteriosPertenencia}}
-                <p><strong>Criterios de Pertenencia:</strong>
-                    {{#each criteriosPertenencia}}
-                        {{this.getNombre}}{{#unless @last}}, {{/unless}}
-                    {{/each}}
-                </p>
-            {{else}}
-                <p><strong>Criterios de Pertenencia:</strong> No hay criterios</p>
-            {{/if}}
-        </section>
+        <nav class="admin-nav">
+            <a href="/admin/panel-control" class="back-link">← Volver al Panel de Control</a>
+        </nav>
 
-        <!-- Bloque derecho -->
-        <section class="bloque-lateral">
+        <header class="page-header">
+            <h1 id="page-title">Administrar Colección</h1>
+            <span class="badge-id">ID: {{coleccion.id}}</span>
+        </header>
 
-            <!-- Fuente -->
-            <div class="fuente">
-                <div class="titulo-con-boton">
-                    <h3>Fuente</h3>
+        <div class="coleccion-layout">
+
+            <section class="bloque details-card">
+                <h2 class="card-title">Detalles Generales</h2>
+
+                <div class="detail-row">
+                    <strong class="detail-label">Título:</strong>
+                    <span class="detail-value highlight">{{coleccion.getTitulo}}</span>
                 </div>
 
-                {{#if fuente}}
-                    <p class="item-con-boton">
-                        <strong>Nombre:</strong> {{fuente.getNombre}}
-                    </p>
-                {{else}}
-                    <p>No tiene fuente asignada</p>
-                {{/if}}
+                <div class="detail-row">
+                    <strong class="detail-label">Handle (URL):</strong>
+                    <code class="detail-code">{{coleccion.handle}}</code>
+                </div>
 
-                <!-- Selector de fuente -->
-                <div class="selector-fuente">
-                    <form action="/coleccion/{{coleccion.id}}/modificar-fuente" method="POST">
-                        <label for="fuenteSelect"><strong>Elegir fuente nueva:</strong></label>
-                        <select id="fuenteSelect" name="fuente_id" required>
-                            {{#each fuentesDisponibles}}
-                                <option value="{{this.id}}">{{this.getNombre}}</option>
+                <div class="detail-row">
+                    <strong class="detail-label">Descripción:</strong>
+                    <p class="detail-text">{{coleccion.descripcion}}</p>
+                </div>
+
+                <div class="detail-row">
+                    <strong class="detail-label">Criterios de Pertenencia:</strong>
+                    <div class="tags-container">
+                        {{#if criteriosPertenencia}}
+                            {{#each criteriosPertenencia}}
+                                <span class="tag">{{this.getNombre}}</span>
                             {{/each}}
-                        </select>
-                        <button type="submit" class="btn-seleccionar">Cambiar</button>
+                        {{else}}
+                            <span class="empty-tag">Sin criterios asignados</span>
+                        {{/if}}
+                    </div>
+                </div>
+            </section>
+
+            <aside class="bloque-lateral">
+
+                <div class="settings-card">
+                    <div class="settings-header main-header-card">
+                        <h3>Configuración del Sistema</h3>
+                        <span class="icon" aria-hidden="true">⚙️</span>
+                    </div>
+
+                    <form action="/coleccion/{{coleccion.id}}/actualizar_configuracion" method="POST" class="unified-form">
+
+                        <div class="form-section">
+                            <div class="section-label">
+                                <span class="icon-small">📡</span> Fuente de Datos
+                            </div>
+
+                            <div class="status-row">
+                                <small>Actual:</small>
+                                {{#if fuente}}
+                                    <strong class="status-active">{{fuente.getNombre}}</strong>
+                                {{else}}
+                                    <strong class="status-inactive">No asignada</strong>
+                                {{/if}}
+                            </div>
+
+                            <label for="fuenteSelect" class="input-label">Cambiar por:</label>
+                            <select id="fuenteSelect" name="fuente_id" class="form-select full-width">
+                                <option value="" selected>Mantener actual...</option>
+                                {{#each fuentesDisponibles}}
+                                    <option value="{{this.id}}">{{this.getNombre}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+
+                        <hr class="form-divider">
+
+                        <div class="form-section">
+                            <div class="section-label">
+                                <span class="icon-small">⚖️</span> Algoritmo de Consenso
+                            </div>
+
+                            <div class="status-row">
+                                <small>Actual:</small>
+                                {{#if consenso}}
+                                    <strong class="status-active">{{consenso.getNombre}}</strong>
+                                {{else}}
+                                    <strong class="status-inactive">No definido</strong>
+                                {{/if}}
+                            </div>
+
+                            <label for="consensoSelect" class="input-label">Cambiar por:</label>
+                            <select id="consensoSelect" name="consenso" class="form-select full-width">
+                                <option value="" selected>Mantener actual...</option>
+                                {{#each consensosDisponibles}}
+                                    <option value="{{this}}">{{this}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+
+                        <div class="form-footer">
+                            <button type="submit" class="btn-action btn-large">Guardar Cambios</button>
+                        </div>
+
                     </form>
                 </div>
-            </div>
 
-            <!-- Consenso -->
-            <div class="consenso">
-                <div class="titulo-con-boton">
-                    <h3>Consenso</h3>
-                </div>
+            </aside>
 
-                {{#if consenso}}
-                    <p class="item-con-boton">
-                        <strong>Nombre:</strong> {{consenso.getNombre}}
-                    </p>
-                {{else}}
-                    <p>No tiene consenso</p>
-                {{/if}}
-
-                <!-- Selector de consenso -->
-                <form action="/coleccion/{{coleccion.id}}/modificar-consenso" method="POST">
-                    <label for="consensoSelect"><strong>Elegir consenso nuevo:</strong></label>
-                    <select id="consensoSelect" name="consenso" required>
-                        {{#each consensosDisponibles}}
-                            <option value="{{this}}">{{this}}</option>
-                        {{/each}}
-                    </select>
-                    <button type="submit" class="btn-seleccionar">Cambiar</button>
-                </form>
-
-            </div>
-
-        </section>
-
+        </div>
     </div>
 </main>
+
+{{>templates/partials/_footer}}
 
 </body>
 </html>

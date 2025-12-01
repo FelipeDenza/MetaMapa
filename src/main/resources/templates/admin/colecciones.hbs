@@ -3,69 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MetaMapa - Colecciones</title>
+    <title>Gestión de Colecciones - MetaMapa</title>
     <link rel="stylesheet" href="/assets/main.css">
     <link rel="stylesheet" href="/assets/colecciones.css">
-
 </head>
 <body>
 
-     {{>templates/partials/_header}}
+{{>templates/partials/_header}}
 
-    <main class="container-colecciones">
+<main id="main-content" role="main">
+    <div class="container">
 
-        <section class="collections-section">
-            <div class="section-header">
-                <h2>Colecciones</h2>
-                <a href="/admin/colecciones/crear">
-                <button class="btn btn-primary">Nueva Coleccion</button>
-                </a>
-            </div>
+        <div class="layout-wrapper">
 
-            <div class="collections-grid">
-                {{#each colecciones}}
-                    <article class="collection-card">
-                        <h3>{{this.titulo}}</h3>
-                        <p>{{this.descripcion}}</p>
-                        <p>{{this.fuente}}</p>
-                       <ul>
-                               {{#each this.criteriosPertenencia}}
-                                   <li>{{this}}</li>
-                               {{/each}}
-                           </ul>
-                       <a href="/admin/colecciones/{{this.id}}/hechos">
-                           <button>  detalles </button>
-                          </a>
-                    </article>
-                {{/each}}
+            <section class="main-column">
+                <header class="section-header">
+                    <h2>Colecciones Activas</h2>
+                    <a href="/admin/colecciones/crear" class="btn btn-primary">
+                        + Nueva Colección
+                    </a>
+                </header>
 
-                {{#unless colecciones}}
-                    <p class="empty-message">No hay colecciones para mostrar.</p>
-                {{/unless}}
-            </div>
-        </section>
+                <div class="collections-grid">
+                    {{#each colecciones}}
+                        <article class="collection-card">
+                            <div class="card-header">
+                                <h3>{{this.titulo}}</h3>
+                                <span class="badge-source">{{this.fuente}}</span>
+                            </div>
 
-        <aside class="sidebar-fuentes">
-            <h3>Fuentes disponibles</h3>
-                <a href="/admin/crearFuente">
-            <button class="btn btn-primary btn-full-width">Nueva fuente</button>
-              </a>
-            <hr class="sidebar-divider">
+                            <div class="card-body">
+                                <p class="description">{{this.descripcion}}</p>
 
-            <ul class="fuentes-list">
-                {{#each fuentes}}
-                    <li class="fuente-item">{{this.nombre}}</li>
-                {{/each}}
+                                <div class="criteria-section">
+                                    <h4>Criterios:</h4>
+                                    <ul class="criteria-list">
+                                        {{#each this.criteriosPertenencia}}
+                                            <li>{{this}}</li>
+                                        {{/each}}
+                                    </ul>
+                                </div>
+                            </div>
 
-                {{#unless fuentes}}
-                    <p class="empty-message-sidebar">No hay fuentes disponibles.</p>
-                {{/unless}}
-            </ul>
-        </aside>
+                            <div class="card-footer">
+                                <a href="/admin/colecciones/{{this.id}}/hechos" class="btn btn-action btn-full">
+                                    Ver Detalles
+                                </a>
+                            </div>
+                        </article>
+                    {{else}}
+                        <div class="empty-state">
+                            <p>No hay colecciones creadas todavía.</p>
+                        </div>
+                    {{/each}}
+                </div>
+            </section>
 
+            <aside class="sidebar-column">
+                <div class="sidebar-card">
+                    <header class="sidebar-header">
+                        <h3>Fuentes de Datos</h3>
+                    </header>
 
-    </main>
-    {{>templates/partials/_footer}}
+                    <div class="sidebar-actions">
+                        <a href="/admin/crearFuente" class="btn btn-secondary btn-full">
+                            Registrar Nueva Fuente
+                        </a>
+                    </div>
+
+                    <ul class="fuentes-list">
+                        {{#each fuentes}}
+                            <li class="fuente-item">
+                                <span class="icon" aria-hidden="true">📡</span>
+                                {{this.nombre}}
+                            </li>
+                        {{else}}
+                            <li class="empty-message-sidebar">No hay fuentes registradas.</li>
+                        {{/each}}
+                    </ul>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+</main>
+
+{{>templates/partials/_footer}}
 
 </body>
 </html>

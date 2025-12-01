@@ -1,12 +1,13 @@
 <div class="form-group">
     <label for="archivo">Subir archivo (.csv)</label>
-    <input type="file" id="archivo" name="archivo" accept=".csv" required>
+    <input type="file" id="archivo" name="archivo" accept=".csv" required aria-required="true" aria-describedby="archivo-estatica-help">
+    <span id="archivo-estatica-help" class="sr-only">Seleccione un archivo CSV con el formato correspondiente. Máximo recomendado 10MB.</span>
 </div>
 
 
 <div class="form-group">
     <label for="tipoMapeo">Formato de CSV</label>
-    <select id="tipoMapeo" name="tipoMapeo" required>
+    <select id="tipoMapeo" name="tipoMapeo" required aria-required="true" aria-describedby="tipoMapeo-help">
         <option value="" disabled selected>Seleccionar un formato...</option>
 
         <option value="DESASTRES_NATURALES">Desastres Naturales</option>
@@ -14,4 +15,5 @@
         <option value="VICTIMAS_ESTADO">Víctimas de Estado</option>
         <option value="STANDARD">Standard</option>
     </select>
+    <span id="tipoMapeo-help" class="sr-only">Seleccione el tipo de mapeo que corresponde con las columnas de su CSV.</span>
 </div>

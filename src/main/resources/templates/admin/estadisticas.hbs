@@ -2,41 +2,70 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Panel de Estadísticas</title>
-    <link rel="stylesheet" href="/assets/estadisticas.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Estadísticas - MetaMapa</title>
     <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/estadisticas.css">
 </head>
 <body>
 
 {{>templates/partials/_header}}
 
-<main class="container">
-    <h1>Resumen de estadísticas</h1>
+<main id="main-content" role="main" aria-labelledby="dashboard-title">
+    <div class="container dashboard-container">
 
-    <section>
-        <h2>Categoría con más hechos</h2>
-        <p>{{statCategoria}}</p>
-    </section>
+        <header class="dashboard-header">
+            <h1 id="dashboard-title">Panel de Métricas</h1>
+            <p class="subtitle">Visión general del comportamiento de los hechos reportados.</p>
+        </header>
 
-    <section>
-        <h2>Provincia con más hechos</h2>
-        <p>{{statProvincia}}</p>
-    </section>
+        <div class="stats-grid">
 
-    <section>
-        <h2>Provincia con más hechos (por categoría)</h2>
-        <p>{{statProvCategoria}}</p>
-    </section>
+            <article class="stat-card">
+                <div class="card-icon" aria-hidden="true">🏷️</div>
+                <div class="card-data">
+                    <h2 class="stat-label">Categoría Más Activa</h2>
+                    <p class="stat-value">{{statCategoria}}</p>
+                </div>
+            </article>
 
-    <section>
-        <h2>Hora con más hechos (por categoría)</h2>
-        <p>{{statHoraCategoria}}</p>
-    </section>
+            <article class="stat-card">
+                <div class="card-icon" aria-hidden="true">📍</div>
+                <div class="card-data">
+                    <h2 class="stat-label">Provincia Top (Global)</h2>
+                    <p class="stat-value">{{statProvincia}}</p>
+                </div>
+            </article>
 
-    <section>
-        <h2>Cantidad de solicitudes de eliminación marcadas como spam</h2>
-        <p>{{cantidadSolicitudesSpam}}</p>
-    </section>
+            <article class="stat-card">
+                <div class="card-icon" aria-hidden="true">🗺️</div>
+                <div class="card-data">
+                    <h2 class="stat-label">Provincia Top (Por Categoría)</h2>
+                    <p class="stat-value text-medium">{{statProvCategoria}}</p>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="card-icon" aria-hidden="true">⏰</div>
+                <div class="card-data">
+                    <h2 class="stat-label">Pico Horario (Por Categoría)</h2>
+                    <p class="stat-value text-medium">{{statHoraCategoria}}</p>
+                </div>
+            </article>
+
+            <article class="stat-card card-alert">
+                <div class="card-icon" aria-hidden="true">🛡️</div>
+                <div class="card-data">
+                    <h2 class="stat-label">Solicitudes Spam</h2>
+                    <p class="stat-value">{{cantidadSolicitudesSpam}}</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</main>
+
+{{>templates/partials/_footer}}
 
 </body>
 </html>

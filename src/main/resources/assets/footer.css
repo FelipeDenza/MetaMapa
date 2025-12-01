@@ -1,0 +1,14 @@
+/* File: src/main/resources/assets/footer.css */
+/* Footer simple y legible */
+.footer {
+  background: #0f172a;
+  color: #e6eef8;
+  padding: 1rem 0;
+  font-size: 0.9375rem;
+}
+.footer a { color: #cfe6ff; text-decoration: underline; }
+.footer .legal { color: #9aa6b2; font-size: 0.8125rem; }
+
+/* Layout */
+.footer .row { align-items: start; gap: 1rem; }
+

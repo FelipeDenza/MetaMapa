@@ -5,6 +5,7 @@
   import consenso.consensos.TipoConsenso;
   import dominio.Informacion.Coleccion;
   import dominio.Informacion.Fuente;
+  import dominio.Rol;
   import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
   import io.javalin.http.Context;
   import io.javalin.rendering.template.TemplateUtil;
@@ -23,12 +24,16 @@
     RepositorioConsensuados repoConsenso= RepositorioConsensuados.getInstance();
 
     public void mostrarPanel(Context ctx) {
+      Map<String, Object> model = new HashMap<>();
+      Rol userRol = ctx.sessionAttribute("user_rol");
       List<Coleccion> colecciones = repoColeccion.buscarTodas();
 
+      model.put("esAdmin", userRol == Rol.ADMIN);
+      model.put("estaLogueado", userRol != null);
+      model.put("colecciones", colecciones);
 
-      ctx.render("admin/panel-control.hbs",
-          TemplateUtil.model("colecciones", colecciones)
-      );
+
+      ctx.render("admin/panel-control.hbs",model);
     }
 
     public void mostrarColeccion(Context ctx) {
@@ -46,6 +51,10 @@
 
 
       Map<String, Object> model = new HashMap<>();
+      Rol userRol = ctx.sessionAttribute("user_rol");
+
+      model.put("esAdmin", userRol == Rol.ADMIN);
+      model.put("estaLogueado", userRol != null);
       model.put("coleccion", coleccion);
       model.put("fuente", coleccion.getFuente());
       model.put("fuentesDisponibles", fuentesDisponibles);

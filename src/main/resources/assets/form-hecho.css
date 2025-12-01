@@ -1,125 +1,239 @@
+/* =========================================
+   1. Configuración Local (Paleta)
+   ========================================= */
+:root {
+    /* Mismas variables que main.css para consistencia */
+    --color-bg-page: #FFFBF2;
+    --color-bg-card: #ffffff;
+    --color-brand-main: #4742A2;  /* Azul Magenta */
+    --color-brand-light: #e6e5f5; /* Fondo suave para inputs/radios */
+    --color-accent: #660000;      /* Bordó */
+    --color-text-main: #121212;
+    --color-text-muted: #595959;
+    --border-color: #d1d5db;
+    --radius: 8px;
+}
 
-/* 2. La tarjeta principal del formulario */
-.container.form-hecho {
-    max-width: 650px; /* Un poco más ancho para este form */
-    margin: 2rem auto;
-    background: #ffffff;
+/* =========================================
+   2. Layout de la Tarjeta del Formulario
+   ========================================= */
+main {
+    padding: 2rem 0;
+}
+
+.create-card {
+    background-color: var(--color-bg-card);
+    max-width: 700px; /* Un poco más ancho que el login para acomodar columnas */
+    margin: 0 auto;
+    padding: 2.5rem;
     border-radius: 12px;
-    padding: 2rem 2.5rem;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 12px rgba(71, 66, 162, 0.08); /* Sombra magenta muy suave */
+    border-top: 6px solid var(--color-brand-main); /* Tope de marca */
 }
 
-h2 {
-    font-weight: 700;
-    font-size: 1.75rem;
-    text-align: center;
-    margin-top: 0;
+.card-header {
     margin-bottom: 2rem;
-    color: #111827;
+    text-align: center;
 }
 
-/* 3. Contenedor de cada grupo (label + input) */
+.card-header h2 {
+    color: var(--color-brand-main);
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+/* =========================================
+   3. Inputs y Grupos
+   ========================================= */
 .form-group {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
 }
 
-/* 4. Estilo de las etiquetas */
-.form-group label,
-fieldset.form-group legend {
+.form-label {
     display: block;
     margin-bottom: 0.5rem;
-    font-size: 0.875rem; /* 14px */
-    font-weight: 500;
-    color: #4b5563;
+    font-weight: 700;
+    color: var(--color-brand-main);
+    font-size: 0.95rem;
 }
 
-/* 5. Estilo general de todos los campos */
-.form-group input[type="text"],
-.form-group input[type="number"],
-.form-group input[type="datetime-local"],
-.form-group input[type="file"],
-.form-group textarea {
+.form-control {
     width: 100%;
-    padding: 0.75rem;
-    box-sizing: border-box; /* Fundamental para que el padding no rompa el 100% */
-    border: 1px solid #d1d5db; /* Borde gris claro */
-    border-radius: 8px;
+    padding: 0.8rem;
     font-size: 1rem;
-    font-family: 'Inter', sans-serif; /* Heredar la fuente */
-    transition: border-color 0.2s, box-shadow 0.2s;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: #fff;
+    color: var(--color-text-main);
+    box-sizing: border-box;
+    transition: all 0.2s;
 }
 
-/* 6. Foco (cuando se hace clic) */
-.form-group input:focus,
-.form-group textarea:focus {
-    border-color: #4f46e5; /* Borde violeta */
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-    outline: none;
+.form-control:focus {
+    border-color: var(--color-brand-main);
+    outline: 3px solid var(--color-accent); /* Foco Bordó visible */
+    outline-offset: 2px;
 }
 
-/* 7. Estilo para el input de archivo */
-.form-group input[type="file"] {
-    padding: 0.6rem 0.75rem;
-    background: #f9fafb; /* Fondo apenas gris */
+.form-control::placeholder {
+    color: #999;
 }
 
-/* 8. Fila para Lat/Lon (2 columnas) */
+/* Grilla para filas de 2 columnas (Lat/Long, Fecha/Cat) */
 .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* Dos columnas de igual tamaño */
-    gap: 1rem; /* Espacio entre ellas */
-}
-
-/* 9. Grupo de botones Radio */
-fieldset.form-group {
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    padding: 1rem 1.5rem;
-}
-
-fieldset.form-group legend {
-    padding: 0 0.5rem; /* Espacio para que "flote" sobre el borde */
-    margin-bottom: 0.75rem;
-}
-
-.radio-group {
     display: flex;
+    gap: 1.5rem;
+}
+
+.half-width {
+    flex: 1; /* Ocupan el mismo ancho */
+}
+
+/* Input de Archivo */
+.form-control-file {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    background: var(--color-brand-light);
+    border-radius: var(--radius);
+    color: var(--color-brand-main);
+    cursor: pointer;
+}
+.form-control-file:focus {
+    outline: 3px solid var(--color-accent);
+}
+
+.help-text {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+/* =========================================
+   4. Radio Buttons Estilizados (Cards)
+   ========================================= */
+.radio-section fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.radio-options-container {
+    display: flex;
+    gap: 1rem;
+}
+
+.radio-option {
+    flex: 1;
+    position: relative;
+}
+
+/* Ocultar el radio nativo visualmente pero mantenerlo accesible */
+.radio-option input[type="radio"] {
+    opacity: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* El estilo visual se aplica al label */
+.radio-label {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    margin-bottom: 0.5rem;
+    justify-content: center;
+    padding: 1rem;
+    background-color: #fff;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s;
+    height: 100%;
+    box-sizing: border-box;
 }
 
-.radio-group input[type="radio"] {
-    width: auto; /* Anula el 100% */
-    margin-right: 0.5rem;
-    accent-color: #4f46e5; /* Pinta el círculo del radio de violeta */
+.radio-title {
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin-bottom: 0.25rem;
 }
 
-.radio-group label {
-    margin-bottom: 0; /* Anula el margen de las etiquetas generales */
-    font-weight: 400; /* Menos negrita */
+.radio-desc {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
 }
 
-/* 10. Botón de envío */
+/* Estado: Marcado (Checked) */
+.radio-option input[type="radio"]:checked + .radio-label {
+    border-color: var(--color-brand-main);
+    background-color: var(--color-brand-light);
+}
+
+.radio-option input[type="radio"]:checked + .radio-label .radio-title {
+    color: var(--color-brand-main);
+}
+
+/* Estado: Foco (Accesibilidad por teclado) */
+.radio-option input[type="radio"]:focus-visible + .radio-label {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   5. Botón de Envío
+   ========================================= */
 .form-actions {
     margin-top: 2rem;
-    text-align: center;
 }
 
-.form-actions button {
+.btn-submit {
     width: 100%;
-    padding: 0.85rem 1rem;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    background-color: var(--color-brand-main); /* Azul Magenta */
     border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #ffffff;
-    background-image: linear-gradient(to right, #4f46e5 0%, #6366f1 100%);
+    border-radius: var(--radius);
     cursor: pointer;
-    transition: all 0.2s ease-in-out;
+    transition: background 0.2s;
 }
 
-.form-actions button:hover {
-    opacity: 0.9;
-    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
-    transform: translateY(-2px);
+.btn-submit:hover {
+    background-color: #353185; /* Un poco más oscuro */
+    text-decoration: underline;
+}
+
+.btn-submit:focus-visible {
+    outline: 3px solid var(--color-accent); /* Borde de foco Bordó */
+    outline-offset: 3px;
+}
+
+/* =========================================
+   6. Responsividad Móvil
+   ========================================= */
+@media (max-width: 600px) {
+    .create-card {
+        padding: 1.5rem;
+        margin: 0 1rem;
+    }
+
+    /* Colapsar filas a una sola columna */
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .radio-options-container {
+        flex-direction: column;
+    }
 }

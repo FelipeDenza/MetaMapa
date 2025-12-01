@@ -5,37 +5,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/assets/main.css">
     <link rel="stylesheet" href="/assets/auth.css">
-
-    <title>login</title>
+    <title>Iniciar Sesión - MetaMapa</title>
 </head>
 <body hx-boost="true">
 
+{{>templates/partials/_header}}
 
-         {{>templates/partials/_header}}
-<div class="container">
-    <h2>Iniciar sesión</h2>
-  <form action="/login" method="POST">
-        <div class="form-group">
-          <label for="nombre">Nombre</label>
-          <input type="text" id="nombre" name="nombre" required>
+<main class="main-content">
+    <div class="container">
+
+        <div class="auth-card">
+
+            <h2>Iniciar sesión</h2>
+
+            {{#if error}}
+                <div class="alert alert-error" role="alert" aria-live="assertive">
+                    <div class="alert-content">
+                        <span class="visually-hidden">Error: </span>
+                        {{error}}
+                    </div>
+                </div>
+            {{/if}}
+
+            <form action="/login" method="POST" novalidate>
+                <div class="form-group">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text"
+                           id="nombre"
+                           name="nombre"
+                           class="form-control"
+                           required
+                           aria-required="true"
+                           {{#if error}}aria-invalid="true"{{/if}}>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           class="form-control"
+                           required
+                           aria-required="true"
+                           {{#if error}}aria-invalid="true"{{/if}}>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Ingresar</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>¿No tienes cuenta?</p>
+                <a href="/register" class="link-accent">Regístrate aquí</a>
+            </div>
+
         </div>
-        <div class="form-group">
-          <label for="password">Contraseña</label>
-          <input type="password" id="password" name="password" required>
-        </div>
-        <button type="submit" class="btn">Ingresar</button>
-      </form>
-
-      <div class="link">
-        <a href="/register">¿No tienes cuenta? Regístrate</a>
-      </div>
-    {{#if error}}
-      <div class="error">
-       {{error}}
-      </div>
-    {{/if}}
-  </div>
-
+    </div>
+</main>
 
 </body>
 </html>

@@ -1,127 +1,263 @@
+/* =========================================
+   1. Configuración Base y Paleta Nueva
+   ========================================= */
+:root {
+  /* 60% Neutros */
+  --bg-page: #FFFBF2; /* Blanco Floral */
+  --bg-card: #ffffff;
+  --text-main: #121212;
+  --text-muted: #595959;
+
+  /* 30% Principal (Marca) */
+  --color-brand-main: #4742A2; /* Azul Magenta */
+  --color-brand-dark: #353185;
+
+  /* 10% Acento (Interacción) */
+  --color-accent: #660000; /* Bordó */
+  --color-accent-light: #f9e6e6; /* Fondo suave para acentos */
+
+  /* Bordes */
+  --border-subtle: #dcdcdc;
+  --border-strong: #4742A2; /* Usamos el color principal para bordes de input */
+
+  /* Sombras */
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --shadow-card: 0 4px 6px rgba(71, 66, 162, 0.1); /* Sombra azulada sutil */
+  --shadow-hover: 0 10px 15px rgba(71, 66, 162, 0.15);
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+}
 
 .container {
-    width: 90%;
-    max-width: 1200px; /* Ancho máximo para grid y listas */
-    margin: 2.5rem auto; /* Más espacio entre secciones */
-    padding: 0 15px;
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
-.search-bar {
-    display: flex;
-    justify-content: center;
-    padding: 2rem 1rem;
-    border-bottom: 1px solid #333;
-}
-.search-bar form {
-    display: flex;
-    width: 100%;
-    max-width: 600px;
-}
-.search-bar input[type="text"] {
-    flex-grow: 1;
-    padding: 12px 15px;
-    font-size: 1rem;
-    border: 1px solid #333;
-    border-radius: 6px 0 0 6px;
-    color: #e0e0e0;
-    outline: none;
-}
-.search-bar input[type="text"]:focus {
-    border-color: #4dabf7;
-    box-shadow: 0 0 0 2px rgba(77, 171, 247, 0.3);
-}
-.search-bar button {
-    padding: 12px 20px;
-    font-size: 1rem;
-    font-weight: bold;
-    border: 1px solid #4dabf7;
-    border-left: 0;
-    border-radius: 0 6px 6px 0;
-    background-color: #4dabf7;
-    cursor: pointer;
-    transition: background-color 0.2s;
+/* =========================================
+   2. Sección Hero (Búsqueda)
+   ========================================= */
+.hero-section {
+  background-color: var(--bg-card); /* Tarjeta blanca sobre fondo floral */
+  padding: 3rem 0;
+  border-bottom: 2px solid #eaeaea;
+  margin-bottom: 2rem;
 }
 
-/* --- Caja del Mapa (Placeholder) --- */
-.caja-mapa {
-    width: 90%;
-    max-width: 1200px; /* Mismo ancho que container */
-    height: 350px;
-    margin: 2.5rem auto 0 auto;
-    background-color: #1e1e1e;
-    border: 1px dashed #444;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #777;
-    font-style: italic;
-}
-.caja-mapa::after {
-    content: "(Espacio reservado para el mapa)";
+.hero-title {
+  font-size: 2rem;
+  color: var(--color-brand-main); /* Título Azul Magenta */
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 800;
 }
 
-/* --- Títulos de Sección (h1, h2) --- */
-.container h1,
-.container h2 {
-    color: #3685c4;
-    border-bottom: 2px solid #333;
-    padding-bottom: 10px;
-    margin-bottom: 1.5rem;
+.search-wrapper {
+  display: flex;
+  gap: 10px;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
-/* --- Lista de Resultados (Hechos) --- */
-.result-list {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-}
-.result-list li {
-    padding: 15px 10px;
-    border-bottom: 1px solid #2a2a2a;
-    transition: background-color 0.2s;
-}
-.result-list li:last-child {
-    border-bottom: none;
-}
-.result-list li:hover {
-    background-color: #1e1e1e;
-}
-.result-list li strong {
-    font-size: 1.1rem;
-    color: #4dabf7;
+.search-input {
+  flex-grow: 1;
+  padding: 1rem;
+  border: 2px solid var(--border-strong); /* Borde Azul Magenta */
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  color: var(--color-brand-main);
+  background-color: #fff;
 }
 
-/* --- Grid de Colecciones (NUEVO) --- */
-.coleccion-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 25px; /* Espacio entre tarjetas */
+.search-input::placeholder {
+  color: #888;
 }
 
-/* --- Tarjetas de Colección (NUEVO) --- */
-.coleccion-card {
-    display: block;
-    border: 1px solid #333;
-    border-radius: 8px;
-    padding: 20px;
-    text-decoration: none;
-    color: #c5c5c5;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+.search-input:focus {
+  outline: 3px solid var(--color-accent); /* Foco BORDÓ */
+  outline-offset: 2px;
 }
 
-.coleccion-card h3 {
-    margin-top: 0;
-    margin-bottom: 10px;
-    color: #3685c4;
-    font-size: 1.4rem;
-}
-.coleccion-card p {
-    font-size: 0.95rem;
-    line-height: 1.5;
+.btn-search {
+  background-color: var(--color-brand-main); /* Botón Azul Magenta */
+  color: white;
+  border: none;
+  padding: 0 2rem;
+  border-radius: var(--radius-md);
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
-.subtitulo-c{
-    color: #3685c4;
+.btn-search:hover {
+  background-color: var(--color-brand-dark);
+}
+
+.btn-search:focus-visible {
+  outline: 3px solid var(--color-accent); /* Foco BORDÓ para máximo contraste */
+  outline-offset: 2px;
+}
+
+/* =========================================
+   3. Grid y Tarjetas
+   ========================================= */
+.section-title {
+  font-size: 1.5rem;
+  color: var(--color-brand-main);
+  margin-bottom: 1.5rem;
+  /* Línea decorativa lateral en BORDÓ (Acento) */
+  border-left: 6px solid var(--color-accent);
+  padding-left: 1rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-brand-main); /* Al hover, el borde se vuelve azul */
+}
+
+.card:focus-within {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-title {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  color: var(--color-brand-main); /* Azul Magenta */
+}
+
+.card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-link::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+}
+
+.card-text {
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* =========================================
+   4. Detalles Específicos
+   ========================================= */
+
+/* Footer de la tarjeta de Resultados */
+.result-card .card-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #f0f0f0;
+  text-align: right;
+  background-color: #fafafa;
+}
+
+.arrow-indicator {
+  font-weight: bold;
+  color: var(--color-accent); /* La flecha es Bordó */
+  font-size: 1.4rem;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+
+.result-card:hover .arrow-indicator {
+  transform: translateX(5px);
+}
+
+/* Tarjeta de Colecciones */
+.collection-card {
+  /* Tope decorativo azul */
+  border-top: 5px solid var(--color-brand-main);
+}
+
+.card-block-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-footer-accent {
+  margin-top: auto;
+  background-color: var(--color-accent-light); /* Fondo rosado/bordó muy suave */
+  color: var(--color-accent); /* Texto Bordó */
+  padding: 1rem;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-top: 1px solid rgba(102, 0, 0, 0.1);
+}
+
+.card:hover .card-footer-accent {
+  background-color: var(--color-accent); /* Al hover, se vuelve sólido */
+  color: white; /* Texto blanco */
+  transition: background 0.3s, color 0.3s;
+}
+
+/* =========================================
+   5. Estados Vacíos
+   ========================================= */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+  background-color: var(--bg-card);
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+}
+
+.reset-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--color-brand-main);
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.reset-link:hover {
+  color: var(--color-accent);
 }

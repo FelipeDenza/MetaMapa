@@ -2,76 +2,102 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>hecho_nuevo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Nuevo Hecho - MetaMapa</title>
     <link rel="stylesheet" href="/assets/main.css">
     <link rel="stylesheet" href="/assets/form-hecho.css">
 </head>
 <body>
-       {{>templates/partials/_header}}
 
-<div class="container form-hecho">
-        <h2>Crear Hecho Dinámico</h2>
+{{>templates/partials/_header}}
 
-        <form action="/hecho_nuevo" method="POST" enctype="multipart/form-data">
+<main id="main-content" role="main" aria-labelledby="page-title">
+    <div class="container">
 
-            <div class="form-group">
-                <label for="titulo">Título del Hecho:</label>
-                <input type="text" id="titulo" name="titulo" placeholder="Ej: Semáforo roto" required>
-            </div>
+        <div class="create-card">
+            <header class="card-header">
+                <h2 id="page-title">Registrar un suceso</h2>
+                <p class="subtitle">Completa la información para agregar un punto al mapa.</p>
+            </header>
 
-            <div class="form-group">
-                <label for="descripcion">Descripción:</label>
-                <textarea id="descripcion" name="descripcion" rows="4" placeholder="Describe lo que sucedió..." required></textarea>
-            </div>
-            <div class="form-group">
-                <label for="Provincia">Provincia:</label>
-                <input id="provincia" name="provincia" rows="4" placeholder="Provincia..." required></input>
-            </div>
-            <div class="form-row">
+            <form action="/hecho_nuevo" method="POST" enctype="multipart/form-data" novalidate>
+
                 <div class="form-group">
-                    <label for="latitud">Latitud:</label>
-                    <input type="number" id="latitud" name="latitud" step="any" placeholder="Ej: -34.6037" required>
+                    <label for="titulo" class="form-label">Título del Hecho</label>
+                    <input type="text" id="titulo" name="titulo" class="form-control" placeholder="Ej: Semáforo roto en Av. Corrientes" required aria-required="true">
                 </div>
+
                 <div class="form-group">
-                    <label for="longitud">Longitud:</label>
-                    <input type="number" id="longitud" name="longitud" step="any" placeholder="Ej: -58.3816" required>
+                    <label for="descripcion" class="form-label">Descripción Detallada</label>
+                    <textarea id="descripcion" name="descripcion" class="form-control" rows="4" placeholder="Describe qué sucedió, hora aproximada, detalles visuales..." required aria-required="true"></textarea>
                 </div>
-            </div>
-   <div class="form-row">
-            <div class="form-group">
-                <label for="fechaDelSuceso">Fecha del suceso:</label>
-                <input type="datetime-local" id="fechaDelSuceso" name="fechaDelSuceso" required>
-            </div>
 
-            <div class="form-group">
-                <label for="categoria">Categoría:</label>
-                <input type="text" id="categoria" name="categoria" placeholder="Ej: Tránsito, Vandalismo..." required>
-            </div>
- </div>
-
-            <div class="form-group">
-                <label for="archivo">Archivo (foto, video, audio):</label>
-                <input type="file" id="archivo" name="archivo" accept="image/*,video/*,audio/*">
-            </div>
-
-            <fieldset class="form-group">
-                <legend>Publicar como:</legend>
-                <div class="radio-group">
-                    <input type="radio" id="anonimo_si" name="esAnonimo" value="true">
-                    <label for="anonimo_si">Anónimo</label>
+                <div class="form-group">
+                    <label for="provincia" class="form-label">Provincia</label>
+                    <input type="text" id="provincia" name="provincia" class="form-control" placeholder="Ej: Buenos Aires" required aria-required="true">
                 </div>
-                <div class="radio-group">
-                    <input type="radio" id="anonimo_no" name="esAnonimo" value="false" checked>
-                    <label for="anonimo_no">Usuario (Mi nombre)</label>
+
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="latitud" class="form-label">Latitud</label>
+                        <input type="number" id="latitud" name="latitud" class="form-control" step="any" placeholder="-34.6037" required aria-required="true">
+                    </div>
+                    <div class="form-group half-width">
+                        <label for="longitud" class="form-label">Longitud</label>
+                        <input type="number" id="longitud" name="longitud" class="form-control" step="any" placeholder="-58.3816" required aria-required="true">
+                    </div>
                 </div>
-            </fieldset>
 
-            <div class="form-actions">
-                <button type="submit">Crear Hecho</button>
-            </div>
+                <div class="form-row">
+                    <div class="form-group half-width">
+                        <label for="fechaDelSuceso" class="form-label">Fecha del suceso</label>
+                        <input type="datetime-local" id="fechaDelSuceso" name="fechaDelSuceso" class="form-control" required aria-required="true">
+                    </div>
 
-        </form>
+                    <div class="form-group half-width">
+                        <label for="categoria" class="form-label">Categoría</label>
+                        <input type="text" id="categoria" name="categoria" class="form-control" placeholder="Ej: Seguridad, Infraestructura..." required aria-required="true">
+                    </div>
+                </div>
+
+                <div class="form-group file-group">
+                    <label for="archivo" class="form-label">Evidencia (Foto/Video/Audio)</label>
+                    <input type="file" id="archivo" name="archivo" class="form-control-file" accept="image/*,video/*,audio/*">
+                    <small class="help-text">Opcional. Máx 10MB.</small>
+                </div>
+
+                <fieldset class="form-group radio-section">
+                    <legend class="form-label">Publicar como:</legend>
+                    <div class="radio-options-container">
+
+                        <div class="radio-option">
+                            <input type="radio" id="anonimo_no" name="esAnonimo" value="false" checked>
+                            <label for="anonimo_no" class="radio-label">
+                                <span class="radio-title">Mi Usuario</span>
+                                <span class="radio-desc">Visible públicamente</span>
+                            </label>
+                        </div>
+
+                        <div class="radio-option">
+                            <input type="radio" id="anonimo_si" name="esAnonimo" value="true">
+                            <label for="anonimo_si" class="radio-label">
+                                <span class="radio-title">Anónimo</span>
+                                <span class="radio-desc">Identidad oculta</span>
+                            </label>
+                        </div>
+
+                    </div>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Crear Hecho</button>
+                </div>
+
+            </form>
+        </div>
     </div>
+</main>
+
 {{>templates/partials/_footer}}
 </body>
 </html>

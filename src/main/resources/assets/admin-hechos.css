@@ -1,176 +1,282 @@
+/* =========================================
+   1. Configuración Local
+   ========================================= */
+:root {
+    /* Paleta Base */
+    --color-bg-page: #FFFBF2;
+    --color-bg-card: #ffffff;
+    --color-brand-main: #4742A2;  /* Azul Magenta */
+    --color-text-main: #121212;
+    --color-text-muted: #595959;
 
-.container.admin-container {
-    max-width: 800px; /* Ancho cómodo para leer y gestionar */
-    margin: 2rem auto;
-    padding: 1rem;
+    /* Acciones Admin */
+    --color-accept-bg: #15803d;   /* Verde Oscuro Accesible */
+    --color-reject-bg: #660000;   /* Bordó (Marca) */
+    --color-modify-bg: #b45309;   /* Ámbar Oscuro (Warning) */
+
+    --color-border: #d1d5db;
+    --radius: 8px;
+    --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.05);
 }
 
-h2 {
-    font-weight: 700;
-    font-size: 2rem;
-    text-align: center;
-    margin-top: 0;
-    color: #111827;
+.admin-container {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
 }
 
-h3 {
-    font-weight: 500;
-    font-size: 1.25rem;
-    text-align: center;
-    color: #4b5563;
-    margin-top: -1rem;
-    margin-bottom: 2.5rem;
-}
-
-/* 1. La Tarjeta (Card) */
-.hecho-card.admin-card {
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    overflow: hidden;
+.admin-header {
     margin-bottom: 2rem;
-    transition: box-shadow 0.2s ease;
+    border-bottom: 2px solid var(--color-brand-main);
+    padding-bottom: 1rem;
 }
 
-.hecho-card.admin-card:hover {
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+.admin-header h2 {
+    color: var(--color-brand-main);
+    margin-bottom: 0.25rem;
 }
 
-.hecho-imagen {
-    width: 100%;
-    max-height: 200px;
-    object-fit: cover;
-    display: block;
-    border-bottom: 1px solid #e5e7eb;
+/* =========================================
+   2. Tarjeta de Administración (Grid Layout)
+   ========================================= */
+.admin-card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    margin-bottom: 2rem;
+    overflow: hidden;
+    display: grid;
+    /* En escritorio: 65% datos, 35% panel de acciones */
+    grid-template-columns: 2fr 1fr;
 }
 
-.card-content {
+/* --- COLUMNA IZQUIERDA: DATOS --- */
+.card-data {
     padding: 1.5rem;
 }
 
-.card-content h4 {
-    margin-top: 0;
+.card-data-header {
     margin-bottom: 1rem;
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: #111827;
 }
 
-.card-content p.descripcion {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: #374151;
-    margin-bottom: 1.5rem;
+.card-title {
+    color: var(--color-brand-main);
+    font-size: 1.4rem;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
 }
 
-.info-pills {
+/* Pills (Metadatos) */
+.meta-pills {
     display: flex;
+    gap: 0.5rem;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
 }
 
 .pill {
+    font-size: 0.85rem;
     padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    background-color: #e5e7eb;
-    color: #4b5563;
-}
-
-.pill strong {
-    font-weight: 700;
-    color: #111827;
-}
-
-.admin-actions {
-    background: #f9fafb;
-    border-radius: 8px;
-    padding: 1rem;
-    border: 1px solid #e5e7eb;
-}
-
-.admin-actions hr {
-    border: none;
-    height: 1px;
-    background-color: #e5e7eb;
-    margin: 1rem 0;
-}
-
-.quick-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.modify-form h5 {
-    margin-top: 0;
-    margin-bottom: 0.75rem;
-    font-size: 1rem;
+    border-radius: 50px;
     font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.pill-user {
+    background-color: #f3f4f6;
     color: #1f2937;
+    border-color: #e5e7eb;
 }
 
-.modify-form textarea {
+.pill-date {
+    background-color: #fff7ed;
+    color: #9a3412;
+    border-color: #ffedd5;
+}
+
+/* Cuerpo de la tarjeta */
+.card-body-wrapper {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.image-preview {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #eee;
+    border: 1px solid var(--color-border);
+}
+
+.image-preview img {
     width: 100%;
-    padding: 0.75rem;
-    box-sizing: border-box;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-family: 'Inter', sans-serif;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    min-height: 80px;
-    margin-bottom: 0.75rem;
+    height: 100%;
+    object-fit: cover;
 }
 
-.modify-form textarea:focus {
-    border-color: #4f46e5;
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-    outline: none;
+.text-content {
+    flex-grow: 1;
+}
+
+.location-box {
+    font-size: 0.9rem;
+    color: var(--color-brand-main);
+    margin-bottom: 0.5rem;
+    background: #f0f0ff;
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+.descripcion {
+    margin: 0;
+    line-height: 1.5;
+    color: var(--color-text-main);
+}
+
+/* --- COLUMNA DERECHA: PANEL DE ACCIONES --- */
+.card-actions-panel {
+    background-color: #fafafa;
+    border-left: 1px solid var(--color-border);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Botones Rápidos */
+.quick-decisions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.quick-decisions form {
+    flex: 1;
 }
 
 .btn {
     width: 100%;
-    padding: 0.75rem 1rem;
+    padding: 0.6rem;
     border: none;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #ffffff;
+    border-radius: 4px;
     cursor: pointer;
-    text-align: center;
-    transition: all 0.2s ease-in-out;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: transform 0.1s, opacity 0.2s;
 }
 
+.btn:hover { opacity: 0.9; }
+.btn:active { transform: scale(0.98); }
+
 .btn-aceptar {
-    background-color: #16a34a;
-}
-.btn-aceptar:hover {
-    background-color: #15803d;
+    background-color: var(--color-accept-bg);
 }
 
 .btn-rechazar {
-    background-color: #dc2626;
+    background-color: var(--color-reject-bg); /* Bordó */
 }
-.btn-rechazar:hover {
-    background-color: #b91c1c;
+
+/* Separador */
+.divider {
+    text-align: center;
+    border-bottom: 1px solid #e5e5e5;
+    line-height: 0.1em;
+    margin: 0 0 1.5rem 0;
+}
+
+.divider span {
+    background: #fafafa;
+    padding: 0 10px;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Formulario Modificar */
+.modify-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.modify-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+}
+
+.modify-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: vertical;
+    min-height: 80px;
+    box-sizing: border-box;
+}
+
+.modify-input:focus {
+    outline: 2px solid var(--color-modify-bg);
+    border-color: var(--color-modify-bg);
 }
 
 .btn-modificar {
-    background-image: linear-gradient(to right, #4f46e5 0%, #6366f1 100%);
-}
-.btn-modificar:hover {
-    opacity: 0.9;
+    background-color: white;
+    color: var(--color-modify-bg);
+    border: 2px solid var(--color-modify-bg);
 }
 
+.btn-modificar:hover {
+    background-color: var(--color-modify-bg);
+    color: white;
+}
+
+/* =========================================
+   3. Estado Vacío y Responsive
+   ========================================= */
 .empty-state {
     text-align: center;
-    font-weight: 500;
-    color: #6b7280;
-    padding: 2.5rem;
-    background: #ffffff;
-    border-radius: 12px;
-    border: 2px dashed #e5e7eb;
+    padding: 4rem 2rem;
+    background-color: var(--color-bg-card);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text-muted);
+}
+
+.empty-icon {
+    display: block;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* Responsive: Colapsar a columna simple en móvil */
+@media (max-width: 850px) {
+    .admin-card {
+        grid-template-columns: 1fr;
+    }
+
+    .card-actions-panel {
+        border-left: none;
+        border-top: 1px solid var(--color-border);
+        background-color: #fdfdfd;
+    }
+
+    .card-body-wrapper {
+        flex-direction: column;
+    }
+
+    .image-preview {
+        width: 100%;
+        height: 200px;
+    }
 }

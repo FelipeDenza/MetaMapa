@@ -28,23 +28,17 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
 
   }
 
-  public List<HechoDinamico> buscarPorTexto(String textoBusqueda) {
-
-    String termino = textoBusqueda + "*";
-
-
+  public List<HechoDinamico> buscarPorTexto(String busquedaUsuario) {
+    // Usamos websearch_to_tsquery que es "inteligente" para procesar lo que escribe el humano
     String sql = "SELECT * FROM HechoDinamico " +
-        "WHERE  MATCH(titulo, descripcion) " +
-        "AGAINST (:termino IN BOOLEAN MODE)" +
-               "and estado = :estado";
+        "WHERE (coalesce(titulo, '') || ' ' || coalesce(descripcion, '')) ILIKE :termino " +
+        "AND estado = :estado";
 
-    Query query = entityManager().createNativeQuery(sql, HechoDinamico.class)
-            .setParameter("estado", EstadoHechoDinamico.ACEPTADO.name());
-
-    query.setParameter("termino", termino);
-
-
-    return query.getResultList();
+    // 2. Pasamos ambos parámetros
+    return entityManager().createNativeQuery(sql, HechoDinamico.class)
+        .setParameter("termino", "%" + busquedaUsuario + "%") // Los % son para la búsqueda parcial
+        .setParameter("estado", EstadoHechoDinamico.ACEPTADO.name()) // Pasamos el ENUM como String
+        .getResultList();
   }
 
   public HechoDinamico buscarPorTitulo(String titulo) {

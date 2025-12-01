@@ -1,27 +1,28 @@
-<header>
-    <h1><a href="/home">MetaMapa</a></h1>
-    <nav>
-        <ul>
-            {{#if estaLogueado}}
-            <li><a href="/hecho_nuevo">Crear hecho</a></li>
-            {{#if esAdmin}}
-            <li><a href="/admin/estadisticas">Estadísticas</a></li>
-            <li><a href="/admin/colecciones">Colecciones</a></li>
-            <li><a href="/admin/solicitudes_hechos">Solicitudes Hechos</a></li>
-            <li><a href="/admin/solicitudes_eliminacion">Solicitudes Eliminacion</a></li>
-            <li><a href="/admin/panel-control">Panel de control</a></li>
+<header class="main-header">
+    <div class="header-container">
+        <div class="logo-wrapper">
+            <a href="/home" class="logo-link">MetaMapa</a>
+        </div>
 
-            {{else}}
-            <li><a href="/user/mis_hechos">Mis hechos</a></li>
+        <nav class="main-nav" aria-label="Navegación principal">
+            <ul class="nav-list">
+                {{#if estaLogueado}}
+                    <li><a href="/hecho_nuevo" class="nav-link nav-cta">Crear hecho</a></li>
 
-            {{/if}}
+                    {{#if esAdmin}}
+                        <li><a href="/admin/estadisticas" class="nav-link">Estadísticas</a></li>
+                        <li><a href="/admin/colecciones" class="nav-link">Colecciones</a></li>
+                        <li><a href="/admin/solicitudes_hechos" class="nav-link">Solicitudes</a></li>
+                        <li><a href="/admin/panel-control" class="nav-link">Panel</a></li>
+                    {{/if}}
+                    <li><a href="/user/mis_hechos" class="nav-link">Mis hechos</a></li>
+                    <li><a href="/logout" class="nav-link">Cerrar sesión</a></li>
+                {{else}}
+                    <li><a href="/login" class="nav-link">Iniciar sesión</a></li>
+                    <li><a href="/register" class="nav-link nav-cta">Registrarse</a></li>
+                {{/if}}
+            </ul>
+        </nav>
+    </div>
 
-                    <li><a href="/logout">Cerrar sesión</a></li>
-             {{else}}
-                      <li><a href="/login">Iniciar sesión</a></li>
-                      <li><a href="/register">Registrarse</a></li>
-              {{/if}}
-
-        </ul>
-    </nav>
 </header>
