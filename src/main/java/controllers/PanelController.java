@@ -1,17 +1,14 @@
   package controllers;
 
-  import consenso.Factory.ConsensoFactory;
-  import consenso.FiltroConsenso;
+
   import consenso.consensos.TipoConsenso;
   import dominio.Informacion.Coleccion;
   import dominio.Informacion.Fuente;
   import dominio.Rol;
   import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
   import io.javalin.http.Context;
-  import io.javalin.rendering.template.TemplateUtil;
   import java.util.HashMap;
   import java.util.List;
-  import javax.persistence.EntityManager;
   import repositorios.RepositorioColeccion;
   import java.util.Map;
   import repositorios.RepositorioConsensuados;

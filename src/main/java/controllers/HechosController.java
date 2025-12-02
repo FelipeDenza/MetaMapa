@@ -224,20 +224,25 @@ public class HechosController  implements WithSimplePersistenceUnit {
 
 
   public void mostrarHechosPendientes(Context ctx) {
+try{
+  System.out.println("mostrarHechosPendientes");
 
-    RepositorioHechosDinamicos repo = RepositorioHechosDinamicos.getInstance();
+  RepositorioHechosDinamicos repo = RepositorioHechosDinamicos.getInstance();
 
-    List<HechoDinamico> pendientes = repo.buscarPendientesConAutor();
+  List<HechoDinamico> pendientes = repo.buscarPendientesConAutor();
 
-    Map<String, Object> model = new HashMap<>();
-    System.out.println(pendientes.get(0));
-    model.put("hechosPendientes", pendientes);
+  Map<String, Object> model = new HashMap<>();
+  model.put("hechosPendientes", pendientes);
 
-    Rol userRol = ctx.sessionAttribute("user_rol");
-    model.put("esAdmin", userRol == Rol.ADMIN);
-    model.put("estaLogueado", userRol != null);
+  Rol userRol = ctx.sessionAttribute("user_rol");
+  model.put("esAdmin", userRol == Rol.ADMIN);
+  model.put("estaLogueado", userRol != null);
 
-    ctx.render("admin/admin-hechos.hbs", model);
+  ctx.render("admin/admin-hechos.hbs", model);
+} catch (Exception e) {
+  System.out.println("Error en el mostrarHechosPendientes: " + e.getMessage());
+  throw new RuntimeException(e);
+}
   }
 
 

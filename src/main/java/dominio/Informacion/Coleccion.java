@@ -120,16 +120,7 @@ public class Coleccion {
 
 
   public List<Hecho> obtenerHechos(boolean recorrerCurado, List<String> bloqueados) {
-    CacheProxy cache = CacheProxy.getInstance();
 
-
-    String cacheKey = this.getId().toString() + (recorrerCurado ? "_curado" : "_crudo");
-    System.out.println("recorrerCurado" + cacheKey);
-
-    if (cache.estaEnCache(cacheKey)) {
-      List<Hecho> hechosEnCache = cache.get(cacheKey);
-      return filtrarBloqueados(hechosEnCache, bloqueados);
-    }
 
 
     RepositorioConsensuados repositorio = RepositorioConsensuados.getInstance();
@@ -156,7 +147,6 @@ public class Coleccion {
       hechosParaCachear = hechosFiltradosPorCat;
     }
 
-    cache.put(cacheKey, hechosParaCachear);
 
 
     return filtrarBloqueados(hechosParaCachear, bloqueados);

@@ -21,17 +21,6 @@ public class Consensuador {
     this.cantidadFuentesTotales = 0;
   }
 
-//  public void actualizarHechosConsensuados(List<Fuente> fuentes) {
-//    fuentes.forEach(fuente -> agregarFuente(fuente.leerHechos(), fuente));
-//
-//    List<RegistroHechoConsenso> registros = devolverHechosConsensuados();
-//
-//    RepositorioConsensuados rh = RepositorioConsensuados.getInstance();
-//    rh.actualizarRegistros(registros);
-//
-//    liberarTabla();
-//  }
-
 
 
   public void actualizarHechosConsensuados(List<Fuente> fuentes) {
@@ -99,9 +88,6 @@ public class Consensuador {
         registro.setAlgoritmos(cumplidos);
         return registro;
       })
-      // 2. FILTRO CLAVE:
-      // Si el hecho no cumplió NINGÚN algoritmo (la lista está vacía),
-      // lo descartamos y NO se guarda en la base de datos.
       .filter(registro -> !registro.getAlgoritmos().isEmpty())
 
       .collect(Collectors.toList());

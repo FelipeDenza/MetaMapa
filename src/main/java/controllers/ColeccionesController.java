@@ -1,8 +1,6 @@
 package controllers;
 
 import agregador.AgregadorF;
-import consenso.Factory.ConsensoFactory;
-import consenso.FiltroConsenso;
 import consenso.consensos.TipoConsenso;
 import dominio.Criterio.Criterio;
 import dominio.Criterio.CriterioPorCategoria;
@@ -10,8 +8,6 @@ import dominio.Criterio.CriterioPorFecha;
 import dominio.Informacion.Coleccion;
 import dominio.Informacion.Fuente;
 import dominio.Informacion.Hecho;
-import com.google.gson.Gson;
-import dominio.Informacion.HechoDinamico;
 import dominio.Rol;
 import dominio.Solicitud.SolicitudEliminacion;
 import dto.HechoParaMapaDTO;
@@ -24,7 +20,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import repositorios.RepositorioColeccion;
-import repositorios.RepositorioConsensuados;
 import repositorios.RepositorioFuente;
 import repositorios.RepositorioSolicitudes;
 
@@ -187,7 +182,7 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
     }
 
     int paginaActual = ctx.queryParamAsClass("page", Integer.class).getOrDefault(1);
-    final int tam = 100;
+    final int tam = 50;
 
 
       List<Hecho> hechosCompletos = coleccion.obtenerHechos(esCurada, bloqueados);
