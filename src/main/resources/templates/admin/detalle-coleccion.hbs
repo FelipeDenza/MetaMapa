@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaMapa - {{coleccion.nombre}}</title>
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/colecciones.css">
+
+    <script async
+            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC6SKnffDsI1VL7aRstV7wE-79ibP0BGl0&callback=console.debug&libraries=maps,marker&v=beta">
+    </script>
+</head>
+<body>
+
+{{>templates/partials/_header}}
+
+<div class="split-layout">
+
+    <aside class="content-pane">
+
+        <header class="collection-header-detail">
+            <div class="header-top">
+                <a href="/admin/colecciones" class="back-link">← Volver</a>
+                <span class="badge-source">{{coleccion.fuente.nombre}}</span>
+            </div>
+
+            <h1>{{coleccion.nombre}}</h1>
+
+            <div class="criteria-wrapper">
+                <span class="criteria-label">Criterios activos:</span>
+                <ul class="criteria-tags">
+                    {{#each coleccion.criteriosPertenencia}}
+                        <li>{{this.nombre}}</li>
+                    {{else}}
+                        <li class="empty-tag">Sin criterios específicos</li>
+                    {{/each}}
+                </ul>
+            </div>
+        </header>
+
+        <section class="toolbar-section">
+            <div class="toolbar-stats">
+                Viendo <strong> {{cantHechosPagina}} </strong>  hechos de <strong>{{cantidadHechos}}</strong> hechos encontrados
+            </div>
+            <div class="pagination-info">
+                Página {{paginaActual}} de {{totalPaginas}}
+            </div>
+
+            <div class="toolbar-controls">
+                <div class="mode-switch">
+                    {{#if modoCurado}}
+                        <span class="mode-label">Modo: <strong>Curado</strong></span>
+                        <a href="?modo=irrestricto" class="btn-link">Ver todos</a>
+                    {{else}}
+                        <span class="mode-label">Modo: <strong>Todo</strong></span>
+                        <a href="?modo=curado" class="btn-link">Ver Curados</a>
+                    {{/if}}
+                </div>
+            </div>
+        </section>
+
+        <div class="hechos-list-container">
+            <ul class="hechos-list" role="list">
+                {{#each hechos}}
+                    <li class="hecho-item">
+                        <div class="hecho-content">
+                            <div class="hecho-meta">
+                                <span class="hecho-category">{{this.categoria}}</span>
+                                <span class="hecho-date">{{this.fecha}}</span>
+                            </div>
+
+                            <h3 class="hecho-title">{{this.titulo}}</h3>
+                            <p class="hecho-desc">{{this.descripcion}}</p>
+
+                            <div class="hecho-footer">
+                                <span class="hecho-loc">📍 {{this.provincia}}</span>
+
+                                <form action="/solicitud_eliminacion" method="GET" class="delete-form">
+                                    <input type="hidden" name="tituloDelHecho" value="{{this.titulo}}">
+                                    <button type="submit" class="btn-icon-delete" aria-label="Solicitar eliminación de {{this.titulo}}">
+                                        <span aria-hidden="true">🗑️</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </li>
+                {{else}}
+                    <li class="empty-list-state">
+                        No hay hechos para mostrar en esta página.
+                    </li>
+                {{/each}}
+            </ul>
+        </div>
+
+        <nav class="pagination-nav" aria-label="Paginación de hechos">
+            <div class="pagination-info">
+                Página {{paginaActual}} de {{totalPaginas}}
+            </div>
+            <div class="pagination-actions">
+                {{#if tienePaginaAnterior}}
+                    <a href="?page={{paginaAnterior}}" class="btn btn-outline btn-sm">Anterior</a>
+                {{else}}
+                    <button disabled class="btn btn-outline btn-sm" aria-disabled="true">Anterior</button>
+                {{/if}}
+
+                {{#if tienePaginaSiguiente}}
+                    <a href="?page={{paginaSiguiente}}" class="btn btn-outline btn-sm">Siguiente</a>
+                {{else}}
+                    <button disabled class="btn btn-outline btn-sm" aria-disabled="true">Siguiente</button>
+                {{/if}}
+            </div>
+        </nav>
+
+    </aside>
+
+    <main class="map-pane" role="application" aria-label="Mapa de hechos">
+        <gmp-map center="-34.6037,-58.3816" zoom="5" map-id="DEMO_MAP_ID" class="full-map">
+            {{#each capturas}}
+                <gmp-advanced-marker
+                        position="{{this.latitud}},{{this.longitud}}"
+                        title="{{this.titulo}}"
+                ></gmp-advanced-marker>
+            {{/each}}
+        </gmp-map>
+    </main>
+
+</div>
+
+{{>templates/partials/_footer}}
+</body>
+</html>

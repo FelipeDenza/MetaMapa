@@ -1,0 +1,192 @@
+/* =========================================
+   1. Configuración Local
+   ========================================= */
+:root {
+  --color-bg-page: #FFFBF2;
+  --color-bg-card: #ffffff;
+  --color-brand-main: #4742A2;  /* Azul Magenta */
+  --color-brand-light: #ecebff;
+  --color-accent: #660000;      /* Bordó */
+  --color-text-main: #121212;
+  --color-text-muted: #595959;
+  --color-border: #d1d5db;
+  --radius: 12px;
+  --shadow-card: 0 4px 12px rgba(71, 66, 162, 0.08);
+  --shadow-hover: 0 8px 24px rgba(71, 66, 162, 0.15);
+}
+
+/* =========================================
+   2. Sección de Búsqueda (Hero)
+   ========================================= */
+.search-section {
+  background-color: var(--color-bg-card);
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.page-title {
+  color: var(--color-brand-main);
+  font-size: 2.2rem;
+  margin: 0 0 0.5rem 0;
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.search-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.search-group {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 4px;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--color-brand-main);
+  box-shadow: 0 0 0 3px rgba(71, 66, 162, 0.1);
+}
+
+.btn-search {
+  background-color: var(--color-brand-main);
+  color: white;
+  border: none;
+  padding: 0 1.5rem;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s;
+}
+
+.btn-search:hover {
+  background-color: #353185;
+}
+
+.btn-search:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   3. Grilla de Colecciones
+   ========================================= */
+.grid-section {
+  padding-bottom: 4rem;
+}
+
+.colecciones-grid {
+  display: grid;
+  /* Tarjetas adaptables */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.coleccion-card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  text-decoration: none; /* Quitar subrayado del link */
+  color: var(--color-text-main);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+.coleccion-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-brand-main);
+}
+
+.coleccion-card:focus-visible {
+  outline: 3px solid var(--color-brand-main);
+  outline-offset: 4px;
+}
+
+/* Icono Decorativo */
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  background-color: var(--color-brand-light);
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-brand-main);
+  transition: background 0.2s, color 0.2s;
+}
+
+.coleccion-card:hover .card-icon {
+  background-color: var(--color-brand-main);
+  color: white;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  margin: 0 0 1rem 0;
+  font-weight: 700;
+}
+
+.card-action {
+  color: var(--color-accent); /* Texto Bordó */
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: auto; /* Empuja hacia abajo si hay espacio extra */
+  opacity: 0.8;
+}
+
+.coleccion-card:hover .card-action {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* =========================================
+   4. Estado Vacío
+   ========================================= */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+  color: var(--color-text-muted);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+}
+
+.btn-reset {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--color-brand-main);
+  font-weight: 700;
+}

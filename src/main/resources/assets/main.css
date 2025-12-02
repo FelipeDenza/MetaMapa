@@ -1,0 +1,130 @@
+/* =========================================
+   1. Variables Globales (Tu Paleta)
+   ========================================= */
+:root {
+    /* Paleta Principal */
+    --color-bg-page: #FFFBF2;      /* Blanco Floral (Fondo) */
+    --color-brand-main: #4742A2;   /* Azul Magenta (Header/Texto fuerte) */
+    --color-accent: #660000;       /* Bordó (Botones/Acción) */
+
+    /* Variaciones */
+    --color-brand-dark: #322e75;   /* Hover nav */
+    --color-accent-hover: #4d0000; /* Hover botón */
+    --color-text-main: #121212;
+    --color-white: #ffffff;
+
+    /* Espaciado y Estructura */
+    --container-width: 1100px;
+    --header-height: 70px;
+    --radius: 8px;
+}
+
+/* Reset básico */
+body {
+    background-color: var(--color-bg-page);
+    color: var(--color-text-main);
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h1, h2, h3 { margin: 0; }
+ul { list-style: none; padding: 0; margin: 0; }
+a { text-decoration: none; color: inherit; }
+
+/* Contenedor centralizado */
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+/* =========================================
+   2. HEADER (Azul Magenta)
+   ========================================= */
+.main-header {
+    background-color: var(--color-brand-main);
+    color: var(--color-white);
+    padding: 0.75rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo-link {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--color-white);
+}
+
+.nav-list {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--color-white);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.nav-link:focus-visible {
+    outline: 3px solid var(--color-white); /* Alto contraste en fondo oscuro */
+    border-radius: 2px;
+}
+
+/* Botón CTA en el menú (ej. Crear Hecho) */
+.nav-cta {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.nav-cta:hover {
+    background-color: var(--color-white);
+    color: var(--color-brand-main);
+    text-decoration: none;
+}
+
+/* Responsive menú básico */
+@media (max-width: 768px) {
+    .header-container { flex-direction: column; gap: 1rem; }
+    .nav-list { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+}
+
+
+
+/* =========================================
+   4. FOOTER
+   ========================================= */
+.main-footer {
+    background-color: var(--color-brand-main);
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: auto;
+}
+
+.footer-text { margin-bottom: 0.5rem; font-weight: bold; color: #fff; }
+.footer-subtext { display: block; opacity: 0.7; }

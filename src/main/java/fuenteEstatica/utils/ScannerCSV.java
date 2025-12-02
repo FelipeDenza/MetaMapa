@@ -1,26 +1,32 @@
 package fuenteEstatica.utils;
 
 import au.com.bytecode.opencsv.CSVReader;
-import fuenteEstatica.dominio.adaptador.AdaptadorCsv;
+import fuenteEstatica.adaptador.AdaptadorCsv;
+import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
-
-import globalDtos.HechoDto;
+import dominio.Informacion.Hecho;
 import java.util.Map;
+import server.db.S3Provider;
+import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 
 
-public class ScannerCSV {
+public class ScannerCSV implements Scanner{
 
-  public ScannerCSV() {}
 
-  public List<HechoDto> scannear(String rutaArchivo, AdaptadorCsv adaptador) {
-    List<HechoDto> hechos = new ArrayList<>();
+  public List<Hecho> scannear(String rutaArchivo, AdaptadorCsv adaptador) {
+    List<Hecho> hechos = new ArrayList<>();
 
+    // Usamos try-with-resources. CSVReader también cerrará el 'abrirArchivo'
     try (CSVReader reader = new CSVReader(abrirArchivo(rutaArchivo), adaptador.separador())) {
       String[] headers = reader.readNext();
       String[] fila;
@@ -29,86 +35,34 @@ public class ScannerCSV {
         for (int i = 0; i < headers.length && i < fila.length; i++) {
           datos.put(headers[i].trim().toLowerCase(), fila[i].trim());
         }
-        HechoDto hechoACargar = adaptador.adaptar(datos);
-        if(hechoACargar != null) {
+        Hecho hechoACargar = adaptador.adaptar(datos);
+        if (hechoACargar != null) {
           hechos.add(hechoACargar);
         }
       }
-    } catch (IOException e) {
+    } catch (Exception e) { // Capturamos IOException, CsvException, etc.
       throw new RuntimeException("Error leyendo CSV", e);
     }
 
     return hechos;
   }
 
+  public ScannerCSV() {}
 
 
-
-
-  private FileReader abrirArchivo(String pathCsv){
+  private Reader abrirArchivo(String pathCsv) {
     try {
-      FileReader file = new FileReader(pathCsv);
-      return file;
-    }catch (FileNotFoundException fileNotFoundException){
-      throw new RuntimeException("Error al abrir el archivo "+ fileNotFoundException.getMessage());
+      // 1. Creamos el FileReader (especificando UTF-8)
+      FileReader fileReader = new FileReader(pathCsv,StandardCharsets.ISO_8859_1);
+
+      // 2. Lo envolvemos en un BufferedReader (¡ESTA ES LA OPTIMIZACIÓN!)
+      return new BufferedReader(fileReader);
+
+    } catch (FileNotFoundException fileNotFoundException) {
+      throw new RuntimeException("Error al abrir el archivo (no encontrado): " + pathCsv, fileNotFoundException);
+    } catch (IOException e) {
+      // Capturamos el error de Charset (aunque es raro)
+      throw new RuntimeException("Error de I/O al abrir el archivo: " + pathCsv, e);
     }
   }
-
-
-
-//  public List<HechoDto> scannear(String rutaArchivo) {
-//    List<HechoDto> hechos = new ArrayList<>();
-//
-//    CSVReader csvReader = new CSVReader(abrirArchivo(rutaArchivo));
-//
-//    try {
-//      String[] values;
-//      csvReader.readNext(); // Saltar la línea de encabezados
-//
-//      while ((values = csvReader.readNext()) != null) {
-//        if (values.length == 0 || values[0].isBlank()) {
-//          continue;
-//        }
-//        values = Arrays.stream(values).map(String::trim).toArray(String[]::new);
-//        String titulo = values[0];
-//        HechoDto repetido = devolverElRepetido(titulo,hechos);
-//        if (repetido != null) {  //si no esta vacio
-//          hechos.remove(repetido);
-//        }
-//        String descripcion = values[1];
-//        String categoria = values[2];
-//        int latitud = Integer.parseInt(values[3]);
-//        int longitud = Integer.parseInt(values[4]);
-//        UbicacionDto ubicacion = new UbicacionDto(latitud, longitud);
-//        String fechaDelHechoString = values[5]; // asegurate del formato
-//
-//        DateTimeFormatter formatoDate = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-//        LocalDate fechaDelHecho = LocalDate.parse(fechaDelHechoString, formatoDate);
-//
-//        HechoDto hecho = new HechoDto(fechaDelHecho,ubicacion, categoria, descripcion,titulo );
-//        hechos.add(hecho);
-//      }
-//    }catch (IOException ioException){ //ioException agarra cualquier error de entrada/salida
-//      throw new RuntimeException("Error al leer el archivo desde ruta relativa" + ioException.getMessage());
-//    }
-//    return hechos;
-//
-//  }
-//
-//  private FileReader abrirArchivo(String pathCsv){
-//    try {
-//      FileReader file = new FileReader(pathCsv);
-//      return file;
-//    }catch (FileNotFoundException fileNotFoundException){
-//      throw new RuntimeException("Error al abrir el archivo "+ fileNotFoundException.getMessage());
-//    }
-//  }
-//
-//  private HechoDto devolverElRepetido(String titulo, List<HechoDto> hechos) {
-//    return hechos.stream()
-//        .filter(hecho -> hecho.getTitulo().equals(titulo))
-//        .findFirst()
-//        .orElse(null);
-//  }
-
 }

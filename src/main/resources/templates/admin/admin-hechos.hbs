@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar Hechos - MetaMapa</title>
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/admin-hechos.css">
+</head>
+
+<body>
+{{>templates/partials/_header}}
+
+<main id="main-content" role="main" aria-labelledby="page-title">
+    <div class="container admin-container">
+
+        <header class="admin-header">
+            <h2 id="page-title">Panel de Administración</h2>
+            <p class="subtitle">Revisión de hechos pendientes</p>
+        </header>
+
+        <div class="hecho-list-admin">
+            {{#each hechosPendientes}}
+                <article class="admin-card" aria-labelledby="titulo-{{id}}">
+
+                    <div class="card-data">
+                        <header class="card-data-header">
+                            <h3 id="titulo-{{id}}" class="card-title">{{titulo}}</h3>
+                            <div class="meta-pills">
+                                <span class="pill pill-user">
+                                    <span aria-hidden="true">👤</span> {{autor.nombre}}
+                                </span>
+                                <span class="pill pill-date">
+                                    <span aria-hidden="true">📅</span> {{fechaDelSuceso}}
+                                </span>
+                            </div>
+                        </header>
+
+                        <div class="card-body-wrapper">
+                            {{#if nombreArchivo}}
+                                <div class="image-preview">
+                                    <img src="{{nombreArchivo}}" alt="Evidencia visual del hecho" loading="lazy">
+                                </div>
+                            {{/if}}
+
+                            <div class="text-content">
+                                <div class="location-box">
+                                    <strong>Ubicación:</strong> {{ubicacion.provincia}} ({{ubicacion.latitud}}, {{ubicacion.longitud}})
+                                </div>
+                                <p class="descripcion">{{descripcion}}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-actions-panel">
+
+                        <div class="quick-decisions">
+                            <form action="/admin/hechos/{{id}}/aceptar" method="POST">
+                                <button type="submit" class="btn btn-aceptar" aria-label="Aceptar y publicar hecho">
+                                    <span aria-hidden="true">✅</span> Aceptar
+                                </button>
+                            </form>
+
+                            <form action="/admin/hechos/{{id}}/rechazar" method="POST">
+                                <button type="submit" class="btn btn-rechazar" aria-label="Rechazar y eliminar hecho">
+                                    <span aria-hidden="true">❌</span> Rechazar
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="divider" role="separator"><span>O solicitar cambios</span></div>
+
+                        <form action="/admin/hechos/{{id}}/modificar" method="POST" class="modify-form">
+                            <label for="comentario-{{id}}" class="modify-label">Feedback para el usuario:</label>
+                            <textarea id="comentario-{{id}}"
+                                      name="comentarioAdmin"
+                                      class="modify-input"
+                                      placeholder="Ej: La descripción es muy breve o la foto no es clara..."
+                                      required></textarea>
+                            <button type="submit" class="btn btn-modificar">Solicitar Modificación</button>
+                        </form>
+                    </div>
+
+                </article>
+            {{else}}
+                <div class="empty-state">
+                    <span class="empty-icon" aria-hidden="true">🎉</span>
+                    <p>¡Todo al día! No hay hechos pendientes de revisión.</p>
+                </div>
+            {{/each}}
+        </div>
+
+    </div>
+</main>
+
+{{>templates/partials/_footer}}
+
+</body>
+</html>

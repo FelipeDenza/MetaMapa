@@ -1,0 +1,117 @@
+/* =========================================
+   Estilos de la Página de Error
+   ========================================= */
+:root {
+    --color-bg-page: #FFFBF2;
+    --color-bg-card: #ffffff;
+    --color-brand-main: #4742A2;  /* Azul Magenta */
+    --color-accent: #660000;      /* Bordó */
+    --color-text-main: #121212;
+    --color-text-muted: #595959;
+    --color-border: #d1d5db;
+    --radius: 12px;
+    --shadow-card: 0 8px 30px rgba(71, 66, 162, 0.15);
+}
+
+.error-container {
+    min-height: 70vh; /* Ocupa buena parte de la pantalla */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.error-card {
+    background-color: var(--color-bg-card);
+    width: 100%;
+    max-width: 500px;
+    padding: 3rem 2rem;
+    text-align: center;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    /* Borde superior rojo/bordó para indicar error */
+    border-top: 6px solid var(--color-accent);
+    box-shadow: var(--shadow-card);
+}
+
+/* Icono Grande */
+.icon-wrapper {
+    margin-bottom: 1.5rem;
+}
+
+.error-icon {
+    font-size: 4rem;
+    display: inline-block;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+/* Textos */
+.error-title {
+    color: var(--color-brand-main);
+    font-size: 2rem;
+    margin: 0 0 1rem 0;
+}
+
+.error-message {
+    color: var(--color-text-main);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    background-color: #fff5f5; /* Fondo rojo muy suave */
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px dashed var(--color-accent);
+}
+
+/* Botones */
+.actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+    transition: transform 0.1s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background-color: var(--color-brand-main);
+    color: white;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-text-muted);
+    border: 2px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    border-color: var(--color-text-main);
+    color: var(--color-text-main);
+}
+
+/* Código técnico (ej: 404, 500) */
+.error-code {
+    margin-top: 2rem;
+    font-family: monospace;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    opacity: 0.6;
+}

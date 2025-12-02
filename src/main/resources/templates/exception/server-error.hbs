@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="/assets/server-error.css">
+  <title>Error del Servidor</title>
+
+</head>
+<body>
+
+  <div class="container">
+    <h2 class="status-code">500</h2>
+    <h1>Error Interno del Servidor</h1>
+
+    {{!
+      Aquí usamos la variable "error" que pasamos desde Javalin.
+      El bloque #if asegura que si no pasamos nada, muestre un mensaje por defecto.
+    }}
+    {{#if error}}
+      <p>{{error}}</p>
+    {{else}}
+      <p>Lo sentimos, algo salió mal de nuestro lado. Ya estamos trabajando para solucionarlo.</p>
+    {{/if}}
+
+    <a href="/" class="btn-home">Volver a la página de inicio</a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,399 @@
+/* =========================================
+   1. Configuración Local
+   ========================================= */
+:root {
+  --color-bg-page: #FFFBF2;
+  --color-bg-card: #ffffff;
+  --color-brand-main: #4742A2;  /* Azul Magenta */
+  --color-brand-light: #ecebff;
+  --color-accent: #660000;      /* Bordó */
+  --color-text-main: #121212;
+  --color-text-muted: #595959;
+  --color-border: #d1d5db;
+  --radius: 8px;
+  --shadow-card: 0 4px 12px rgba(71, 66, 162, 0.08);
+}
+
+body {
+  background-color: var(--color-bg-page);
+  color: var(--color-text-main);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.container-fuentes {
+  padding: 3rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* =========================================
+   2. Tarjeta del Formulario
+   ========================================= */
+.source-form-card {
+  background-color: var(--color-bg-card);
+  width: 100%;
+  max-width: 650px;
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  /* Tope decorativo Azul Magenta */
+  border-top: 6px solid var(--color-brand-main);
+  box-shadow: var(--shadow-card);
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.form-header h2 {
+  color: var(--color-brand-main);
+  margin: 0 0 0.5rem 0;
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* =========================================
+   3. Inputs Básicos
+   ========================================= */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  font-weight: 700;
+  color: var(--color-brand-main);
+  margin-bottom: 0.5rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: #fff;
+  color: var(--color-text-main);
+}
+
+.form-control:focus {
+  border-color: var(--color-brand-main);
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   4. Selector de Tipo (Radio Cards)
+   ========================================= */
+.source-type-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+}
+
+.fieldset-legend {
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin-bottom: 1rem;
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+}
+
+.radio-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.radio-card {
+  position: relative;
+}
+
+/* Ocultar radio nativo visualmente pero mantenerlo accesible */
+.radio-input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.radio-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: #fff;
+  transition: all 0.2s;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.radio-label .icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.label-text {
+  font-weight: 700;
+  color: var(--color-text-main);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.label-desc {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* Estado Check */
+.radio-input:checked + .radio-label {
+  border-color: var(--color-brand-main);
+  background-color: var(--color-brand-light);
+}
+
+.radio-input:checked + .radio-label .label-text {
+  color: var(--color-brand-main);
+}
+
+/* Estado Focus (Teclado) */
+.radio-input:focus-visible + .radio-label {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   5. HTMX Loading Spinner
+   ========================================= */
+.htmx-indicator {
+  display: none; /* Oculto por defecto */
+  margin-top: 1rem;
+  text-align: center;
+  color: var(--color-brand-main);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* HTMX añade la clase .htmx-request al indicador cuando carga */
+.htmx-request .htmx-indicator,
+.htmx-indicator.htmx-request {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-brand-light);
+  border-top: 2px solid var(--color-brand-main);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* =========================================
+   6. Contenedor Dinámico
+   ========================================= */
+.dynamic-fields-wrapper {
+  background-color: #fafafa;
+  border-radius: var(--radius);
+  /* Estilos para cuando se inyecte contenido */
+  padding: 0;
+  margin-bottom: 2rem;
+  transition: all 0.3s;
+}
+
+/* Si el contenedor tiene hijos (se cargó contenido), añade padding */
+.dynamic-fields-wrapper:not(:empty) {
+  padding: 1.5rem;
+  border: 1px solid #eee;
+}
+
+/* =========================================
+   7. Botones de Acción
+   ========================================= */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.btn-create {
+  flex: 2;
+  background-color: var(--color-accent); /* Bordó */
+  color: white;
+  font-weight: 700;
+  padding: 1rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-create:hover {
+  background-color: #4d0000;
+}
+
+.btn-create:focus-visible {
+  outline: 3px solid var(--color-brand-main);
+  outline-offset: 2px;
+}
+
+.btn-cancel {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-text-muted);
+  padding: 0.9rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.btn-cancel:hover {
+  background-color: #f5f5f5;
+  color: var(--color-text-main);
+}
+
+
+/* =========================================
+   Estilos para Campos Dinámicos (HTMX)
+   ========================================= */
+
+/* 1. INPUT DE ARCHIVO (Estilo "Zona de Carga") */
+input[type="file"] {
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--color-brand-light); /* Fondo azul muy suave */
+  color: var(--color-brand-main);
+  border: 2px dashed var(--color-brand-main); /* Borde punteado característico */
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+input[type="file"]:hover {
+  background-color: #e0e0f5; /* Un poco más oscuro al pasar el mouse */
+  border-color: #353185;
+}
+
+input[type="file"]:focus {
+  outline: 3px solid var(--color-accent); /* Foco Bordó */
+  outline-offset: 2px;
+  background-color: #fff;
+}
+
+/* El botón interno del input file (depende del navegador, pero esto ayuda en Chrome/Edge) */
+input[type="file"]::file-selector-button {
+  background-color: var(--color-brand-main);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  margin-right: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background-color: #353185;
+}
+
+/* 2. SELECT (Dropdown) */
+select {
+  width: 100%;
+  padding: 0.8rem 2.5rem 0.8rem 1rem; /* Espacio extra a la derecha para la flecha */
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--color-text-main);
+  background-color: #fff;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+  appearance: none; /* Quita el estilo nativo feo del navegador */
+
+  /* Flecha personalizada (SVG encodeado) en color Azul Magenta */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%234742A2%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.8rem auto;
+}
+
+select:focus {
+  border-color: var(--color-brand-main);
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Opción deshabilitada (Placeholder) */
+select option[disabled] {
+  color: var(--color-text-muted);
+}
+
+/* 3. INPUT URL (Reutiliza estilos pero aseguramos especificidad) */
+input[type="text"]#url {
+  /* Aseguramos que tenga el mismo alto y estilo que el select */
+  padding: 0.8rem 1rem;
+  background-color: #fff;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text-main);
+  font-family: monospace; /* Fuente monoespaciada para leer mejor las URLs */
+  font-size: 0.95rem;
+}
+
+input[type="text"]#url:focus {
+  border-color: var(--color-brand-main);
+  outline: 3px solid var(--color-accent);
+}
+
+input[type="text"]#url::placeholder {
+  color: #999;
+  font-family: sans-serif; /* Placeholder en fuente normal */
+}
+
+/* 4. CLASE UTILITARIA SR-ONLY (Para los spans de ayuda ocultos) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+/* Responsive */
+@media (max-width: 600px) {
+  .source-form-card {
+    padding: 1.5rem;
+    margin: 0 1rem;
+  }
+
+  .radio-cards-container {
+    grid-template-columns: 1fr; /* Una columna en móvil */
+  }
+}

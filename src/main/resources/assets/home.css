@@ -1,0 +1,263 @@
+/* =========================================
+   1. Configuración Base y Paleta Nueva
+   ========================================= */
+:root {
+  /* 60% Neutros */
+  --bg-page: #FFFBF2; /* Blanco Floral */
+  --bg-card: #ffffff;
+  --text-main: #121212;
+  --text-muted: #595959;
+
+  /* 30% Principal (Marca) */
+  --color-brand-main: #4742A2; /* Azul Magenta */
+  --color-brand-dark: #353185;
+
+  /* 10% Acento (Interacción) */
+  --color-accent: #660000; /* Bordó */
+  --color-accent-light: #f9e6e6; /* Fondo suave para acentos */
+
+  /* Bordes */
+  --border-subtle: #dcdcdc;
+  --border-strong: #4742A2; /* Usamos el color principal para bordes de input */
+
+  /* Sombras */
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --shadow-card: 0 4px 6px rgba(71, 66, 162, 0.1); /* Sombra azulada sutil */
+  --shadow-hover: 0 10px 15px rgba(71, 66, 162, 0.15);
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 0;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   2. Sección Hero (Búsqueda)
+   ========================================= */
+.hero-section {
+  background-color: var(--bg-card); /* Tarjeta blanca sobre fondo floral */
+  padding: 3rem 0;
+  border-bottom: 2px solid #eaeaea;
+  margin-bottom: 2rem;
+}
+
+.hero-title {
+  font-size: 2rem;
+  color: var(--color-brand-main); /* Título Azul Magenta */
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 800;
+}
+
+.search-wrapper {
+  display: flex;
+  gap: 10px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.search-input {
+  flex-grow: 1;
+  padding: 1rem;
+  border: 2px solid var(--border-strong); /* Borde Azul Magenta */
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  color: var(--color-brand-main);
+  background-color: #fff;
+}
+
+.search-input::placeholder {
+  color: #888;
+}
+
+.search-input:focus {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.btn-search {
+  background-color: var(--color-accent);
+  color: white;
+  border: none;
+  padding: 0 2rem;
+  border-radius: var(--radius-md);
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-search:hover {
+  background-color: var(--color-brand-dark);
+}
+
+.btn-search:focus-visible {
+  outline: 3px solid var(--color-accent); /* Foco BORDÓ para máximo contraste */
+  outline-offset: 2px;
+}
+
+/* =========================================
+   3. Grid y Tarjetas
+   ========================================= */
+.section-title {
+  font-size: 1.5rem;
+  color: var(--color-brand-main);
+  margin-bottom: 1.5rem;
+  /* Línea decorativa lateral en BORDÓ (Acento) */
+  border-left: 6px solid var(--color-accent);
+  padding-left: 1rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-brand-main); /* Al hover, el borde se vuelve azul */
+}
+
+.card:focus-within {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-title {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  color: var(--color-brand-main); /* Azul Magenta */
+}
+
+.card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-link::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+}
+
+.card-text {
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* =========================================
+   4. Detalles Específicos
+   ========================================= */
+
+/* Footer de la tarjeta de Resultados */
+.result-card .card-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #f0f0f0;
+  text-align: right;
+  background-color: #fafafa;
+}
+
+.arrow-indicator {
+  font-weight: bold;
+  color: var(--color-accent); /* La flecha es Bordó */
+  font-size: 1.4rem;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+
+.result-card:hover .arrow-indicator {
+  transform: translateX(5px);
+}
+
+/* Tarjeta de Colecciones */
+.collection-card {
+  /* Tope decorativo azul */
+  border-top: 5px solid var(--color-brand-main);
+}
+
+.card-block-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-footer-accent {
+  margin-top: auto;
+  background-color: var(--color-accent-light); /* Fondo rosado/bordó muy suave */
+  color: var(--color-accent); /* Texto Bordó */
+  padding: 1rem;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-top: 1px solid rgba(102, 0, 0, 0.1);
+}
+
+.card:hover .card-footer-accent {
+  background-color: var(--color-accent); /* Al hover, se vuelve sólido */
+  color: white; /* Texto blanco */
+  transition: background 0.3s, color 0.3s;
+}
+
+/* =========================================
+   5. Estados Vacíos
+   ========================================= */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+  background-color: var(--bg-card);
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--radius-lg);
+  color: var(--text-muted);
+}
+
+.reset-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--color-brand-main);
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.reset-link:hover {
+  color: var(--color-accent);
+}

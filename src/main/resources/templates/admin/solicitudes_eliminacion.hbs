@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar Solicitudes - MetaMapa</title>
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/solicitudes_eliminacion.css">
+</head>
+<body>
+
+{{>templates/partials/_header}}
+
+<main class="main-container" role="main" aria-labelledby="page-title">
+
+    <header class="page-header container">
+        <h1 id="page-title">Moderación de Contenido</h1>
+        <p class="subtitle">Gestiona las denuncias y bloqueos de hechos.</p>
+    </header>
+
+    <div class="container">
+
+        <section class="request-section" aria-labelledby="new-requests-title">
+            <h2 id="new-requests-title" class="section-title">
+                <span class="icon" aria-hidden="true">🔔</span> Nuevas solicitudes
+            </h2>
+
+            <div class="requests-grid">
+                {{#each solicitudes}}
+                    <article class="request-card {{#if this.esSpam}}card-spam{{/if}}">
+
+                        <div class="card-header">
+                            <h3 class="card-title">{{this.tituloHecho}}</h3>
+                            {{#if this.esSpam}}
+                                <span class="badge-spam">
+                                    <span aria-hidden="true">⚠️</span> SPAM DETECTADO
+                                </span>
+                            {{else}}
+                                <span class="badge-clean">Solicitud Legítima</span>
+                            {{/if}}
+                        </div>
+
+                        <div class="card-body">
+                            <strong class="label">Motivo de la denuncia:</strong>
+                            <p class="reason-text">"{{this.motivo}}"</p>
+                        </div>
+
+                        <div class="card-actions">
+                            <form action="/solicitudes/aceptar" method="POST" class="action-form">
+                                <input type="hidden" name="tituloHecho" value="{{this.tituloHecho}}" />
+                                <button type="submit" class="btn btn-danger" aria-label="Eliminar hecho permanentemente">
+                                    Aceptar (Eliminar)
+                                </button>
+                            </form>
+
+                            <form action="/solicitudes/rechazar" method="POST" class="action-form">
+                                <input type="hidden" name="tituloHecho" value="{{this.tituloHecho}}"/>
+                                <button type="submit" class="btn btn-primary" aria-label="Rechazar solicitud y conservar hecho">
+                                    Rechazar Solicitud
+                                </button>
+                            </form>
+                        </div>
+                    </article>
+                {{else}}
+                    <div class="empty-state">
+                        <span aria-hidden="true">✅</span>
+                        <p>No hay solicitudes pendientes. Todo limpio.</p>
+                    </div>
+                {{/each}}
+            </div>
+        </section>
+
+        <section class="request-section blocked-section" aria-labelledby="blocked-title">
+            <h2 id="blocked-title" class="section-title">
+                <span class="icon" aria-hidden="true">🔒</span> Hechos Bloqueados
+            </h2>
+
+            <div class="requests-grid">
+                {{#each hechosBloqueados}}
+                    <article class="request-card card-blocked">
+                        <div class="card-header">
+                            <h3 class="card-title">{{this.tituloHecho}}</h3>
+                            <span class="badge-blocked">Bloqueado</span>
+                        </div>
+
+                        <div class="card-body">
+                            <strong class="label">Motivo original:</strong>
+                            <p class="reason-text">{{this.motivo}}</p>
+                        </div>
+
+                        <div class="card-actions">
+                            <form action="/solicitudes/rechazar" method="POST" class="action-form">
+                                <input type="hidden" name="tituloHecho" value="{{this.tituloHecho}}" />
+                                <button type="submit" class="btn btn-primary full-width">
+                                    Desbloquear / Restaurar
+                                </button>
+                            </form>
+                        </div>
+                    </article>
+                {{else}}
+                    <div class="empty-state-simple">
+                        <p>No hay hechos en la lista de bloqueados.</p>
+                    </div>
+                {{/each}}
+            </div>
+        </section>
+
+    </div>
+
+</main>
+{{>templates/partials/_footer}}
+</body>
+</html>
