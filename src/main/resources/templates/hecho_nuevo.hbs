@@ -19,7 +19,7 @@
                 <h2 id="page-title">Registrar un Hecho</h2>
             </header>
 
-            <form action="/hecho_nuevo" method="POST" enctype="multipart/form-data" novalidate>
+            <form action="/hecho_nuevo" method="POST" enctype="multipart/form-data">
 
                 <div class="form-group">
                     <label for="titulo" class="form-label">Título del Hecho</label>
@@ -33,31 +33,63 @@
 
                 <div class="form-group">
                     <label for="provincia" class="form-label">Provincia</label>
-                    <input type="text" id="provincia" name="provincia" class="form-control" placeholder="Ej: Buenos Aires" required aria-required="true">
+                    <select id="provincia" name="provincia" class="form-control" required>
+                        <option value="">Seleccione una provincia</option>
+                        {{#each provincias}}
+                            <option value="{{this}}">{{this}}</option>
+                        {{/each}}
+                    </select>
                 </div>
 
                 <div class="form-row">
-                    <div class="form-group half-width">
+                    <div class="form-group">
                         <label for="latitud" class="form-label">Latitud</label>
-                        <input type="number" id="latitud" name="latitud" class="form-control" step="any" placeholder="-34.6037" required aria-required="true">
+                        <input
+                                type="number"
+                                id="latitud"
+                                name="latitud"
+                                class="form-control"
+                                step="any"
+                                min="-90"
+                                max="90"
+                                placeholder="-34.6037"
+                                required aria-required="true"
+                        >
+                        <span class="error-message">La latitud debe estar entre -90 y 90.</span>
                     </div>
-                    <div class="form-group half-width">
+
+                    <div class="form-group">
                         <label for="longitud" class="form-label">Longitud</label>
-                        <input type="number" id="longitud" name="longitud" class="form-control" step="any" placeholder="-58.3816" required aria-required="true">
+                        <input
+                                type="number"
+                                id="longitud"
+                                name="longitud"
+                                class="form-control"
+                                step="any"
+                                min="-180"
+                                max="180"
+                                placeholder="-58.3816"
+                                required aria-required="true"
+                        >
+                        <span class="error-message">La longitud debe estar entre -180 y 180.</span>
                     </div>
+
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group half-width">
-                        <label for="fechaDelSuceso" class="form-label">Fecha del suceso</label>
-                        <input type="datetime-local" id="fechaDelSuceso" name="fechaDelSuceso" class="form-control" required aria-required="true">
-                    </div>
+                <div class="form-group half-width">
+                    <label for="fechaDelSuceso" class="form-label">Fecha del suceso</label>
+                    <input type="datetime-local"
+                           id="fechaDelSuceso"
+                           name="fechaDelSuceso"
+                           class="form-control"
+                           required
+                           max="{{fechaActual}}">
+                </div>
 
                     <div class="form-group half-width">
                         <label for="categoria" class="form-label">Categoría</label>
                         <input type="text" id="categoria" name="categoria" class="form-control" placeholder="Ej: Seguridad, Infraestructura..." required aria-required="true">
                     </div>
-                </div>
 
                 <div class="form-group file-group">
                     <label for="archivo" class="form-label">Evidencia (Foto/Video/Audio)</label>

@@ -237,3 +237,17 @@ main {
         flex-direction: column;
     }
 }
+
+
+
+.error-message {
+    display: none;
+    color: #d9534f;
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+input:invalid + .error-message,
+textarea:invalid + .error-message {
+    display: block;
+}

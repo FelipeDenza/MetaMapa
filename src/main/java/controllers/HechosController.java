@@ -21,9 +21,9 @@ import java.util.stream.Collectors;
 import org.jetbrains.annotations.NotNull;
 import repositorios.RepositorioContribuyentes;
 import repositorios.RepositorioHechosDinamicos;
-import repositorios.RepositorioSolicitudes;
-import repositorios.RepositorioUsuarios;
+import dominio.Informacion.Ubicacion.Provincias;
 import io.javalin.http.UploadedFile;
+import repositorios.RepositorioUsuarios;
 import server.db.Bucket;
 
 public class HechosController  implements WithSimplePersistenceUnit {
@@ -76,6 +76,9 @@ public class HechosController  implements WithSimplePersistenceUnit {
     Map<String, Object> model = new HashMap<>();
     Rol userRol = ctx.sessionAttribute("user_rol");
 
+    String ahora = LocalDateTime.now().toString().substring(0,16); //para comparar la fecha que ingresa (0,16 es para que cumpla el formato YYYY-MM-DDTHH:MM)
+    model.put("fechaActual", ahora);
+    model.put("provincias",Provincias.values());
     model.put("esAdmin", userRol == Rol.ADMIN);
     model.put("estaLogueado", userRol != null);
 
@@ -88,6 +91,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
       RepositorioUsuarios repoUsuarios = RepositorioUsuarios.getInstance();
       RepositorioContribuyentes repoContribuyentes = RepositorioContribuyentes.getInstance();
       Bucket bucket = Bucket.getInstance();
+
 
 
       String fechaSucesoStr = ctx.formParam("fechaDelSuceso");
