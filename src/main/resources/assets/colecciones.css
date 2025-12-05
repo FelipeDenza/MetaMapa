@@ -5,19 +5,26 @@
     --color-bg-page: #FFFBF2;
     --color-bg-card: #ffffff;
 
-    /* Azul Magenta (Principal) */
-    --color-brand-main: #404eca;
-    --color-brand-light: #ecebff;
+    /* VIOLETA (Marca Principal) - Recuperado */
+    --color-brand-main: #4742A2;   /* Antes era azul #404eca */
+
+    /* Lila suave para fondos de etiquetas */
+    --color-brand-light: #efefff;  /* Tono lila suave */
+
+    /* Variable para versión oscura del violeta (para hovers) */
+    --color-brand-dark: #353185;
 
     /* Bordó (Acción) */
-    --color-accent: #da4c5a;
+    --color-accent: #da4c5a;       /* O puedes usar #660000 si prefieres el bordó más oscuro */
 
     --color-text-main: #121212;
     --color-text-muted: #595959;
     --color-border: #e0e0e0;
 
     --radius: 8px;
-    --shadow-card: 0 4px 10px rgba(71, 66, 162, 0.08);
+
+    /* La sombra ya tenía el tono violeta (71, 66, 162 es el RGB de #4742A2) */
+    --shadow-card: 0 4px 10px rgba(71, 66, 162, 0.12);
 }
 
 main {
@@ -219,7 +226,7 @@ main {
     color: white;
 }
 .btn-primary:hover {
-    background-color: #353185;
+    background-color: var(--color-brand-dark); /* Oscurece a violeta intenso */
 }
 
 /* Botón Acción (Tarjetas): Bordó */
@@ -238,7 +245,7 @@ main {
     border: 2px solid var(--color-brand-main);
 }
 .btn-secondary:hover {
-    background-color: var(--color-brand-light);
+    background-color: var(--color-brand-light); /* Fondo lila suave */
 }
 
 .btn-full {

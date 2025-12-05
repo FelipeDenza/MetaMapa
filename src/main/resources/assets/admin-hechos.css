@@ -1,22 +1,28 @@
 /* =========================================
-   1. Configuración Local
+   1. Configuración Local (Paleta Violeta)
    ========================================= */
 :root {
     /* Paleta Base */
     --color-bg-page: #FFFBF2;
     --color-bg-card: #ffffff;
-    --color-brand-main: #404eca;  /* Azul Magenta */
+
+    /* VIOLETA (Marca Principal) */
+    --color-brand-main: #4742A2;
+
+    /* Lila suave (para fondos de etiquetas/ubicación) */
+    --color-brand-light: #efefff;
+
     --color-text-main: #121212;
     --color-text-muted: #595959;
 
     /* Acciones Admin */
     --color-accept-bg: #15803d;   /* Verde Oscuro Accesible */
-    --color-reject-bg: #660000;   /* Bordó (Marca) */
+    --color-reject-bg: #da4c5a;   /* Usamos el Bordó/Rojo de la marca (Accent) */
     --color-modify-bg: #b45309;   /* Ámbar Oscuro (Warning) */
 
     --color-border: #d1d5db;
     --radius: 8px;
-    --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-card: 0 4px 6px rgba(71, 66, 162, 0.08); /* Sombra con tinte violeta */
 }
 
 .admin-container {
@@ -88,9 +94,9 @@
 }
 
 .pill-date {
-    background-color: #fff7ed;
-    color: #9a3412;
-    border-color: #ffedd5;
+    background-color: var(--color-brand-light); /* Fondo lila suave */
+    color: var(--color-brand-main);             /* Texto violeta */
+    border-color: transparent;
 }
 
 /* Cuerpo de la tarjeta */
@@ -124,10 +130,11 @@
     font-size: 0.9rem;
     color: var(--color-brand-main);
     margin-bottom: 0.5rem;
-    background: #f0f0ff;
+    background: var(--color-brand-light); /* Lila suave */
     display: inline-block;
-    padding: 0.2rem 0.5rem;
+    padding: 0.2rem 0.6rem;
     border-radius: 4px;
+    font-weight: 600;
 }
 
 .descripcion {
@@ -181,7 +188,7 @@
 }
 
 .btn-rechazar {
-    background-color: var(--color-reject-bg); /* Bordó */
+    background-color: var(--color-reject-bg); /* Usa el Bordó/Rojo definido */
 }
 
 /* Separador */
@@ -226,19 +233,22 @@
 }
 
 .modify-input:focus {
-    outline: 2px solid var(--color-modify-bg);
-    border-color: var(--color-modify-bg);
+    /* El foco ahora es Violeta para mantener marca */
+    outline: 2px solid var(--color-brand-main);
+    border-color: var(--color-brand-main);
 }
 
+/* Botón Modificar: Outline Violeta en lugar de Ámbar */
+/* Esto lo hace ver más "profesional/admin" y menos alerta */
 .btn-modificar {
     background-color: white;
-    color: var(--color-modify-bg);
-    border: 2px solid var(--color-modify-bg);
+    color: var(--color-brand-main);
+    border: 2px solid var(--color-brand-main);
 }
 
 .btn-modificar:hover {
-    background-color: var(--color-modify-bg);
-    color: white;
+    background-color: var(--color-brand-light);
+    color: var(--color-brand-main);
 }
 
 /* =========================================
