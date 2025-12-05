@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/assets/main.css">
     <link rel="stylesheet" href="/assets/home.css">
+    <link rel="stylesheet" href="/assets/snackbar.css">
 
     <title>MetaMapa - Explorar</title>
 </head>
@@ -66,18 +67,30 @@
                     </div>
                 {{/each}}
             </div>
+
+            {{!-- Botones de ver más / ver menos --}}
+            <div class="view-more-container" style="margin-top: 20px; text-align: center;">
+                {{#unless verTodos}}
+                    <a href="/home?verTodos=true" class="btn-view-more">Ver todos »</a>
+                {{/unless}}
+
+                {{#if verTodos}}
+                    <a href="/home" class="btn-view-more">« Ver menos</a>
+                {{/if}}
+            </div>
+
         </div>
     </section>
 
     {{#if estaLogueado}}
         <section class="collections-section">
             <div class="container">
-                <h2 class="section-title">Tus Colecciones</h2>
+                <h2 class="section-title">Colecciones</h2>
 
                 <div class="cards-grid">
                     {{#each colecciones}}
                         <article class="card collection-card">
-                            <a href="/admin/colecciones/{{this.id}}/hechos" class="card-block-link">
+                            <a href="colecciones/{{this.id}}/hechos" class="card-block-link">
                                 <div class="card-body">
                                     <h3 class="card-title">{{this.titulo}}</h3>
                                     <p class="card-text">{{this.descripcion}}</p>
@@ -95,6 +108,10 @@
                 </div>
             </div>
         </section>
+    {{/if}}
+
+    {{#if flash}}
+        <div id="snackbar">{{flash}}</div>
     {{/if}}
 
 </main>

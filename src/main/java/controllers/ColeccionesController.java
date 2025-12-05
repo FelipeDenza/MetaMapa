@@ -27,10 +27,6 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
 
 
   public void crear(Context ctx) {
-
-
-
-
     withTransaction(() -> {
     RepositorioColeccion rc = RepositorioColeccion.getInstance();
     RepositorioFuente rf = RepositorioFuente.getInstance();
@@ -43,9 +39,6 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
     String fechaFinStr = ctx.formParam("fechaFin");
 
     TipoConsenso filtroConsenso = TipoConsenso.valueOf(ctx.formParam("filtroConsenso"));
-
-
-
 
     List<Criterio> criterios = new ArrayList<>();
     if (categoria != null && !categoria.isEmpty()) {
@@ -109,6 +102,8 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
     });
 
 
+    ctx.sessionAttribute("flash", "Se creó la colección correctamente");
+
     ctx.redirect("/admin/colecciones");
   }
 
@@ -131,8 +126,6 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
   }
 
   public Map<String, Object> mostrarColecciones(Context ctx){
-
-
     Map<String, Object> model = new HashMap<>();
 
     withTransaction(() -> {
@@ -140,9 +133,14 @@ public class ColeccionesController  implements WithSimplePersistenceUnit {
       RepositorioFuente rf = RepositorioFuente.getInstance();
       List<Fuente>  listaDeFuentes = rf.getAllFuentes();
 
+      String flash = ctx.sessionAttribute("flash");
+      if (flash != null) {
+        model.put("flash", flash);
+        ctx.sessionAttribute("flash", null);
+      }
 
 
-    Rol userRol = ctx.sessionAttribute("user_rol");
+      Rol userRol = ctx.sessionAttribute("user_rol");
 
     model.put("esAdmin", userRol == Rol.ADMIN);
     model.put("estaLogueado", userRol != null);

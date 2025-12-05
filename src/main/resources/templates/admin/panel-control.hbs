@@ -19,13 +19,12 @@
             <p class="subtitle">Accede rápidamente a la configuración de cada colección.</p>
 
             <form action="/colecciones" method="GET" class="search-form" role="search">
-                <label for="searchTitulo" class="visually-hidden">Buscar colección por título</label>
                 <div class="search-group">
                     <input type="text"
                            id="searchTitulo"
                            name="likeTitulo"
                            class="search-input"
-                           placeholder="Buscar colección..."
+                           placeholder="Buscar colección por título..."
                            value="{{ likeTitulo }}">
                     <button type="submit" class="btn-search">
                         <span aria-hidden="true">🔍</span> Buscar

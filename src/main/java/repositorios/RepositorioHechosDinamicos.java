@@ -112,4 +112,12 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
     return entityManager().find(HechoDinamico.class, id);
   }
 
+
+  public List<HechoDinamico> ultimos(int cantidad) {
+    return entityManager()
+        .createQuery("SELECT h FROM HechoDinamico h ORDER BY h.fechaCreacion DESC", HechoDinamico.class)
+        .setMaxResults(cantidad)
+        .getResultList();
+  }
+
 }

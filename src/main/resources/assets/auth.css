@@ -184,5 +184,5 @@ body {
 
 .link-accent:focus-visible {
     outline: var(--focus-width) solid var(--color-brand-main); /* Foco azul inverso */
-    border-radius: 2px;
+    border-radius: 2px;
 }

@@ -259,3 +259,41 @@ body {
 .reset-link:hover {
   color: var(--color-accent);
 }
+
+
+/* =========================================
+   Ver todos / Ver menos
+   ========================================= */
+
+.view-more-container {
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+  display: flex;
+  justify-content: flex-start; /* Cambiar a flex-end para alinearlo a la derecha */
+}
+
+/* Botón más pequeño */
+.btn-view-more {
+  display: inline-block;
+  background-color: var(--color-brand-main);
+  color: white;
+  padding: 0.45rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+  transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--shadow-card);
+}
+
+.btn-view-more:hover {
+  background-color: var(--color-brand-dark);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+}
+/* Active */
+.btn-view-more:active {
+  transform: translateY(0);
+}
+

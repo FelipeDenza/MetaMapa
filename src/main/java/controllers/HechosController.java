@@ -59,18 +59,15 @@ public class HechosController  implements WithSimplePersistenceUnit {
   public Map<String, Object>  showSolicitudEliminacion(Context ctx) {
     String tituloDelHecho = ctx.queryParam("tituloDelHecho");
 
-
     Map<String, Object> model = new HashMap<>();
     model.put("tituloDelHecho", tituloDelHecho);
     Rol userRol = ctx.sessionAttribute("user_rol");
 
     model.put("esAdmin", userRol == Rol.ADMIN);
     model.put("estaLogueado", userRol != null);
+
     return model;
   }
-
-
-
 
   public Map<String, Object>  FormHechoDinamica(Context ctx) {
     Map<String, Object> model = new HashMap<>();
@@ -160,6 +157,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
             urlDeImagen
         );
 
+        ctx.sessionAttribute("flash", "Se envió la solicitud de creación correctamente");
         repoHechos.guardar(hecho);
       });
 
@@ -173,7 +171,6 @@ public class HechosController  implements WithSimplePersistenceUnit {
       ctx.status(500).result("Error interno al crear el hecho: " + e.getMessage());
     }
   }
-
 
   public void mostrarHistorialUsuario(Context ctx) {
 
@@ -226,7 +223,6 @@ public class HechosController  implements WithSimplePersistenceUnit {
     ctx.render("historial-hechos.hbs", model);
   }
 
-
   public void mostrarHechosPendientes(Context ctx) {
 try{
   System.out.println("mostrarHechosPendientes");
@@ -236,8 +232,14 @@ try{
   List<HechoDinamico> pendientes = repo.buscarPendientesConAutor();
 
   Map<String, Object> model = new HashMap<>();
-  model.put("hechosPendientes", pendientes);
 
+  String flash = ctx.sessionAttribute("flash");
+  if (flash != null) {
+    model.put("flash", flash);
+    ctx.sessionAttribute("flash", null);
+  }
+
+  model.put("hechosPendientes", pendientes);
   Rol userRol = ctx.sessionAttribute("user_rol");
   model.put("esAdmin", userRol == Rol.ADMIN);
   model.put("estaLogueado", userRol != null);
@@ -248,7 +250,6 @@ try{
   throw new RuntimeException(e);
 }
   }
-
 
   public void aceptarHecho(Context ctx) {
     try{
@@ -274,7 +275,9 @@ try{
 
       });
 
-      ctx.redirect("/");
+      ctx.sessionAttribute("flash", "Hecho aceptado");
+
+      ctx.redirect("/admin/solicitudes_hechos");
     }catch(Exception e){
       e.printStackTrace();
       ctx.status(500);
@@ -302,7 +305,9 @@ try{
 
       });
 
-      ctx.redirect("/");
+      ctx.sessionAttribute("flash", "Hecho devuelto para modificaciones");
+
+      ctx.redirect("/admin/solicitudes_hechos");
     }catch(Exception e){
       e.printStackTrace();
       ctx.status(500);
@@ -329,8 +334,10 @@ try{
 
       });
 
-      ctx.redirect("/");
-    }catch(Exception e){
+      ctx.sessionAttribute("flash", "Hecho rechazado");
+
+      ctx.redirect("/admin/solicitudes_hechos");}
+    catch(Exception e){
       e.printStackTrace();
       ctx.status(500);
     }

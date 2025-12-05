@@ -12,6 +12,8 @@ import controllers.SessionController;
 import controllers.SolicitudesEliminacionController;
 import io.javalin.Javalin;
 import controllers.HomeController;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Router {
 
@@ -28,7 +30,19 @@ public class Router {
     PanelController panelController = new PanelController();
     EstadisticasController estadisticasController = new EstadisticasController();
 
-    app.get("/home", ctx -> ctx.render("home.hbs", controller.index(ctx)));
+    app.get("/home", ctx -> {
+      //lo de flash son los mensajes del snackbar
+
+      String flash = ctx.sessionAttribute("flash");
+
+      ctx.sessionAttribute("flash", null);
+
+      Map<String, Object> model = controller.index(ctx);
+      model.put("flash", flash);
+
+      ctx.render("home.hbs", model);
+    });
+
     app.get("/", ctx -> ctx.redirect("/home"));
 
     app.get("/hecho/{id}", ctx -> ctx.render("hecho.hbs", hController.mostrarHecho(ctx)));
@@ -68,7 +82,7 @@ public class Router {
     app.post("/admin/colecciones/crear",
         coleccionesController::crear, ADMIN);
 
-    app.get("/admin/colecciones/{id}/hechos",
+    app.get("colecciones/{id}/hechos",
         ctx -> ctx.render("admin/detalle-coleccion.hbs",
             coleccionesController.mostrarHechosColeccion(ctx)), USER);
 

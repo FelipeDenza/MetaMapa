@@ -6,8 +6,26 @@
     <link rel="stylesheet" href="/assets/main.css">
     <link rel="stylesheet" href="/assets/hecho.css">
 
+
+    <script>
+        function initMap() {
+            const lat = parseFloat("{{latitud}}");
+            const lng = parseFloat("{{longitud}}");
+
+            const map = new google.maps.Map(document.getElementById("map"), {
+                center: { lat: lat, lng: lng },
+                zoom: 14,
+            });
+
+            new google.maps.Marker({
+                position: { lat: lat, lng: lng },
+                map: map
+            });
+        }
+    </script>
+
     <script async
-            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC6SKnffDsI1VL7aRstV7wE-79ibP0BGl0&callback=console.debug&libraries=maps,marker&v=beta">
+            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC6SKnffDsI1VL7aRstV7wE-79ibP0BGl0&callback=initMap&libraries=maps,marker&v=beta">
     </script>
 
     <title>MetaMapa - {{titulo}}</title>

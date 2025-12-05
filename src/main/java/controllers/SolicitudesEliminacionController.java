@@ -26,6 +26,11 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
     RepositorioSolicitudes rs = RepositorioSolicitudes.getInstance();
     Map<String, Object> model = new HashMap<>();
 
+    String flash = ctx.sessionAttribute("flash");
+    if (flash != null) {
+      model.put("flash", flash);
+      ctx.sessionAttribute("flash", null);
+    }
           List<SolicitudEliminacion> solicitudes = rs.getSolicitudesPendientes();
 
           List<SolicitudEliminacion> sBloqueados = rs.getTitulosBloqueados();
@@ -36,7 +41,6 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
           model.put("esAdmin", userRol == Rol.ADMIN);
           model.put("estaLogueado", userRol != null);
           model.put("solicitudes", solicitudes);
-
          model.put("hechosBloqueados", sBloqueados);
 
     return model;
@@ -67,6 +71,8 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
         repoSolicitudes.agregar(solicitud);
       });
 
+      ctx.sessionAttribute("flash", "Se creó la solicitud de eliminación correctamente");
+
       ctx.redirect("/");
     }catch(Exception e){
       e.printStackTrace();
@@ -74,8 +80,6 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
     }
 
   }
-
-  //cambiar estado de hecho?
 
   public void aceptarSolicitud(Context ctx) {
     withTransaction(() -> {
@@ -98,7 +102,10 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
         repo.agregar(solicitud);
       }
     });
-    ctx.redirect("/home");
+
+    ctx.sessionAttribute("flash", "Se aceptó la solicitud de eliminación correctamente");
+
+    ctx.redirect("/admin/solicitudes_eliminacion");
   }
 
   public void rechazarSolicitud(Context ctx) {
@@ -115,7 +122,10 @@ public class SolicitudesEliminacionController implements WithSimplePersistenceUn
         repo.agregar(solicitud);
       }
     });
-    ctx.redirect("/home");
+
+    ctx.sessionAttribute("flash", "Se rechazó la solicitud de eliminación correctamente");
+
+    ctx.redirect("/admin/solicitudes_eliminacion");
   }
 
 

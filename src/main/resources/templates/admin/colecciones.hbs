@@ -6,6 +6,7 @@
     <title>Gestión de Colecciones - MetaMapa</title>
     <link rel="stylesheet" href="/assets/main.css">
     <link rel="stylesheet" href="/assets/colecciones.css">
+    <link rel="stylesheet" href="/assets/snackbar.css">
 </head>
 <body>
 
@@ -46,7 +47,7 @@
                             </div>
 
                             <div class="card-footer">
-                                <a href="/admin/colecciones/{{this.id}}/hechos" class="btn btn-action btn-full">
+                                <a href="colecciones/{{this.id}}/hechos" class="btn btn-action btn-full">
                                     Ver Detalles
                                 </a>
                             </div>
@@ -85,6 +86,9 @@
             </aside>
 
         </div>
+        {{#if flash}}
+            <div id="snackbar">{{flash}}</div>
+        {{/if}}
     </div>
 </main>
 

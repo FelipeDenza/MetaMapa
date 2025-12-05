@@ -6,6 +6,7 @@
     <title>Administrar Solicitudes - MetaMapa</title>
     <link rel="stylesheet" href="/assets/main.css">
     <link rel="stylesheet" href="/assets/solicitudes_eliminacion.css">
+    <link rel="stylesheet" href="/assets/snackbar.css">
 </head>
 <body>
 
@@ -104,8 +105,10 @@
                 {{/each}}
             </div>
         </section>
-
     </div>
+    {{#if flash}}
+        <div id="snackbar">{{flash}}</div>
+    {{/if}}
 
 </main>
 {{>templates/partials/_footer}}

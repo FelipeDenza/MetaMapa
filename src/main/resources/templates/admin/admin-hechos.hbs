@@ -6,6 +6,7 @@
     <title>Administrar Hechos - MetaMapa</title>
     <link rel="stylesheet" href="/assets/main.css">
     <link rel="stylesheet" href="/assets/admin-hechos.css">
+    <link rel="stylesheet" href="/assets/snackbar.css">
 </head>
 
 <body>
@@ -89,7 +90,9 @@
                 </div>
             {{/each}}
         </div>
-
+        {{#if flash}}
+            <div id="snackbar">{{flash}}</div>
+        {{/if}}
     </div>
 </main>
 
