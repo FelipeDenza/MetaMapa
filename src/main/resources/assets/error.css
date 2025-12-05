@@ -1,15 +1,22 @@
 /* =========================================
-   Estilos de la Página de Error
+   Estilos de la Página de Error (Versión Violeta)
    ========================================= */
 :root {
     --color-bg-page: #FFFBF2;
     --color-bg-card: #ffffff;
-    --color-brand-main: #404eca;  /* Azul Magenta */
-    --color-accent: #da4c5a;      /* Bordó */
+
+    /* VIOLETA (Marca Principal) */
+    --color-brand-main: #4742A2;
+
+    /* BORDÓ (Acento/Error) - Tono coherente con el resto */
+    --color-accent: #da4c5a;
+
     --color-text-main: #121212;
     --color-text-muted: #595959;
     --color-border: #d1d5db;
     --radius: 12px;
+
+    /* Sombra con tinte violeta */
     --shadow-card: 0 8px 30px rgba(71, 66, 162, 0.15);
 }
 
@@ -29,7 +36,7 @@
     text-align: center;
     border-radius: var(--radius);
     border: 1px solid var(--color-border);
-    /* Borde superior rojo/bordó para indicar error */
+    /* Borde superior ROJO/BORDÓ para indicar error (semántica correcta) */
     border-top: 6px solid var(--color-accent);
     box-shadow: var(--shadow-card);
 }
@@ -53,9 +60,10 @@
 
 /* Textos */
 .error-title {
-    color: var(--color-brand-main);
+    color: var(--color-brand-main); /* Título en Violeta */
     font-size: 2rem;
     margin: 0 0 1rem 0;
+    font-weight: 800;
 }
 
 .error-message {
@@ -63,7 +71,7 @@
     font-size: 1.1rem;
     line-height: 1.6;
     margin-bottom: 2rem;
-    background-color: #fff5f5; /* Fondo rojo muy suave */
+    background-color: #fff5f5; /* Fondo rojo muy suave para el mensaje */
     padding: 1rem;
     border-radius: 8px;
     border: 1px dashed var(--color-accent);
@@ -84,18 +92,23 @@
     cursor: pointer;
     border: none;
     font-size: 1rem;
-    transition: transform 0.1s;
+    transition: transform 0.1s, background-color 0.2s;
 }
 
 .btn:hover {
     transform: translateY(-2px);
 }
 
+/* Botón "Ir al Inicio": Violeta */
 .btn-primary {
     background-color: var(--color-brand-main);
     color: white;
 }
+.btn-primary:hover {
+    background-color: #353185; /* Violeta oscuro al hover */
+}
 
+/* Botón "Volver atrás": Outline */
 .btn-secondary {
     background-color: transparent;
     color: var(--color-text-muted);
@@ -103,8 +116,8 @@
 }
 
 .btn-secondary:hover {
-    border-color: var(--color-text-main);
-    color: var(--color-text-main);
+    border-color: var(--color-brand-main);
+    color: var(--color-brand-main);
 }
 
 /* Código técnico (ej: 404, 500) */
