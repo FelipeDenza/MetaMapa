@@ -10,6 +10,7 @@ import dominio.contribuyentePreg.Contribuyente;
 import dominio.contribuyentePreg.ContribuyenteIdentificado;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import io.javalin.http.Context;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -157,7 +158,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
             urlDeImagen
         );
 
-        ctx.sessionAttribute("flash", "Se envió la solicitud de creación correctamente");
+        ctx.sessionAttribute("flash", "Se envió la solicitud correctamente");
         repoHechos.guardar(hecho);
       });
 
@@ -213,7 +214,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
         .collect(Collectors.toList());
 
 }
-//    System.out.println("A evaluar es: " + aEvaluar);
+
     model.put("a_evaluar", aEvaluar);
     model.put("a_modificar", aModificar);
     model.put("aceptados", aceptados);
@@ -343,5 +344,73 @@ try{
     }
   }
 
+  public void mostrarFormularioEdicion(Context ctx) {
+    try {
+      Long id = ctx.pathParamAsClass("id", Long.class).getOrDefault(null);
+
+      RepositorioHechosDinamicos repo = RepositorioHechosDinamicos.getInstance();
+      HechoDinamico hecho = repo.buscarPorId(id);
+
+      if (hecho == null) {
+        ctx.status(404).result("Hecho no encontrado");
+        return;
+      }
+
+      Map<String, Object> model = new HashMap<>();
+      model.put("id", hecho.getId());
+      model.put("titulo", hecho.getTitulo());
+      model.put("descripcion", hecho.getDescripcion());
+      model.put("categoria", hecho.getCategoria());
+      model.put("fechaDelSuceso", hecho.getFecha());
+      model.put("provincia", hecho.getProvincia());
+      model.put("latitud", hecho.getUbicacion().getLatitud());
+      model.put("longitud", hecho.getUbicacion().getLongitud());
+      model.put("nombreArchivo", hecho.getNombreArchivo());
+
+      // lista del enum para el combo
+      model.put("provincias", Provincias.values());
+
+      // para el límite max del datetime-local
+      model.put("fechaActual", LocalDateTime.now().toString());
+
+      ctx.render("editar-hecho.hbs", model);
+
+    } catch (Exception e) {
+      e.printStackTrace();
+      ctx.status(500).result("Error mostrando formulario: " + e.getMessage());
+    }
+  }
+
+  public void editarHechoDinamico(Context ctx) {
+    try {
+      Long id = ctx.pathParamAsClass("id", Long.class).getOrDefault(null);
+
+      RepositorioHechosDinamicos repo = RepositorioHechosDinamicos.getInstance();
+
+      withTransaction(() -> {
+        HechoDinamico hechoViejo = repo.buscarPorId(id);
+
+        if (hechoViejo == null) {
+          throw new RuntimeException("Hecho no encontrado con id " + id);
+        }
+
+        repo.borrar(hechoViejo);
+      });
+
+      // ahora se crea uno nuevo con los datos enviados en el formulario
+      crearHechoDinamico(ctx);
+
+      ctx.redirect("/home");
+
+    } catch (Exception e) {
+      e.printStackTrace();
+      ctx.status(500).result("Error al editar el hecho: " + e.getMessage());
+    }
+  }
+
+
+
 
 }
+
+

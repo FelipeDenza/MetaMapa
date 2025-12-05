@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/editar-hecho.css">
+
+    <script>
+        function initMap() {
+            const lat = parseFloat("{{latitud}}") || 0;
+            const lng = parseFloat("{{longitud}}") || 0;
+
+            const map = new google.maps.Map(document.getElementById("map"), {
+                center: { lat: lat, lng: lng },
+                zoom: 13,
+            });
+
+            new google.maps.Marker({
+                position: { lat: lat, lng: lng },
+                map: map
+            });
+        }
+    </script>
+
+    <script async
+            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC6SKnffDsI1VL7aRstV7wE-79ibP0BGl0&callback=initMap">
+    </script>
+
+    <title>Editar Hecho #{{id}}</title>
+</head>
+<body>
+
+{{>templates/partials/_header}}
+
+<main id="main-content">
+    <div class="container">
+
+        <div class="edit-card">
+            <header>
+                <h2>Editar Hecho #{{id}}</h2>
+            </header>
+
+            <form method="POST" action="/hechos/{{id}}/editar" enctype="multipart/form-data">
+
+                <div class="edit-grid">
+
+                    <div>
+                        <div class="form-group">
+                            <label for="titulo">Título</label>
+                            <input type="text" id="titulo" name="titulo" value="{{titulo}}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descripcion">Descripción</label>
+                            <textarea id="descripcion" name="descripcion" rows="4" required>{{descripcion}}</textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="categoria">Categoría</label>
+                            <input type="text" id="categoria" name="categoria" value="{{categoria}}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fechaDelSuceso">Fecha del suceso</label>
+                            <input type="datetime-local" id="fechaDelSuceso" name="fechaDelSuceso" value="{{fechaDelSuceso}}" max="{{fechaActual}}">
+                        </div>
+
+                        <h3>Ubicación</h3>
+
+                        <div class="form-group">
+                            <label for="provincia">Provincia</label>
+
+                            <select id="provincia" name="provincia">
+                                {{#each provincias}}
+                                    <option value="{{this}}" {{#ifEquals this ../provincia}}selected{{/ifEquals}}>
+                                        {{this}}
+                                    </option>
+                                {{/each}}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="latitud">Latitud</label>
+                            <input type="number" id="latitud" name="latitud" step="any" min="-90" max="90" value="{{latitud}}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="longitud">Longitud</label>
+                            <input type="number" id="longitud" name="longitud" step="any" min="-180" max="180" value="{{longitud}}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="archivo">Nueva evidencia (opcional)</label>
+                            <input type="file" id="archivo" name="archivo" accept="image/*,video/*,audio/*">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit">Guardar cambios</button>
+                            <a href="/hechos/{{id}}">Cancelar</a>
+                        </div>
+                    </div>
+
+                    <aside>
+                        {{#if nombreArchivo}}
+                            <img src="{{nombreArchivo}}" class="image-preview">
+                        {{/if}}
+
+                        <div id="map" class="mapa"></div>
+                    </aside>
+
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</main>
+
+{{>templates/partials/_footer}}
+
+</body>
+</html>

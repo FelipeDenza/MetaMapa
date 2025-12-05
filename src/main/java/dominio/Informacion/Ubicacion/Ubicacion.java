@@ -46,6 +46,8 @@ public class Ubicacion {
     this.latitud = latitud;
   }
 
+  public void setProvincia(String provincia){this.provincia = provincia;}
+
   public void setPais(String pais) {
     this.pais = pais;
   }

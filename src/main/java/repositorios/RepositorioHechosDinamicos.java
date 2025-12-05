@@ -120,4 +120,11 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
         .getResultList();
   }
 
+  public void borrar(HechoDinamico hecho) {
+    entityManager().remove(
+        entityManager().contains(hecho) ? hecho : entityManager().merge(hecho)
+    );
+  }
+
+
 }

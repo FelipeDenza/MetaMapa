@@ -69,6 +69,10 @@ public class Router {
 
     app.get("/user/mis_hechos", hController::mostrarHistorialUsuario, USER);
 
+    app.get("/hechos/{id}/editar", hController::mostrarFormularioEdicion, USER);
+
+    app.post("/hechos/{id}/editar", hController::editarHechoDinamico, USER);
+
     app.get("/admin/colecciones",
         ctx -> ctx.render("admin/colecciones.hbs",
             coleccionesController.mostrarColecciones(ctx)),

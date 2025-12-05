@@ -112,25 +112,29 @@ public class Hecho {
     return id;
   }
 
-  protected void setTitulo(String titulo) {
+  public void setTitulo(String titulo) {
     this.titulo = titulo;
   }
 
-  protected void setDescripcion(String descripcion) {
+  public void setDescripcion(String descripcion) {
     this.descripcion = descripcion;
   }
 
-  protected void setUbicacion(Ubicacion ubicacion) {
+  public void setUbicacion(Ubicacion ubicacion) {
     this.ubicacion = ubicacion;
   }
 
-  protected void setCategoria(String categoria) {
+  public void setCategoria(String categoria) {
     this.categoria = categoria;
   }
 
-  protected void setFecha(LocalDateTime fechaDelSuceso) {
+  public void setFecha(LocalDateTime fechaDelSuceso) {
     this.fechaDelSuceso = fechaDelSuceso;
   }
+
+  public LocalDateTime getFecha(){return fechaDelSuceso;}
+
+  public void setProvincia(String provincia) {this.ubicacion.setProvincia(provincia);}
 
   public String getProvincia() {
     return ubicacion.getProvincia();
