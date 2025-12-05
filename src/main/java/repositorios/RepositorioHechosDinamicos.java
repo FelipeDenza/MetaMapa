@@ -6,6 +6,10 @@ import dominio.Informacion.HechoDinamico;
 import dominio.Solicitud.SolicitudEliminacion;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import java.util.List;
+import java.util.function.Consumer;
+import javax.persistence.CacheRetrieveMode;
+import javax.persistence.CacheStoreMode;
+import javax.persistence.EntityManager;
 import javax.persistence.NoResultException;
 import javax.persistence.Query;
 import javax.persistence.TypedQuery;
@@ -82,16 +86,18 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
   }
   public List<HechoDinamico> buscarPorUsuario(Long id) {
 
+    String hql = "FROM HechoDinamico h " +
+        "LEFT JOIN FETCH h.autor " +
+        "WHERE h.autor.usuario.id = :id";
 
-    String hql = "FROM HechoDinamico h WHERE h.autor.usuario.id = :id";
-
-    Query query = entityManager().createQuery(hql, HechoDinamico.class);
-
-    query.setParameter("id", id);
-
-    return query.getResultList();
-
+    return entityManager().createQuery(hql, HechoDinamico.class)
+        .setParameter("id", id)
+        .setHint("javax.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS)
+        .setHint("javax.persistence.cache.storeMode", CacheStoreMode.REFRESH)
+        .getResultList();
   }
+
+
 
 
   public void cambiarEstadoHecho(HechoDinamico hecho) {
@@ -105,6 +111,7 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
 
     return entityManager().createQuery(hql, HechoDinamico.class)
         .setParameter("estado", EstadoHechoDinamico.AEVALUAR)
+        .setHint("javax.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS)
         .getResultList();
   }
 
@@ -124,6 +131,20 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
     entityManager().remove(
         entityManager().contains(hecho) ? hecho : entityManager().merge(hecho)
     );
+  }
+
+  public void editarHecho(Consumer<EntityManager> work) {
+    EntityManager em = entityManager();
+
+    try {
+      em.getTransaction().begin();
+      work.accept(em);
+      em.getTransaction().commit();
+
+    } catch (Exception e) {
+      em.getTransaction().rollback();
+      throw e;
+    }
   }
 
 

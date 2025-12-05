@@ -35,9 +35,11 @@
                     <label for="provincia" class="form-label">Provincia</label>
                     <select id="provincia" name="provincia" class="form-control" required>
                         <option value="">Seleccione una provincia</option>
+
                         {{#each provincias}}
                             <option value="{{this}}">{{this}}</option>
                         {{/each}}
+
                     </select>
                 </div>
 

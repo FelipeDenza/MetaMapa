@@ -115,4 +115,10 @@ public class HechoDinamico extends Hecho {
   public void setNombreArchivo(String nombreArchivo){this.nombreArchivo = nombreArchivo;}
 
   public String getComentario() {return comentario;}
+
+  public void setEstado(EstadoHechoDinamico estado) {this.estado = estado;}
+
+  public void setAutor(Contribuyente autor){this.autor = autor;}
+
+  public Contribuyente getAutor(){return autor;}
 }

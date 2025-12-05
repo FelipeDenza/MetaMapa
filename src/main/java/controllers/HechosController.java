@@ -12,6 +12,7 @@ import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
 import io.javalin.http.Context;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -19,6 +20,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import javax.persistence.EntityManager;
+import org.hibernate.boot.model.source.spi.EmbeddableSourceContributor;
 import org.jetbrains.annotations.NotNull;
 import repositorios.RepositorioContribuyentes;
 import repositorios.RepositorioHechosDinamicos;
@@ -70,18 +73,21 @@ public class HechosController  implements WithSimplePersistenceUnit {
     return model;
   }
 
-  public Map<String, Object>  FormHechoDinamica(Context ctx) {
+  public Map<String, Object> FormHechoDinamica(Context ctx) {
     Map<String, Object> model = new HashMap<>();
     Rol userRol = ctx.sessionAttribute("user_rol");
 
-    String ahora = LocalDateTime.now().toString().substring(0,16); //para comparar la fecha que ingresa (0,16 es para que cumpla el formato YYYY-MM-DDTHH:MM)
+    String ahora = LocalDateTime.now().toString().substring(0,16);
     model.put("fechaActual", ahora);
-    model.put("provincias",Provincias.values());
+
+    model.put("provincias", Provincias.values());
+
     model.put("esAdmin", userRol == Rol.ADMIN);
     model.put("estaLogueado", userRol != null);
 
     return model;
   }
+
 
   public void crearHechoDinamico(Context ctx) {
     try {
@@ -174,9 +180,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
   }
 
   public void mostrarHistorialUsuario(Context ctx) {
-
     Long userId = ctx.sessionAttribute("user_id");
-
 
     if (userId == null) {
       ctx.redirect("/login?error=unauthorized");
@@ -187,6 +191,12 @@ public class HechosController  implements WithSimplePersistenceUnit {
     Rol userRol = ctx.sessionAttribute("user_rol");
     model.put("esAdmin", userRol == Rol.ADMIN);
     model.put("estaLogueado", userRol != null);
+
+    String flash = ctx.sessionAttribute("flash");
+    if (flash != null) {
+      model.put("flash", flash);
+      ctx.sessionAttribute("flash", null);
+    }
 
     RepositorioHechosDinamicos rp = RepositorioHechosDinamicos.getInstance();
     List<HechoDinamico> todosMisHechos = rp.buscarPorUsuario(userId);
@@ -356,22 +366,33 @@ try{
         return;
       }
 
+      DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
+      String fechaFormateada = hecho.getFechaDelSuceso().format(formatter);
+
+
       Map<String, Object> model = new HashMap<>();
       model.put("id", hecho.getId());
       model.put("titulo", hecho.getTitulo());
       model.put("descripcion", hecho.getDescripcion());
       model.put("categoria", hecho.getCategoria());
-      model.put("fechaDelSuceso", hecho.getFecha());
-      model.put("provincia", hecho.getProvincia());
+      model.put("fechaDelSuceso", fechaFormateada); //
+      model.put("provincia", hecho.getUbicacion().getProvincia().toString());
       model.put("latitud", hecho.getUbicacion().getLatitud());
       model.put("longitud", hecho.getUbicacion().getLongitud());
       model.put("nombreArchivo", hecho.getNombreArchivo());
 
-      // lista del enum para el combo
-      model.put("provincias", Provincias.values());
+      List<Map<String, Object>> provinciasList = new ArrayList<>();
+      for (Provincias p : Provincias.values()) {
+        Map<String, Object> item = new HashMap<>();
+        item.put("nombre", p.name());
+        item.put("selected", p.name().equals(hecho.getUbicacion().getProvincia().toString()));
+        provinciasList.add(item);
+      }
 
-      // para el límite max del datetime-local
-      model.put("fechaActual", LocalDateTime.now().toString());
+      model.put("provincias", provinciasList);
+
+
+      model.put("fechaActual", LocalDateTime.now().format(formatter));
 
       ctx.render("editar-hecho.hbs", model);
 
@@ -383,33 +404,91 @@ try{
 
   public void editarHechoDinamico(Context ctx) {
     try {
-      Long id = ctx.pathParamAsClass("id", Long.class).getOrDefault(null);
+      RepositorioHechosDinamicos repoHechos = RepositorioHechosDinamicos.getInstance();
+      RepositorioUsuarios repoUsuarios = RepositorioUsuarios.getInstance();
+      RepositorioContribuyentes repoContribuyentes = RepositorioContribuyentes.getInstance();
+      Bucket bucket = Bucket.getInstance();
 
-      RepositorioHechosDinamicos repo = RepositorioHechosDinamicos.getInstance();
+      Long idHechoViejo = Long.parseLong(ctx.pathParam("id"));
+      HechoDinamico hechoViejo = repoHechos.buscarPorId(idHechoViejo);
 
-      withTransaction(() -> {
-        HechoDinamico hechoViejo = repo.buscarPorId(id);
+      if (hechoViejo == null) {
+        ctx.status(404).result("No existe el hecho a modificar");
+        return;
+      }
 
-        if (hechoViejo == null) {
-          throw new RuntimeException("Hecho no encontrado con id " + id);
-        }
+      // --- parámetros del form ---
+      String fechaSucesoStr = ctx.formParam("fechaDelSuceso");
+      boolean esAnonimo = Boolean.parseBoolean(ctx.formParam("esAnonimo"));
+      String latStr = ctx.formParam("latitud");
+      String lonStr = ctx.formParam("longitud");
+      String categoria = ctx.formParam("categoria");
+      String descripcion = ctx.formParam("descripcion");
+      String titulo = ctx.formParam("titulo");
+      String provincia = ctx.formParam("provincia");
+      UploadedFile archivoSubido = ctx.uploadedFile("archivo");
 
-        repo.borrar(hechoViejo);
+      LocalDateTime fechaSuceso = LocalDateTime.parse(fechaSucesoStr);
+      double latitud = Double.parseDouble(latStr);
+      double longitud = Double.parseDouble(lonStr);
+      Ubicacion ubicacion = new Ubicacion(longitud, latitud, provincia);
+
+      Long idUsuario = ctx.sessionAttribute("user_id");
+
+      // -----------------------------------
+      // 1° TRANSACCIÓN → BORRAR EL HECHO VIEJO
+      // -----------------------------------
+      repoHechos.withTransaction(() -> {
+        EntityManager em = repoHechos.entityManager();
+        em.remove(em.contains(hechoViejo) ? hechoViejo : em.merge(hechoViejo));
       });
 
-      // ahora se crea uno nuevo con los datos enviados en el formulario
-      crearHechoDinamico(ctx);
+      // -----------------------------------
+      // 2° TRANSACCIÓN → CREAR EL NUEVO HECHO
+      // -----------------------------------
+      repoHechos.withTransaction(() -> {
+        EntityManager em = repoHechos.entityManager();
 
-      ctx.redirect("/home");
+        Contribuyente contrib = null;
+        if (!esAnonimo) {
+          Usuario u = repoUsuarios.buscarPorID(idUsuario);
+          contrib = repoContribuyentes.buscarPorID(idUsuario);
+
+          if (contrib == null) {
+            Contribuyente nuevo = new ContribuyenteIdentificado(u);
+            repoContribuyentes.registrar(nuevo);
+            contrib = nuevo;
+          }
+        }
+
+        String urlImagen = hechoViejo.getNombreArchivo();
+        if (archivoSubido != null && archivoSubido.size() > 0) {
+          urlImagen = bucket.uploadAndGetURL(archivoSubido);
+        }
+
+        HechoDinamico nuevo = new HechoDinamico(
+            fechaSuceso,
+            ubicacion,
+            categoria,
+            descripcion,
+            titulo,
+            contrib,
+            LocalDateTime.now(),
+            urlImagen
+        );
+        nuevo.setEstado(EstadoHechoDinamico.AEVALUAR);
+
+        em.persist(nuevo);
+      });
+
+      ctx.sessionAttribute("flash", "Se envió la modificación correctamente");
+      ctx.redirect("/user/mis_hechos");
 
     } catch (Exception e) {
       e.printStackTrace();
-      ctx.status(500).result("Error al editar el hecho: " + e.getMessage());
+      ctx.status(500).result("Error interno al modificar el hecho: " + e.getMessage());
     }
   }
-
-
-
 
 }
 
