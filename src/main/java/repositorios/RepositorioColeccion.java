@@ -57,6 +57,11 @@ public class RepositorioColeccion implements WithSimplePersistenceUnit {
     });
   }
 
-
+  public List<Coleccion> buscarPorTitulo(String titulo) {
+      return entityManager()
+              .createQuery("FROM Coleccion c WHERE LOWER(c.titulo) LIKE LOWER(:nombre)", Coleccion.class)
+              .setParameter("nombre", "%" + titulo + "%") // Los % son para que busque parcial (antes y después)
+              .getResultList();
+    }
 
 }

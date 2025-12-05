@@ -20,18 +20,31 @@
     RepositorioFuente repoFuente = RepositorioFuente.getInstance();
     RepositorioConsensuados repoConsenso= RepositorioConsensuados.getInstance();
 
-    public void mostrarPanel(Context ctx) {
-      Map<String, Object> model = new HashMap<>();
-      Rol userRol = ctx.sessionAttribute("user_rol");
-      List<Coleccion> colecciones = repoColeccion.buscarTodas();
+      public void mostrarPanel(Context ctx) {
+          Map<String, Object> model = new HashMap<>();
+          Rol userRol = ctx.sessionAttribute("user_rol");
 
-      model.put("esAdmin", userRol == Rol.ADMIN);
-      model.put("estaLogueado", userRol != null);
-      model.put("colecciones", colecciones);
+          // 1. Obtener lo que escribió el usuario en la barra
+          String busqueda = ctx.queryParam("likeTitulo");
+          List<Coleccion> colecciones;
 
+          // 2. Decidir qué buscar
+          if (busqueda != null && !busqueda.isEmpty()) {
+              // Si hay texto, buscamos filtrado
+              colecciones = repoColeccion.buscarPorTitulo(busqueda);
+              // Pasamos el valor a la vista para que el input no se borre
+              model.put("likeTitulo", busqueda);
+          } else {
+              // Si no hay texto, traemos todo
+              colecciones = repoColeccion.buscarTodas();
+          }
 
-      ctx.render("admin/panel-control.hbs",model);
-    }
+          model.put("esAdmin", userRol == Rol.ADMIN);
+          model.put("estaLogueado", userRol != null);
+          model.put("colecciones", colecciones);
+
+          ctx.render("admin/panel-control.hbs", model);
+      }
 
     public void mostrarColeccion(Context ctx) {
 
