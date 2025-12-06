@@ -58,7 +58,7 @@ public class FuenteController implements WithSimplePersistenceUnit {
     model.put("esAdmin", userRol == Rol.ADMIN);
     model.put("estaLogueado", userRol != null);
 
-    ctx.render("/admin/nueva-fuente.hbs", model);
+    ctx.render("admin/nueva-fuente.hbs", model);
   }
 
 
