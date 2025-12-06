@@ -1,173 +1,190 @@
 /* =========================================
-   1. Configuración Local
+   Estilos del Panel de Estadísticas
    ========================================= */
 :root {
-  --color-bg-page: #FFFBF2;
-  --color-bg-card: #ffffff;
-
-  /* Azul Magenta (Principal) */
-  --color-brand-main: #4742A2;
-
-  /* Bordó (Acento/Alerta) */
-  --color-accent: #da4c5a;
-  --color-accent-bg: #fff0f0;
-
-  --color-text-main: #121212;
-  --color-text-muted: #595959;
-
-  --radius: 12px;
-  --shadow-soft: 0 4px 20px rgba(71, 66, 162, 0.08);
-  --shadow-hover: 0 8px 25px rgba(71, 66, 162, 0.15);
+    --color-brand-main: #4742A2;  /* Violeta */
+    --color-brand-light: #efefff; /* Lila suave */
+    --color-text-main: #121212;
+    --color-text-muted: #595959;
+    --color-border: #d1d5db;
+    --radius: 8px;
+    --shadow-card: 0 4px 6px rgba(71, 66, 162, 0.08);
 }
 
 .dashboard-container {
-  padding-top: 3rem;
-  padding-bottom: 5rem;
+    padding-top: 2rem;
+    padding-bottom: 4rem;
 }
 
-/* =========================================
-   2. Header del Dashboard
-   ========================================= */
 .dashboard-header {
-  text-align: center;
-  margin-bottom: 3rem;
+    text-align: center;
+    margin-bottom: 2rem;
 }
 
 .dashboard-header h1 {
-  font-size: 2.5rem;
-  color: var(--color-brand-main);
-  margin-bottom: 0.5rem;
+    color: var(--color-brand-main);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
 }
 
 .subtitle {
-  color: var(--color-text-muted);
-  font-size: 1.1rem;
+    color: var(--color-text-muted);
 }
 
-/* =========================================
-   3. Grid de Estadísticas
-   ========================================= */
+/* --- FILTROS (Arreglado) --- */
+.filters-section {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    /* Borde superior decorativo */
+    border-top: 4px solid var(--color-brand-main);
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-card);
+}
+
+.stats-filter-form {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-end; /* Alinea los inputs con el botón abajo */
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.filter-group label {
+    font-weight: 700;
+    color: var(--color-brand-main);
+    font-size: 0.9rem;
+}
+
+/* Selectores con Borde Visible */
+.form-control {
+    padding: 0.7rem;
+    border: 2px solid var(--color-brand-main); /* Borde Violeta Fuerte */
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #fff;
+    color: var(--color-text-main);
+    cursor: pointer;
+    outline: none;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 3px rgba(71, 66, 162, 0.2);
+}
+
+/* Botón de Filtrar (Estilo Consistente) */
+.btn-filter {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--color-brand-main);
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background-color 0.2s, transform 0.1s;
+    height: 46px; /* Altura fija para alinear con inputs */
+}
+
+.btn-filter:hover {
+    background-color: #353185; /* Violeta oscuro */
+    transform: translateY(-1px);
+}
+
+/* --- TARJETAS --- */
 .stats-grid {
-  display: grid;
-  /* Grid automático: se adapta al ancho disponible */
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
 }
 
-/* =========================================
-   4. Tarjetas (Cards)
-   ========================================= */
 .stat-card {
-  background-color: var(--color-bg-card);
-  border-radius: var(--radius);
-  padding: 2rem;
-  box-shadow: var(--shadow-soft);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  border: 1px solid rgba(0,0,0,0.05);
-  border-top: 5px solid var(--color-brand-main); /* Tope de color */
-  transition: transform 0.2s, box-shadow 0.2s;
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    /* Borde superior violeta por defecto */
+    border-top: 4px solid var(--color-brand-main);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
 }
 
-.stat-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-hover);
-}
-
-/* Icono Decorativo */
-.card-icon {
-  font-size: 2rem;
-  margin-bottom: 1rem;
-  background-color: #f4f4ff;
-  width: 50px;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-}
-
-.card-data {
-  width: 100%;
-}
-
-/* Lista contenedora */
-.stat-list {
-  list-style: none; /* Quita los puntos de la lista */
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap; /* Si son muchos, que bajen a la siguiente línea */
-  gap: 0.5rem;
-}
-
-/* Cada elemento individual (estilo etiqueta) */
-.stat-tag {
-  background-color: #f0f0ff; /* Fondo azul muy suave */
-  color: var(--color-brand-main); /* Tu azul magenta */
-  padding: 0.3rem 0.6rem;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border: 1px solid #dce0f5;
-}
-
-/* Título de la métrica (H2) */
-.stat-label {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--color-text-muted);
-  margin: 0 0 0.5rem 0;
-  font-weight: 700;
-}
-
-/* Valor de la métrica (P) */
-.stat-value {
-  font-size: 2rem; /* Texto muy grande */
-  font-weight: 800;
-  color: var(--color-brand-main);
-  margin: 0;
-  line-height: 1.2;
-  word-break: break-word; /* Evitar desbordes si el texto es largo */
-}
-
-/* Variación para texto mediano (si la respuesta es larga) */
-.text-medium {
-  font-size: 1.5rem;
-}
-
-/* =========================================
-   5. Tarjeta Especial: SPAM (Alerta)
-   ========================================= */
+/* Tarjeta de Alerta (Spam) */
 .card-alert {
-  border-top-color: var(--color-accent); /* Tope Bordó */
-  background-color: var(--color-accent-bg); /* Fondo rojizo muy suave */
+    border-top-color: #da4c5a; /* Bordó */
+    background-color: #fffafa;
 }
 
-.card-alert .card-icon {
-  background-color: #ffeaea;
+.card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    background-color: var(--color-brand-light);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-brand-main); /* Valor en Violeta */
+    margin: 0;
+    word-break: break-word;
+    line-height: 1.2;
 }
 
 .card-alert .stat-value {
-  color: var(--color-accent); /* Texto número en Bordó */
+    color: #da4c5a; /* Valor en Bordó para spam */
 }
 
-/* =========================================
-   6. Responsividad
-   ========================================= */
-@media (max-width: 600px) {
-  .dashboard-header h1 {
-    font-size: 2rem;
-  }
+.context-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-brand-main);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    background-color: var(--color-brand-light);
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+}
 
-  .stat-card {
-    align-items: center;
-    text-align: center;
-  }
+.stat-placeholder {
+    color: #999;
+    font-style: italic;
+    font-size: 0.9rem;
+}
 
-  .stat-value {
-    font-size: 1.75rem;
-  }
+/* Responsive */
+@media (max-width: 768px) {
+    .stats-filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .btn-filter {
+        width: 100%;
+    }
 }

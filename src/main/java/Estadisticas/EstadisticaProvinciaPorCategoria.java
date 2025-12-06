@@ -30,4 +30,11 @@ public class EstadisticaProvinciaPorCategoria extends Estadistica {
     return prov + " (" + cat + ")";
   }
 
+    public String getCategoria() {
+      return this.categoria;
+    }
+
+    public String getProvincia() {
+      return this.provincia;
+    }
 }

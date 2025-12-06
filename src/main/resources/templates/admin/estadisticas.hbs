@@ -16,58 +16,43 @@
 
         <header class="dashboard-header">
             <h1 id="dashboard-title">Panel de Métricas</h1>
+            <p class="subtitle">Selecciona los criterios para filtrar los resultados.</p>
         </header>
+
+        <section class="filters-section">
+            <form action="/admin/estadisticas" method="GET" class="stats-filter-form">
+
+                <div class="filter-group">
+                    <label for="coleccionSelect">Colección:</label>
+                    <select name="coleccionId" id="coleccionSelect" class="form-control">
+                        <option value="">-- Seleccionar Colección --</option>
+                        {{#each todasLasColecciones}}
+                            <option value="{{id}}" {{#if selected}}selected{{/if}}>{{titulo}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="categoriaSelect">Categoría:</label>
+                    <select name="categoria" id="categoriaSelect" class="form-control">
+                        <option value="">-- Seleccionar Categoría --</option>
+                        {{#each todasLasCategorias}}
+                            <option value="{{nombre}}" {{#if selected}}selected{{/if}}>{{nombre}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-filter">Filtrar Métricas</button>
+            </form>
+        </section>
 
         <div class="stats-grid">
 
             <article class="stat-card">
                 <div class="card-icon" aria-hidden="true">🏷️</div>
                 <div class="card-data">
-                    <h2 class="stat-label">Categoría Más Activa</h2>
-                    <p class="stat-value">{{statCategoria}}</p>
-                </div>
-            </article>
-
-<!--            <article class="stat-card">-->
-<!--                <div class="card-icon" aria-hidden="true">📍</div>-->
-<!--                <div class="card-data">-->
-<!--                    <h2 class="stat-label">Provincia Top (Global)</h2>-->
-<!--                        -->
-<!--                    <p class="stat-value">{{statProvincia}}</p>-->
-<!--                </div>-->
-<!--            </article>-->
-
-            <article class="stat-card">
-                <div class="card-icon" aria-hidden="true">🗺️</div>
-                <div class="card-data">
-                    <h2 class="stat-label">Provincia Top (Por Categoría)</h2>
-
-                    <ul class="stat-list">
-                        {{#each statProvCategoria}}
-                            <li class="stat-tag">{{this}}</li>
-                        {{/each}}
-                    </ul>
-
-                    {{#unless statProvCategoria}}
-                        <p class="stat-value text-medium">-</p>
-                    {{/unless}}
-                </div>
-            </article>
-
-            <article class="stat-card">
-                <div class="card-icon" aria-hidden="true">⏰</div>
-                <div class="card-data">
-                    <h2 class="stat-label">Pico Horario (Por Categoría)</h2>
-
-                    <ul class="stat-list">
-                        {{#each statHoraCategoria}}
-                            <li class="stat-tag">{{this}}</li>
-                        {{/each}}
-                    </ul>
-
-                    {{#unless statHoraCategoria}}
-                        <p class="stat-value text-medium">-</p>
-                    {{/unless}}
+                    <h2 class="stat-label">Categoría Más Activa (Global)</h2>
+                    <p class="stat-value">{{statCategoriaGlobal}}</p>
                 </div>
             </article>
 
@@ -76,6 +61,45 @@
                 <div class="card-data">
                     <h2 class="stat-label">Solicitudes Spam</h2>
                     <p class="stat-value">{{cantidadSolicitudesSpam}}</p>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="card-icon" aria-hidden="true">📂</div>
+                <div class="card-data">
+                    <h2 class="stat-label">Provincia Top (Por Colección)</h2>
+                    {{#if nombreColeccionSeleccionada}}
+                        <small class="context-label">En: {{nombreColeccionSeleccionada}}</small>
+                        <p class="stat-value">{{statProvinciaColeccion}}</p>
+                    {{else}}
+                        <p class="stat-placeholder">Selecciona una colección</p>
+                    {{/if}}
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="card-icon" aria-hidden="true">🗺️</div>
+                <div class="card-data">
+                    <h2 class="stat-label">Provincia Top (Por Categoría)</h2>
+                    {{#if nombreCategoriaSeleccionada}}
+                        <small class="context-label">Cat: {{nombreCategoriaSeleccionada}}</small>
+                        <p class="stat-value">{{statProvinciaCategoria}}</p>
+                    {{else}}
+                        <p class="stat-placeholder">Selecciona una categoría</p>
+                    {{/if}}
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="card-icon" aria-hidden="true">⏰</div>
+                <div class="card-data">
+                    <h2 class="stat-label">Pico Horario (Por Categoría)</h2>
+                    {{#if nombreCategoriaSeleccionada}}
+                        <small class="context-label">Cat: {{nombreCategoriaSeleccionada}}</small>
+                        <p class="stat-value">{{statHoraCategoria}} hs</p>
+                    {{else}}
+                        <p class="stat-placeholder">Selecciona una categoría</p>
+                    {{/if}}
                 </div>
             </article>
 
