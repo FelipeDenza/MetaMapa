@@ -64,18 +64,24 @@ public class FuenteDemo extends Fuente {
   }
 
   public List<Hecho> actualizarHechos() {
-    Map<String, Object> hechoAParsear = conexion.siguienteHecho(urlConexion, ultimaConsulta);
+      try {
+          Map<String, Object> hechoAParsear = conexion.siguienteHecho(urlConexion, ultimaConsulta);
 
-    List<Hecho> nuevosHechos = new ArrayList<>();
+          List<Hecho> nuevosHechos = new ArrayList<>();
 
-    while (hechoAParsear != null) {
-      Hecho nuevoHecho = adaptador.adaptar(hechoAParsear);
-      nuevosHechos.add(nuevoHecho);
-      hechoAParsear = conexion.siguienteHecho(urlConexion, ultimaConsulta);
-    }
+          while (hechoAParsear != null) {
+              Hecho nuevoHecho = adaptador.adaptar(hechoAParsear);
+              nuevosHechos.add(nuevoHecho);
+              hechoAParsear = conexion.siguienteHecho(urlConexion, ultimaConsulta);
+          }
 
-    ultimaConsulta = LocalDateTime.now();
+          ultimaConsulta = LocalDateTime.now();
 
-    return nuevosHechos;
+          return nuevosHechos;
+      } catch (Exception e) {
+          e.printStackTrace();
+          System.out.println("ERROR FUENTE DEMO" + e.getMessage());
+          throw new RuntimeException(e);
+      }
   }
 }

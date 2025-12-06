@@ -44,5 +44,8 @@ public class ContribuyenteIdentificado extends Contribuyente {
   public Long getId() {
     return usuario.getId();
   }
-
+    @Override
+    public String toString() {
+        return getNombre();
+    }
 }

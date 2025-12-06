@@ -136,20 +136,27 @@ public class HechosController  implements WithSimplePersistenceUnit {
       withTransaction(() -> {
         Contribuyente contribuyenteDelHecho;
 
-          Usuario u = repoUsuarios.buscarPorID(idUsuario);
 
-          if (u == null) {
-            throw new RuntimeException("Usuario de sesión ID " + idUsuario + " no encontrado en la BD.");
-          }
 
-          Contribuyente contExistente = repoContribuyentes.buscarPorID(idUsuario);
-          if (contExistente != null) {
-            contribuyenteDelHecho = contExistente;
-          } else {
-            Contribuyente contNuevo = new ContribuyenteIdentificado(u);
-            repoContribuyentes.registrar(contNuevo);
-            contribuyenteDelHecho = contNuevo;
-          }
+              if (!esAnonimo) {
+                  Usuario u = repoUsuarios.buscarPorID(idUsuario);
+
+                  if (u == null) {
+                      throw new RuntimeException("Usuario de sesión ID " + idUsuario + " no encontrado en la BD.");
+                  }
+
+                  Contribuyente contExistente = repoContribuyentes.buscarPorID(idUsuario);
+                  if (contExistente != null) {
+                      contribuyenteDelHecho = contExistente;
+                  } else {
+                      Contribuyente contNuevo = new ContribuyenteIdentificado(u);
+                      repoContribuyentes.registrar(contNuevo);
+                      contribuyenteDelHecho = contNuevo;
+                  }
+              } else {
+                  // Usuario es anónimo
+                  contribuyenteDelHecho = null;
+              }
 
 
         String urlDeImagen = null;
@@ -170,8 +177,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
             titulo,
             contribuyenteDelHecho,
             LocalDateTime.now(),
-            urlDeImagen,
-            esAnonimo
+            urlDeImagen
         );
 
         ctx.sessionAttribute("flash", "Se envió la solicitud correctamente");

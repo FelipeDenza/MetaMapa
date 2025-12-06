@@ -121,10 +121,10 @@ public class Coleccion {
 
   public List<Hecho> obtenerHechos(boolean recorrerCurado, List<String> bloqueados) {
 
-
+try {
 
     RepositorioConsensuados repositorio = RepositorioConsensuados.getInstance();
-  System.out.println("Por leer fuentes ");
+    System.out.println("Por leer fuentes ");
     List<Hecho> hechosObtenidos = fuente.leerHechos();
     System.out.println("Filtrando por criterios " + criteriosPertenencia.toString());
 
@@ -133,23 +133,28 @@ public class Coleccion {
     List<Hecho> hechosParaCachear;
 
     if (recorrerCurado) {
-      if (this.consenso == null || this.consenso == TipoConsenso.SIN_CONSENSO) {
-        System.out.println("Sin consenso o es null" + this.consenso);
-        hechosParaCachear = hechosFiltradosPorCat;
-      } else {
-        System.out.println("CURADO " + this.consenso);
-        hechosParaCachear = repositorio.filtrarHechosExistentes(
-            hechosFiltradosPorCat,
-            this.consenso
-        );
-      }
+        if (this.consenso == null || this.consenso == TipoConsenso.SIN_CONSENSO) {
+            System.out.println("Sin consenso o es null" + this.consenso);
+            hechosParaCachear = hechosFiltradosPorCat;
+        } else {
+            System.out.println("CURADO " + this.consenso);
+            hechosParaCachear = repositorio.filtrarHechosExistentes(
+                    hechosFiltradosPorCat,
+                    this.consenso
+            );
+        }
     } else {
-      hechosParaCachear = hechosFiltradosPorCat;
+        hechosParaCachear = hechosFiltradosPorCat;
     }
 
 
-
     return filtrarBloqueados(hechosParaCachear, bloqueados);
+} catch (Exception e) {
+    e.printStackTrace();
+
+    System.out.println("ERROR" + e.getMessage());
+    throw new RuntimeException(e);
+}
   }
 
 

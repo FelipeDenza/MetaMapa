@@ -58,7 +58,6 @@
       <artifactId>postgresql</artifactId>
       <version>42.7.3</version>
     </dependency>
-
     <!-- jpa-extras (para WithSimplePersistenceUnit) -->
     <dependency>
       <groupId>io.github.flbulgarelli</groupId>

@@ -48,15 +48,13 @@ public class HechoDinamico extends Hecho {
       String titulo,
       Contribuyente autor,
       LocalDateTime fechaCreacion,
-      String nombreArchivo,
-      Boolean esAnonimo) {
+      String nombreArchivo) {
 
     super(fechaDelSuceso, ubicacion, categoria, descripcion, titulo);
     this.fechaCreacion = fechaCreacion;
     this.estado = EstadoHechoDinamico.AEVALUAR;
     this.autor = autor;
     this.nombreArchivo = nombreArchivo;
-    this.esAnonimo = esAnonimo;
   }
 
 

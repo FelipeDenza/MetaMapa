@@ -20,7 +20,17 @@ public class AdaptadorSistemaExternoEjemplo extends  AdaptadorFuenteDemo {
     String provincia = (String) datos.get("provincia");
     double latitud = ((Number) datos.get("latitud")).doubleValue();
     double longitud = ((Number) datos.get("longitud")).doubleValue();
-    LocalDateTime fecha = LocalDateTime.parse((String) datos.get("fechaDelSuceso"));
+      String fechaString = (String) datos.get("fecha");
+
+      if (fechaString == null) {
+          fechaString = (String) datos.get("fechaDelSuceso");
+      }
+
+      if (fechaString == null) {
+          throw new IllegalArgumentException("No se encontró fecha ni fechaDelSuceso en: " + datos);
+      }
+
+      LocalDateTime fecha = LocalDateTime.parse(fechaString);
 
     return new Hecho(fecha, new Ubicacion(longitud, latitud,  provincia), categoria, descripcion, titulo);
   }

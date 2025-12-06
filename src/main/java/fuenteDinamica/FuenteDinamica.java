@@ -69,8 +69,7 @@ public class FuenteDinamica extends Fuente {
         hecho.getTitulo(),
         contribuyente,
         fecha,
-       nombreArchivo,
-       false
+       nombreArchivo
     );
 
 
