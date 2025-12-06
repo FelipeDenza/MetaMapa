@@ -34,7 +34,7 @@ public class SessionController implements WithSimplePersistenceUnit {
       }
 
     }
-    context.render("/auth/login.hbs", modelo);
+    context.render("auth/login.hbs", modelo);
   }
 
   public void login(Context context) {
@@ -82,7 +82,7 @@ public class SessionController implements WithSimplePersistenceUnit {
         modelo.put("error", "Ocurrió un error desconocido, por favor intente de nuevo.");
       }
     }
-    context.render("/auth/register.hbs", modelo);
+    context.render("auth/register.hbs", modelo);
   }
 
 
