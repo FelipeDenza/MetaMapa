@@ -6,6 +6,7 @@
     <title>Mis Hechos - MetaMapa</title>
     <link rel="stylesheet" href="/assets/main.css">
     <link rel="stylesheet" href="/assets/historial.css">
+    <link rel="stylesheet" href="/assets/snackbar.css">
 </head>
 <body>
 
@@ -43,7 +44,7 @@
 
                             <div class="admin-feedback">
                                 <strong>Mensaje del Moderador:</strong>
-                                <p>{{comentarioAdmin}}</p>
+                                <p>{{comentario}}</p>
                             </div>
 
                             <a href="/hechos/{{id}}/editar" class="btn-action">
@@ -137,8 +138,10 @@
                 {{/each}}
             </div>
         </section>
-
     </div>
+    {{#if flash}}
+        <div id="snackbar">{{flash}}</div>
+    {{/if}}
 </main>
 
 {{>templates/partials/_footer}}

@@ -105,14 +105,17 @@ public class Router {
         ADMIN
     );
 
+    app.get("/admin/solicitudes_hechos",
+        hController::mostrarHechosPendientes,
+        ADMIN);
+
     app.post("/admin/hechos/{id}/modificar",
-        hController::aceptarConModificaciones,
-        ADMIN
-    );
+        hController::solicitarModificacion,
+        ADMIN);
 
-    app.get("/admin/solicitudes_hechos", hController::mostrarHechosPendientes, ADMIN);
-
-    app.get("/admin/crearFuente", fuenteC::formFuentes, ADMIN);
+    app.get("/admin/crearFuente",
+        fuenteC::formFuentes,
+        ADMIN);
 
     app.get("/admin/fuentes/campos-dinamicos",
         fuenteC::mostrarCamposDinamicos);

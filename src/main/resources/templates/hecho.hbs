@@ -3,9 +3,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSS existente -->
     <link rel="stylesheet" href="/assets/main.css">
     <link rel="stylesheet" href="/assets/hecho.css">
-
 
     <script>
         function initMap() {
@@ -30,72 +31,83 @@
 
     <title>MetaMapa - {{titulo}}</title>
 </head>
+
 <body>
 
-{{>templates/partials/_header}}
+{{> templates/partials/_header}}
 
 <main id="main-content" role="main" class="detail-page">
-    <div class="container">
 
-        <div class="detail-header">
-            <h1 id="hecho-title" class="page-title">{{titulo}}</h1>
-            <span class="badge-category">{{categoria}}</span>
-        </div>
+    <!-- HEADER -->
+    <div class="detail-header">
+        <h1 id="hecho-title" class="page-title">{{titulo}}</h1>
+    </div>
 
-        <div class="detail-grid">
+    <div class="detail-grid">
 
-            <article class="detail-info-card" aria-labelledby="hecho-title">
+        <!-- TARJETA IZQUIERDA -->
+        <article class="detail-info-card" aria-labelledby="hecho-title">
 
-                {{#if nombreArchivo}}
-                    <div class="image-wrapper">
-                        <img src="{{nombreArchivo}}"
-                             alt="Fotografía del suceso: {{titulo}}"
-                             class="hecho-imagen">
+            {{#if nombreArchivo}}
+                <div class="image-wrapper">
+                    <img src="{{nombreArchivo}}" alt="Fotografía del suceso: {{titulo}}" class="hecho-imagen">
+                </div>
+            {{/if}}
+
+            <div class="info-content">
+
+                <div class="info-row">
+                    <strong>Autor:</strong>
+                    {{autor}}
+                </div>
+
+                <div class="info-row">
+                    <strong>Descripción:</strong>
+                    <p>{{descripcion}}</p>
+                </div>
+
+                <div class="info-row">
+                    <strong>Fecha:</strong>
+                    {{fechaDelSuceso}}
+                </div>
+
+                <div class="info-row">
+                    <strong>Coordenadas:</strong>
+                    {{latitud}}, {{longitud}}
+                </div>
+
+                <div class="info-row">
+                    <strong>Categoría:</strong>
+                    {{categoria}}
+                </div>
+
+                {{#if estaLogueado}}
+                    <div class="actions-area">
+                        <form action="/solicitud_eliminacion" method="GET">
+                            <input type="hidden" name="tituloDelHecho" value="{{titulo}}">
+                            <button type="submit" class="btn-danger">
+                                Solicitar eliminación
+                            </button>
+                        </form>
                     </div>
                 {{/if}}
 
-                <div class="info-content">
-                    <div class="info-row">
-                        <strong>Descripción:</strong>
-                        <p>{{descripcion}}</p>
-                    </div>
+            </div>
 
-                    <div class="info-meta">
-                        <div class="meta-item">
-                            <strong>Fecha:</strong>
-                            <span>{{fechaDelSuceso}}</span>
-                        </div>
-                        <div class="meta-item">
-                            <strong>Coordenadas:</strong>
-                            <span>{{latitud}}, {{longitud}}</span>
-                        </div>
-                    </div>
+        </article>
 
-                    {{#if estaLogueado}}
-                        <div class="actions-area">
-                            <form action="/solicitud_eliminacion" method="GET">
-                                <input type="hidden" name="tituloDelHecho" value="{{titulo}}">
-                                <button type="submit"
-                                        class="btn-danger"
-                                        aria-label="Solicitar eliminación del hecho {{titulo}}">
-                                    Solicitar eliminación
-                                </button>
-                            </form>
-                        </div>
-                    {{/if}}
-                </div>
-            </article>
+        <!-- MAPA -->
+        <aside class="detail-map-card" role="complementary">
+            <div class="caja-mapa">
+                <div class="mapa" id="map"></div>
+            </div>
+        </aside>
 
-            <aside class="detail-map-card" role="complementary" aria-label="Ubicación en el mapa">
-                <div class="caja-mapa">
-                    <div class="mapa" id="map" role="application" aria-label="Mapa interactivo"></div>
-                </div>
-            </aside>
-        </div>
     </div>
+
 </main>
 
-{{>templates/partials/_footer}}
+{{> templates/partials/_footer}}
 
 </body>
 </html>

@@ -234,6 +234,27 @@
     outline-offset: 2px;
 }
 
+.admin-feedback p {
+    word-wrap: break-word;      /* clásico */
+    overflow-wrap: break-word;  /* moderno */
+    white-space: normal;        /* asegura el corte */
+}
+
+.admin-feedback {
+    background: #fff7e6;
+    border-left: 4px solid #f0b429;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    margin: 0.8rem 0;
+}
+
+.admin-feedback strong {
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+
+
 /* =========================================
    7. Estados Vacíos
    ========================================= */

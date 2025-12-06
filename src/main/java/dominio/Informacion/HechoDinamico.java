@@ -26,6 +26,8 @@ public class HechoDinamico extends Hecho {
   @Column
   public String comentario;
 
+  @Column
+  private Boolean esAnonimo = false;
 
   @ManyToOne(optional = true, fetch = FetchType.LAZY)
   @JoinColumn(name = "autor_id", nullable = true)
@@ -46,13 +48,15 @@ public class HechoDinamico extends Hecho {
       String titulo,
       Contribuyente autor,
       LocalDateTime fechaCreacion,
-      String nombreArchivo) {
+      String nombreArchivo,
+      Boolean esAnonimo) {
 
     super(fechaDelSuceso, ubicacion, categoria, descripcion, titulo);
     this.fechaCreacion = fechaCreacion;
     this.estado = EstadoHechoDinamico.AEVALUAR;
     this.autor = autor;
     this.nombreArchivo = nombreArchivo;
+    this.esAnonimo = esAnonimo;
   }
 
 
@@ -76,6 +80,7 @@ public class HechoDinamico extends Hecho {
     cambiarEstado(EstadoHechoDinamico.AMODIFICAR);
     this.comentario = comentarios;
   }
+
 
   public String getNombreArchivo() {
     return nombreArchivo;
@@ -121,4 +126,6 @@ public class HechoDinamico extends Hecho {
   public void setAutor(Contribuyente autor){this.autor = autor;}
 
   public Contribuyente getAutor(){return autor;}
+
+  public Boolean esAnonimo(){return esAnonimo;}
 }

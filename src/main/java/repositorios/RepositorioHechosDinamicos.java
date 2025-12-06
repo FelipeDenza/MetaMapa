@@ -84,18 +84,26 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
         .setParameter("estado", EstadoHechoDinamico.ACEPTADO);
     return query.getResultList();
   }
+
   public List<HechoDinamico> buscarPorUsuario(Long id) {
+    EntityManager em = entityManager();
 
-    String hql = "FROM HechoDinamico h " +
-        "LEFT JOIN FETCH h.autor " +
-        "WHERE h.autor.usuario.id = :id";
+    // 1) Limpiar cache de primer nivel (objetos viejos en memoria)
+    em.clear();
 
-    return entityManager().createQuery(hql, HechoDinamico.class)
+    String hql =
+        "FROM HechoDinamico h " +
+            "LEFT JOIN FETCH h.autor " +
+            "WHERE h.autor.usuario.id = :id";
+
+    // 2) Forzar que NO use caché de segundo nivel
+    return em.createQuery(hql, HechoDinamico.class)
         .setParameter("id", id)
         .setHint("javax.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS)
         .setHint("javax.persistence.cache.storeMode", CacheStoreMode.REFRESH)
         .getResultList();
   }
+
 
 
 
@@ -106,18 +114,42 @@ public class RepositorioHechosDinamicos implements WithSimplePersistenceUnit {
     entityManager().merge(hecho);
   }
   public List<HechoDinamico> buscarPendientesConAutor() {
-    String hql = "FROM HechoDinamico h LEFT JOIN FETCH h.autor " +
+    EntityManager em = entityManager();
+
+    // Evitar que use instancias viejas del contexto de persistencia
+    em.clear();
+
+    String hql = "FROM HechoDinamico h " +
+        "LEFT JOIN FETCH h.autor " +
         "WHERE h.estado = :estado";
 
-    return entityManager().createQuery(hql, HechoDinamico.class)
+    return em.createQuery(hql, HechoDinamico.class)
         .setParameter("estado", EstadoHechoDinamico.AEVALUAR)
         .setHint("javax.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS)
+        .setHint("javax.persistence.cache.storeMode", CacheStoreMode.REFRESH)
         .getResultList();
   }
 
-  public HechoDinamico buscarPorId(Long id) {
-    return entityManager().find(HechoDinamico.class, id);
+
+  public HechoDinamico buscarPorId(EntityManager em, Long id) {
+    em.clear(); // limpia cache del primer nivel
+
+    return em.createQuery(
+            "SELECT h FROM HechoDinamico h LEFT JOIN FETCH h.autor WHERE h.id = :id",
+            HechoDinamico.class)
+        .setParameter("id", id)
+        .setHint("javax.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS)
+        .setHint("javax.persistence.cache.storeMode", CacheStoreMode.REFRESH)
+        .getSingleResult();
   }
+
+  public HechoDinamico buscarPorId(Long id) {
+    EntityManager em = entityManager();
+    return buscarPorId(em, id);
+  }
+
+
+
 
 
   public List<HechoDinamico> ultimos(int cantidad) {

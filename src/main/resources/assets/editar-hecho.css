@@ -1,9 +1,3 @@
-/* File: src/main/resources/assets/editar-hecho.css */
-/* Estilos para la página editar-hecho.hbs
-   - Mantiene la misma paleta y convenciones que `main.css` y `form-hecho.css`
-   - Incluye header/footer consistentes con el resto de vistas
-   - Solo se modifica este archivo según la petición
-*/
 
 :root {
     /* Variables compartidas (coinciden con main.css / form-hecho.css) */
@@ -158,3 +152,57 @@ input:invalid + .error-message, textarea:invalid + .error-message { display: blo
     .form-actions { flex-direction: column; }
 }
 
+/* Aplicar form-control a todos los inputs, selects y textarea dentro del formulario */
+form input[type="text"],
+form input[type="number"],
+form input[type="datetime-local"],
+form input[type="file"],
+form select,
+form textarea {
+    @extend .form-control;
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: #fff;
+    color: var(--color-text-main);
+    box-sizing: border-box;
+    transition: all 0.18s;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: var(--color-brand-main);
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Estilo del botón Guardar cambios */
+form button[type="submit"] {
+    @extend .btn-submit;
+    padding: 0.9rem 1rem;
+    background-color: var(--color-brand-main);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+form button[type="submit"]:hover {
+    background-color: #353185;
+}
+
+/* Estilo del link Cancelar */
+.form-actions a {
+    @extend .btn-cancel;
+    padding: 0.9rem 1rem;
+    background: #fff;
+    color: var(--color-text-main);
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+    text-align: center;
+    display: inline-block;
+}
