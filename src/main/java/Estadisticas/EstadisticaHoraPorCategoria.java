@@ -28,4 +28,11 @@ public class EstadisticaHoraPorCategoria extends Estadistica {
   }
 
 
+    public Object getCategoria() {
+      return this.categoria;
+    }
+
+    public int getHora() {
+      return this.hora;
+    }
 }
