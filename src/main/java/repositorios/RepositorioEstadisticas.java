@@ -4,10 +4,8 @@ import Estadisticas.Estadistica;
 import Estadisticas.EstadisticaCategoria;
 import Estadisticas.EstadisticaHoraPorCategoria;
 import Estadisticas.EstadisticaProvinciaPorCategoria;
-import Estadisticas.EstadisticaProvinciaPorColeccion; // <--- AGREGADO
+import Estadisticas.EstadisticaProvinciaPorColeccion;
 import io.github.flbulgarelli.jpa.extras.simple.WithSimplePersistenceUnit;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.TypedQuery;
 
@@ -28,82 +26,67 @@ public class RepositorioEstadisticas implements WithSimplePersistenceUnit {
         });
     }
 
+    // --- MÉTODOS CORREGIDOS PARA TRAER LA ÚLTIMA DE CADA TIPO ---
+
     public EstadisticaCategoria getUltimaEstadisticaCategoria() {
-        String hql = "FROM EstadisticaCategoria e ORDER BY e.fechaInicio DESC";
-        List<EstadisticaCategoria> resultados = entityManager().createQuery(hql, EstadisticaCategoria.class)
+        return entityManager().createQuery("FROM EstadisticaCategoria e ORDER BY e.fechaInicio DESC", EstadisticaCategoria.class)
                 .setMaxResults(1)
+                .getResultList()
+                .stream().findFirst().orElse(null);
+    }
+
+    public List<EstadisticaProvinciaPorColeccion> getUltimasEstadisticasProvinciaPorColeccion() {
+        // CORRECCIÓN: Usamos una subquery para traer la estadística con el ID más alto
+        // (la última creada) para CADA colección. Así no perdemos ninguna por milisegundos.
+        String hql = "SELECT e FROM EstadisticaProvinciaPorColeccion e " +
+                "WHERE e.id IN (" +
+                "  SELECT MAX(e2.id) FROM EstadisticaProvinciaPorColeccion e2 " +
+                "  GROUP BY e2.coleccion" +
+                ")";
+
+        return entityManager().createQuery(hql, EstadisticaProvinciaPorColeccion.class)
                 .getResultList();
-        return resultados.isEmpty() ? null : resultados.get(0);
     }
 
     public List<EstadisticaProvinciaPorCategoria> getUltimasEstadisticasProvinciaPorCategoria() {
-        String subQueryHql = "SELECT MAX(e.fechaInicio) FROM EstadisticaProvinciaPorCategoria e";
-
-        // Manejo de null por si la tabla está vacía
-        List<LocalDateTime> fechas = entityManager().createQuery(subQueryHql, LocalDateTime.class).getResultList();
-        LocalDateTime maxFecha = fechas.isEmpty() ? null : fechas.get(0);
-
-        if (maxFecha == null) {
-            return new ArrayList<>();
-        }
-
-        String hql = "FROM EstadisticaProvinciaPorCategoria e WHERE e.fechaInicio = :maxFecha";
+        // Misma corrección para Categorías
+        String hql = "SELECT e FROM EstadisticaProvinciaPorCategoria e " +
+                "WHERE e.id IN (" +
+                "  SELECT MAX(e2.id) FROM EstadisticaProvinciaPorCategoria e2 " +
+                "  GROUP BY e2.categoria" +
+                ")";
 
         return entityManager().createQuery(hql, EstadisticaProvinciaPorCategoria.class)
-                .setParameter("maxFecha", maxFecha)
                 .getResultList();
     }
 
     public List<EstadisticaHoraPorCategoria> getUltimasEstadisticasHoraPorCategoria() {
-        String subQueryHql = "SELECT MAX(e.fechaInicio) FROM EstadisticaHoraPorCategoria e";
-
-        List<LocalDateTime> fechas = entityManager().createQuery(subQueryHql, LocalDateTime.class).getResultList();
-        LocalDateTime maxFecha = fechas.isEmpty() ? null : fechas.get(0);
-
-        if (maxFecha == null) {
-            return new ArrayList<>();
-        }
-
-        String hql = "FROM EstadisticaHoraPorCategoria e WHERE e.fechaInicio = :maxFecha";
+        // Misma corrección para Hora por Categoría
+        String hql = "SELECT e FROM EstadisticaHoraPorCategoria e " +
+                "WHERE e.id IN (" +
+                "  SELECT MAX(e2.id) FROM EstadisticaHoraPorCategoria e2 " +
+                "  GROUP BY e2.categoria" +
+                ")";
 
         return entityManager().createQuery(hql, EstadisticaHoraPorCategoria.class)
-                .setParameter("maxFecha", maxFecha)
                 .getResultList();
     }
 
-    // --- NUEVO MÉTODO AGREGADO PARA QUE FUNCIONE EL CONTROLLER ---
-    public List<EstadisticaProvinciaPorColeccion> getUltimasEstadisticasProvinciaPorColeccion() {
-        String subQueryHql = "SELECT MAX(e.fechaInicio) FROM EstadisticaProvinciaPorColeccion e";
-
-        List<LocalDateTime> fechas = entityManager().createQuery(subQueryHql, LocalDateTime.class).getResultList();
-        LocalDateTime maxFecha = fechas.isEmpty() ? null : fechas.get(0);
-
-        if (maxFecha == null) {
-            return new ArrayList<>();
-        }
-
-        String hql = "FROM EstadisticaProvinciaPorColeccion e WHERE e.fechaInicio = :maxFecha";
-
-        return entityManager().createQuery(hql, EstadisticaProvinciaPorColeccion.class)
-                .setParameter("maxFecha", maxFecha)
-                .getResultList();
-    }
     // -----------------------------------------------------------
+
+    public List<String> obtenerCategoriasDisponibles() {
+        // Buscamos los nombres únicos. Usamos EstadisticaHoraPorCategoria como referencia,
+        // ya que si existe una estadística ahí, la categoría existe.
+        String hql = "SELECT DISTINCT e.categoria FROM EstadisticaHoraPorCategoria e ORDER BY e.categoria ASC";
+
+        return entityManager().createQuery(hql, String.class)
+                .getResultList();
+    }
 
     public int cantidadSolicitudesSpam() {
         String jpql = "SELECT COUNT(s) FROM SolicitudEliminacion s WHERE s.esSpam = true";
         TypedQuery<Long> query = entityManager().createQuery(jpql, Long.class);
-        // Manejo seguro si no hay resultados (aunque count suele devolver 0)
         Long res = query.getSingleResult();
         return res != null ? res.intValue() : 0;
-    }
-
-    public <T extends Estadistica> T obtenerMasReciente(Class<T> clase) {
-        List<T> lista = entityManager().createQuery(
-                "SELECT e FROM " + clase.getSimpleName() + " e ORDER BY e.fechaInicio DESC",
-                clase
-        ).setMaxResults(1).getResultList();
-
-        return lista.isEmpty() ? null : lista.get(0);
     }
 }

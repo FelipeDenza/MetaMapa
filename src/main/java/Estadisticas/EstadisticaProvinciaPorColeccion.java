@@ -2,6 +2,7 @@ package Estadisticas;
 
 import dominio.Informacion.Coleccion;
 import java.time.LocalDateTime;
+import java.util.logging.Formatter;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.ManyToOne;
@@ -13,8 +14,6 @@ public class  EstadisticaProvinciaPorColeccion extends Estadistica {
 
     @ManyToOne // Guardamos la referencia (FK) a la colección
     private Coleccion coleccion;
-
-
     public EstadisticaProvinciaPorColeccion() {
     }
 
@@ -32,5 +31,9 @@ public class  EstadisticaProvinciaPorColeccion extends Estadistica {
 
     public Coleccion getColeccion() {
         return this.coleccion;
+    }
+
+    public String getProvincia() {
+        return this.provincia;
     }
 }

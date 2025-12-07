@@ -28,4 +28,7 @@ public abstract class Estadistica {
   // ¿A qué hora del día ocurren la mayor cantidad de hechos de una cierta categoría?
   //¿Cuántas solicitudes de eliminación son spam?
 
+    public LocalDateTime getFechaInicio() {
+        return this.fechaInicio;
+    }
 }
