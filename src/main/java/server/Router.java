@@ -61,7 +61,7 @@ public class Router {
         app.post("/solicitud_eliminacion", solicitudesEliminacionController::crearSolicitudEliminacion);
 
         app.get("/hecho_nuevo", ctx -> ctx.render("hecho_nuevo.hbs",
-                hController.FormHechoDinamica(ctx)), USER, ADMIN);
+                hController.FormHechoDinamica(ctx)));
 
         app.post("/hecho_nuevo",
                 hController::crearHechoDinamico

@@ -87,6 +87,8 @@ public class HechosController  implements WithSimplePersistenceUnit {
     return model;
   }
 
+
+
   public Map<String, Object> FormHechoDinamica(Context ctx) {
     Map<String, Object> model = new HashMap<>();
     Rol userRol = ctx.sessionAttribute("user_rol");
@@ -250,35 +252,49 @@ public class HechosController  implements WithSimplePersistenceUnit {
     ctx.render("historial-hechos.hbs", model);
   }
 
-  public void mostrarHechosPendientes(Context ctx) {
-try{
-  System.out.println("mostrarHechosPendientes");
 
-  RepositorioHechosDinamicos repo = RepositorioHechosDinamicos.getInstance();
+  public Map<String, Object> mostrarHechosPendientes(Context ctx) {
 
-  List<HechoDinamico> pendientes = repo.buscarPendientesConAutor();
+    RepositorioHechosDinamicos repoHechos = RepositorioHechosDinamicos.getInstance();
+    List<HechoDinamico> hechos = repoHechos.buscarPendientesConAutor();
 
-  Map<String, Object> model = new HashMap<>();
+    List<Map<String, Object>> hechosParaMostrar = new ArrayList<>();
 
-  String flash = ctx.sessionAttribute("flash");
-  if (flash != null) {
-    model.put("flash", flash);
+    for (HechoDinamico h : hechos) {
+      Map<String, Object> hm = new HashMap<>();
+
+      hm.put("id", h.getId());
+      hm.put("titulo", h.getTitulo());
+      hm.put("descripcion", h.getDescripcion());
+      hm.put("categoria", h.getCategoria());
+      hm.put("fechaDelSuceso", h.getFechaDelSuceso());
+      hm.put("ubicacion", h.getUbicacion());
+      hm.put("nombreArchivo", h.getNombreArchivo());
+      hm.put("esAnonimo", h.getAutor() == null || h.esAnonimo());
+
+      hechosParaMostrar.add(hm);
+    }
+
+    Map<String, Object> model = new HashMap<>();
+    model.put("hechosPendientes", hechosParaMostrar);
+
+
+    String nombreUsuario = ctx.sessionAttribute("user_name");
+    Rol rolUsuario = ctx.sessionAttribute("user_rol");
+
+    model.put("usuario", nombreUsuario);
+    model.put("user_rol", rolUsuario);
+    model.put("esAdmin", rolUsuario == Rol.ADMIN);
+    model.put("logueado", nombreUsuario != null);
+
+
+    model.put("flash", ctx.sessionAttribute("flash"));
     ctx.sessionAttribute("flash", null);
+
+    ctx.render("admin/admin-hechos.hbs", model);
+    return model;
   }
 
-  model.put("hechosPendientes", pendientes);
-  Rol userRol = ctx.sessionAttribute("user_rol");
-  model.put("esAdmin", userRol == Rol.ADMIN);
-  model.put("estaLogueado", userRol != null);
-  model.put("hechosPendientes", pendientes);
-
-
-  ctx.render("admin/admin-hechos.hbs", model);
-} catch (Exception e) {
-  System.out.println("Error en el mostrarHechosPendientes: " + e.getMessage());
-  throw new RuntimeException(e);
-}
-  }
 
   public void aceptarHecho(Context ctx) {
     try{
