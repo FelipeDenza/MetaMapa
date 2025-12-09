@@ -87,8 +87,6 @@ public class HechosController  implements WithSimplePersistenceUnit {
     return model;
   }
 
-
-
   public Map<String, Object> FormHechoDinamica(Context ctx) {
     Map<String, Object> model = new HashMap<>();
     Rol userRol = ctx.sessionAttribute("user_rol");
@@ -252,7 +250,6 @@ public class HechosController  implements WithSimplePersistenceUnit {
     ctx.render("historial-hechos.hbs", model);
   }
 
-
   public Map<String, Object> mostrarHechosPendientes(Context ctx) {
 
     RepositorioHechosDinamicos repoHechos = RepositorioHechosDinamicos.getInstance();
@@ -278,15 +275,18 @@ public class HechosController  implements WithSimplePersistenceUnit {
     Map<String, Object> model = new HashMap<>();
     model.put("hechosPendientes", hechosParaMostrar);
 
-
-    String nombreUsuario = ctx.sessionAttribute("user_name");
+    String nombreUsuario = ctx.sessionAttribute("user_name"); // puede ser null
     Rol rolUsuario = ctx.sessionAttribute("user_rol");
+    Long idUsuario = ctx.sessionAttribute("user_id");
+
+
 
     model.put("usuario", nombreUsuario);
     model.put("user_rol", rolUsuario);
-    model.put("esAdmin", rolUsuario == Rol.ADMIN);
-    model.put("logueado", nombreUsuario != null);
 
+    model.put("estaLogueado", rolUsuario != null || idUsuario != null);
+
+    model.put("esAdmin", rolUsuario == Rol.ADMIN);
 
     model.put("flash", ctx.sessionAttribute("flash"));
     ctx.sessionAttribute("flash", null);
@@ -294,6 +294,7 @@ public class HechosController  implements WithSimplePersistenceUnit {
     ctx.render("admin/admin-hechos.hbs", model);
     return model;
   }
+
 
 
   public void aceptarHecho(Context ctx) {
