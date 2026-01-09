@@ -1,0 +1,41 @@
+
+#snackbar {
+    min-width: 250px;
+    background-color: rgba(73, 188, 95, 0.97);
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+    padding: 1rem 1.5rem;
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    z-index: 2000;
+
+    visibility: hidden; /* Empieza oculto */
+    animation: snackbarAnim 3s forwards; /* Animación completa */
+}
+
+@keyframes snackbarAnim {
+    0% {
+        bottom: 0;
+        opacity: 0;
+        visibility: visible;
+    }
+    10% {
+        bottom: 30px;
+        opacity: 1;
+        visibility: visible; /* Fade in */
+    }
+    90% {
+        bottom: 30px;
+        opacity: 1; /* Tiempo que queda visible */
+        visibility: visible;
+    }
+    100% {
+        bottom: 30px;
+        opacity: 0;
+        visibility: hidden; /* Fade out */
+    }
+}

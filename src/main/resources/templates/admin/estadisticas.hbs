@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Estadísticas - MetaMapa</title>
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/estadisticas.css">
+</head>
+<body>
+
+{{>templates/partials/_header}}
+
+<main id="main-content" role="main" aria-labelledby="dashboard-title">
+    <div class="container dashboard-container">
+
+        <header class="dashboard-header">
+            <h1 id="dashboard-title">Panel de Métricas</h1>
+            <p class="subtitle">Monitoreo de incidentes y generación de reportes.</p>
+        </header>
+
+        <section class="export-container">
+            <div class="export-info">
+                <h3>📂 Exportar Reportes</h3>
+                <p>Descarga los datos completos en formato CSV.</p>
+            </div>
+
+            <div class="export-actions">
+                <a href="/admin/estadisticas/exportar?tipo=global" class="btn-export" title="Descargar ranking global">
+                    📊 Globales
+                </a>
+                <a href="/admin/estadisticas/exportar?tipo=provincia_categoria" class="btn-export" title="Descargar provincias por categoría">
+                    🗺️ Provincias x Categ.
+                </a>
+                <a href="/admin/estadisticas/exportar?tipo=hora_categoria" class="btn-export" title="Descargar horarios pico">
+                    ⏰ Horarios Pico
+                </a>
+                <a href="/admin/estadisticas/exportar?tipo=provincia_coleccion" class="btn-export" title="Descargar datos por colección">
+                    📚 Por Colección
+                </a>
+            </div>
+        </section>
+
+        <section class="filters-section">
+            <form action="/admin/estadisticas" method="GET" class="stats-filter-form">
+
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="coleccionSelect">Filtrar por Colección:</label>
+                        <select name="coleccionId" id="coleccionSelect" class="form-control">
+                            <option value="">-- Todas las Colecciones --</option>
+                            {{#each todasLasColecciones}}
+                                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{titulo}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="categoriaSelect">Filtrar por Categoría:</label>
+                        <select name="categoria" id="categoriaSelect" class="form-control">
+                            <option value="">-- Todas las Categorías --</option>
+                            {{#each todasLasCategorias}}
+                                <option value="{{nombre}}" {{#if selected}}selected{{/if}}>{{nombre}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-filter">🔍 Filtrar Métricas</button>
+                </div>
+            </form>
+
+            {{#if esAdmin}}
+                <form action="/admin/estadisticas/recalcular" method="POST" class="recalc-form">
+                    <button type="submit" class="btn-link">🔄 Forzar Recálculo del Sistema</button>
+                </form>
+            {{/if}}
+        </section>
+
+        <div class="stats-grid">
+
+            <article class="stat-card">
+                <div class="card-icon">🔥</div>
+                <div class="card-data">
+                    <h2 class="stat-label">Categoría Más Frecuente</h2>
+                    <p class="stat-value">{{statCategoriaGlobal}}</p>
+                    <small class="context-label">Histórico Global</small>
+                </div>
+            </article>
+
+            <article class="stat-card card-alert">
+                <div class="card-icon">🛡️</div>
+                <div class="card-data">
+                    <h2 class="stat-label">Reportes de SPAM</h2>
+                    <p class="stat-value">{{cantidadSolicitudesSpam}}</p>
+                    <small class="context-label">Solicitudes bloqueadas</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="card-icon">📍</div>
+                <div class="card-data">
+                    <h2 class="stat-label">Provincia con más hechos</h2>
+                    {{#if nombreColeccionSeleccionada}}
+                        <small class="context-label">En: {{nombreColeccionSeleccionada}}</small>
+                        <p class="stat-value">{{statProvinciaColeccion}}</p>
+                    {{else}}
+                        <p class="stat-placeholder">Selecciona una colección arriba</p>
+                    {{/if}}
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="card-icon">🗺️</div>
+                <div class="card-data">
+                    <h2 class="stat-label">Provincia Top (Por Categoría)</h2>
+                    {{#if nombreCategoriaSeleccionada}}
+                        <small class="context-label">Cat: {{nombreCategoriaSeleccionada}}</small>
+                        <p class="stat-value">{{statProvinciaCategoria}}</p>
+                    {{else}}
+                        <p class="stat-placeholder">Selecciona una categoría arriba</p>
+                    {{/if}}
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="card-icon">⏰</div>
+                <div class="card-data">
+                    <h2 class="stat-label">Pico Horario (Por Categoría)</h2>
+                    {{#if nombreCategoriaSeleccionada}}
+                        <small class="context-label">Cat: {{nombreCategoriaSeleccionada}}</small>
+                        <p class="stat-value">{{statHoraCategoria}} hs</p>
+                    {{else}}
+                        <p class="stat-placeholder">Selecciona una categoría arriba</p>
+                    {{/if}}
+                </div>
+            </article>
+
+        </div>
+    </div>
+</main>
+
+{{>templates/partials/_footer}}
+
+</body>
+</html>

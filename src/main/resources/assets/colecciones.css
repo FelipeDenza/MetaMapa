@@ -1,0 +1,969 @@
+/* =========================================
+   1. Configuración Local
+   ========================================= */
+:root {
+    --color-bg-page: #FFFBF2;
+    --color-bg-card: #ffffff;
+
+    /* VIOLETA (Marca Principal) - Recuperado */
+    --color-brand-main: #4742A2;   /* Antes era azul #404eca */
+
+    /* Lila suave para fondos de etiquetas */
+    --color-brand-light: #efefff;  /* Tono lila suave */
+
+    /* Variable para versión oscura del violeta (para hovers) */
+    --color-brand-dark: #353185;
+
+    /* Bordó (Acción) */
+    --color-accent: #da4c5a;       /* O puedes usar #660000 si prefieres el bordó más oscuro */
+
+    --color-text-main: #121212;
+    --color-text-muted: #595959;
+    --color-border: #e0e0e0;
+
+    --radius: 8px;
+
+    /* La sombra ya tenía el tono violeta (71, 66, 162 es el RGB de #4742A2) */
+    --shadow-card: 0 4px 10px rgba(71, 66, 162, 0.12);
+}
+
+main {
+    padding: 2rem 0 4rem 0;
+}
+
+/* =========================================
+   2. Layout de 2 Columnas (Grid)
+   ========================================= */
+.layout-wrapper {
+    display: grid;
+    /* Columna principal ocupa el espacio restante, Sidebar fijo de 300px */
+    grid-template-columns: 1fr 320px;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Header de la sección principal */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 1rem;
+}
+
+.section-header h2 {
+    color: var(--color-brand-main);
+    font-size: 2rem;
+    margin: 0;
+}
+
+/* =========================================
+   3. Tarjetas de Colección
+   ========================================= */
+.collections-grid {
+    display: grid;
+    /* Grid responsivo: mínimo 300px por tarjeta */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.collection-card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.collection-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(71, 66, 162, 0.15);
+    border-color: var(--color-brand-main);
+}
+
+.card-header {
+    background-color: var(--color-brand-main);
+    padding: 1.25rem;
+    color: white;
+}
+
+.card-header h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.25rem;
+}
+
+.badge-source {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.2);
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.card-body {
+    padding: 1.25rem;
+    flex-grow: 1; /* Empuja el footer hacia abajo */
+}
+
+.description {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Lista de Criterios (Estilo "Tags") */
+.criteria-section h4 {
+    font-size: 0.9rem;
+    color: var(--color-brand-main);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.criteria-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+}
+
+.criteria-list li {
+    background-color: var(--color-brand-light);
+    color: var(--color-brand-main);
+    font-size: 0.85rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.card-footer {
+    padding: 1.25rem;
+    border-top: 1px solid var(--color-border);
+    background-color: #fafafa;
+}
+
+/* =========================================
+   4. Sidebar (Fuentes)
+   ========================================= */
+.sidebar-column {
+    /* Sticky: Se queda fijo al hacer scroll */
+    position: sticky;
+    top: 2rem;
+}
+
+.sidebar-card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+}
+
+.sidebar-header h3 {
+    margin-top: 0;
+    color: var(--color-text-main);
+    font-size: 1.25rem;
+    border-bottom: 2px solid var(--color-brand-main);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.sidebar-actions {
+    margin-bottom: 1.5rem;
+}
+
+.fuentes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.fuente-item {
+    padding: 0.75rem;
+    border-bottom: 1px solid #eee;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.fuente-item:last-child {
+    border-bottom: none;
+}
+
+.fuente-item .icon {
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   5. Botones y Utilidades
+   ========================================= */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 700;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    font-size: 0.95rem;
+}
+
+.btn:active { transform: scale(0.98); }
+
+/* Botón Primario: Azul Magenta */
+.btn-primary {
+    background-color: var(--color-brand-main);
+    color: white;
+}
+.btn-primary:hover {
+    background-color: var(--color-brand-dark); /* Oscurece a violeta intenso */
+}
+
+/* Botón Acción (Tarjetas): Bordó */
+.btn-action {
+    background-color: var(--color-accent);
+    color: white;
+}
+.btn-action:hover {
+    background-color: #4d0000;
+}
+
+/* Botón Secundario (Sidebar): Outline */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-brand-main);
+    border: 2px solid var(--color-brand-main);
+}
+.btn-secondary:hover {
+    background-color: var(--color-brand-light); /* Fondo lila suave */
+}
+
+.btn-full {
+    width: 100%;
+    box-sizing: border-box;
+    display: block;
+}
+
+/* Estados Vacíos */
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    border: 2px dashed var(--color-border);
+    color: var(--color-text-muted);
+}
+
+.empty-message-sidebar {
+    color: var(--color-text-muted);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   6. Responsividad
+   ========================================= */
+@media (max-width: 900px) {
+    .layout-wrapper {
+        grid-template-columns: 1fr; /* Colapsar sidebar abajo */
+    }
+
+    .sidebar-column {
+        position: static; /* Quitar sticky en móvil */
+        margin-top: 2rem;
+    }
+}
+.split-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 70px); /* Resta altura aprox del header */
+}
+
+@media (min-width: 900px) {
+    .split-layout {
+        flex-direction: row;
+        height: calc(100vh - 70px); /* Altura fija en desktop para scroll interno */
+        overflow: hidden; /* Evita scroll en el body principal */
+    }
+}
+
+/* --- PANEL IZQUIERDO (Contenido) --- */
+.content-pane {
+    flex: 0 0 450px; /* Ancho fijo de 450px */
+    background-color: var(--color-bg-page);
+    border-right: 1px solid var(--color-border);
+    overflow-y: auto; /* Scroll vertical solo en este panel */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 10;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+}
+
+/* Header Interno */
+.collection-header-detail {
+    padding: 1.5rem;
+    background-color: #fff;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.back-link {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+}
+
+.collection-header-detail h1 {
+    font-size: 1.5rem;
+    color: var(--color-brand-main);
+    margin: 0.5rem 0;
+}
+
+/* Criterios Tags */
+.criteria-wrapper {
+    margin-top: 1rem;
+}
+.criteria-label {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+.criteria-tags {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.criteria-tags li {
+    background-color: var(--color-brand-light);
+    color: var(--color-brand-main);
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Barra de Herramientas */
+.toolbar-section {
+    padding: 1rem 1.5rem;
+    background-color: #fafafa;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.mode-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.btn-link {
+    color: var(--color-brand-main);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+/* Lista de Hechos */
+.hechos-list-container {
+    flex-grow: 1; /* Ocupa el espacio disponible */
+    background-color: #fff;
+}
+
+.hechos-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.hecho-item {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 1.5rem;
+    transition: background 0.2s;
+}
+
+.hecho-item:hover {
+    background-color: #fcfcfc;
+}
+
+.hecho-meta {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.hecho-category {
+    font-weight: 700;
+    color: var(--color-brand-main);
+    text-transform: uppercase;
+}
+
+.hecho-title {
+    font-size: 1.1rem;
+    color: var(--color-text-main);
+    margin: 0 0 0.5rem 0;
+}
+
+.hecho-desc {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.hecho-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hecho-loc {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+/* Botón Eliminar (Icono) */
+.btn-icon-delete {
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0.4rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.btn-icon-delete:hover {
+    background-color: #fff0f0;
+    border-color: var(--color-accent);
+}
+
+/* Paginación */
+.pagination-nav {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--color-border);
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pagination-info {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-main);
+}
+.btn-outline:hover:not([disabled]) {
+    background-color: var(--color-brand-main);
+    color: white;
+    border-color: var(--color-brand-main);
+}
+.btn-outline[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* --- PANEL DERECHO (Mapa) --- */
+.map-pane {
+    flex-grow: 1; /* Ocupa el resto del ancho */
+    background-color: #e0e0e0;
+    position: relative;
+    min-height: 400px; /* Altura mínima en móvil */
+}
+
+/* Web Component Styles */
+.full-map {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Responsive Ajustes */
+@media (max-width: 900px) {
+    .content-pane {
+        flex: none; /* Quita el ancho fijo */
+        width: 100%;
+        border-right: none;
+        overflow-y: visible; /* Scroll normal en body */
+    }
+
+    .map-pane {
+        height: 400px; /* Altura fija en móvil */
+        order: -1; /* Mover mapa arriba en móvil si se prefiere, o quitar esta línea para dejarlo abajo */
+    }
+
+    .split-layout {
+        height: auto;
+    }
+}
+/* =========================================
+   7. Estilos Específicos: Detalle de Colección (Split View)
+   ========================================= */
+
+/* Layout contenedor que divide la pantalla */
+.split-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 70px); /* Resta altura aprox del header */
+}
+
+@media (min-width: 900px) {
+    .split-layout {
+        flex-direction: row;
+        height: calc(100vh - 70px); /* Altura fija en desktop para scroll interno */
+        overflow: hidden; /* Evita scroll en el body principal */
+    }
+}
+
+.content-pane {
+    flex: 0 0 750px;
+    background-color: var(--color-bg-page);
+    border-right: 1px solid var(--color-border);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 10;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+}
+
+/* Header Interno */
+.collection-header-detail {
+    padding: 1.5rem;
+    background-color: #fff;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.back-link {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-weight: 600;
+}
+
+.collection-header-detail h1 {
+    font-size: 1.5rem;
+    color: var(--color-brand-main);
+    margin: 0.5rem 0;
+}
+
+/* Criterios Tags */
+.criteria-wrapper {
+    margin-top: 1rem;
+}
+.criteria-label {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+.criteria-tags {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.criteria-tags li {
+    background-color: var(--color-brand-light);
+    color: var(--color-brand-main);
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Barra de Herramientas */
+.toolbar-section {
+    padding: 1rem 1.5rem;
+    background-color: #fafafa;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.mode-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.btn-link {
+    color: var(--color-brand-main);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+/* Lista de Hechos */
+.hechos-list-container {
+    flex-grow: 1; /* Ocupa el espacio disponible */
+    background-color: #fff;
+}
+
+.hechos-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.hecho-item {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 1.5rem;
+    transition: background 0.2s;
+}
+
+.hecho-item:hover {
+    background-color: #fcfcfc;
+}
+
+.hecho-meta {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.hecho-category {
+    font-weight: 700;
+    color: var(--color-brand-main);
+    text-transform: uppercase;
+}
+
+.hecho-title {
+    font-size: 1.1rem;
+    color: var(--color-text-main);
+    margin: 0 0 0.5rem 0;
+}
+
+.hecho-desc {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.hecho-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hecho-loc {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+/* Botón Eliminar (Icono) */
+.btn-icon-delete {
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0.4rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.btn-icon-delete:hover {
+    background-color: #fff0f0;
+    border-color: var(--color-accent);
+}
+
+/* Paginación */
+.pagination-nav {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--color-border);
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pagination-info {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-main);
+}
+.btn-outline:hover:not([disabled]) {
+    background-color: var(--color-brand-main);
+    color: white;
+    border-color: var(--color-brand-main);
+}
+.btn-outline[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* --- PANEL DERECHO (Mapa) --- */
+.map-pane {
+    flex-grow: 1; /* Ocupa el resto del ancho */
+    background-color: #e0e0e0;
+    position: relative;
+    min-height: 400px; /* Altura mínima en móvil */
+}
+
+/* Web Component Styles */
+.full-map {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Responsive Ajustes */
+@media (max-width: 900px) {
+    .content-pane {
+        flex: none; /* Quita el ancho fijo */
+        width: 100%;
+        border-right: none;
+        overflow-y: visible; /* Scroll normal en body */
+    }
+
+    .map-pane {
+        height: 400px; /* Altura fija en móvil */
+        order: -1; /* Mover mapa arriba en móvil si se prefiere, o quitar esta línea para dejarlo abajo */
+    }
+
+    .split-layout {
+        height: auto;
+    }
+}
+
+/* =========================================
+   8. Estilos para el Formulario de Nueva Colección
+   ========================================= */
+
+/* Layout general para centrar el formulario */
+.main-content {
+    padding: 3rem 0;
+    display: flex;
+    justify-content: center;
+}
+
+.collection-form-card {
+    background-color: var(--color-bg-card);
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    /* Tope decorativo Azul Magenta */
+    border-top: 6px solid var(--color-brand-main);
+    box-shadow: var(--shadow-card);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.form-header h2 {
+    color: var(--color-brand-main);
+    font-size: 1.8rem;
+    margin: 0 0 0.5rem 0;
+}
+
+.subtitle {
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+/* Inputs Generales */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    font-weight: 700;
+    color: var(--color-brand-main); /* Etiquetas en Azul */
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1rem;
+    border: 2px solid var(--color-border);
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: inherit;
+    background-color: #fff;
+}
+
+.form-control:focus {
+    border-color: var(--color-brand-main);
+    outline: 3px solid var(--color-accent); /* Foco Bordó */
+    outline-offset: 2px;
+}
+
+/* Fieldset de Criterios */
+.criteria-fieldset {
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    background-color: #fcfcff; /* Fondo muy sutil azulado */
+}
+
+.criteria-legend {
+    font-weight: 700;
+    color: var(--color-text-muted);
+    padding: 0 0.5rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Grupo de Fechas (lado a lado) */
+.date-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.date-input-group {
+    flex: 1;
+}
+
+.sub-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.25rem;
+}
+
+/* Select Múltiple */
+.form-select-multi {
+    height: auto;
+    min-height: 120px;
+    padding: 0.5rem;
+}
+
+.form-select-multi option {
+    padding: 0.5rem;
+    margin-bottom: 2px;
+    border-radius: 3px;
+}
+
+.form-select-multi option:checked {
+    background-color: var(--color-brand-main);
+    color: white;
+}
+
+.help-text {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+    font-style: italic;
+}
+
+/* Botones de Acción */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    align-items: center;
+}
+
+.btn-submit {
+    flex: 2;
+    background-color: var(--color-accent); /* Bordó */
+    color: white;
+    font-weight: 700;
+    padding: 1rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #4d0000;
+}
+
+.btn-submit:focus-visible {
+    outline: 3px solid var(--color-brand-main);
+    outline-offset: 2px;
+}
+
+.btn-cancel {
+    flex: 1;
+    text-align: center;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.9rem;
+    border: 2px solid transparent;
+    border-radius: 4px;
+}
+
+.btn-cancel:hover {
+    background-color: #f0f0f0;
+    color: var(--color-text-main);
+}
+
+
+/* Responsive */
+@media (max-width: 600px) {
+    .date-row {
+        flex-direction: column;
+    }
+
+    .collection-form-card {
+        padding: 1.5rem;
+        margin: 0 1rem;
+    }
+}

@@ -1,0 +1,188 @@
+/* =========================================
+   1. Variables y Paleta de Colores
+   (Azul Magenta #4742A2 | Blanco Floral #FFFBF2 | Bordó #660000)
+   ========================================= */
+:root {
+    /* --- 60% Neutros (Base) --- */
+    --color-bg-page: #FFFBF2; /* Blanco Floral */
+    --color-bg-card: #ffffff; /* Blanco Puro para lectura limpia */
+    --color-text-main: #1a1a1a;
+    --color-text-muted: #595959;
+
+    /* --- 30% Principal (Estructura y Marca) --- */
+    --color-brand-main: #4742A2; /* Azul Magenta */
+    --color-border-input: #6e6aa8; /* Una versión suave del azul para bordes */
+
+    /* --- 10% Acento (Énfasis y Acción Secundaria) --- */
+    --color-accent: #660000; /* Bordó Oscuro */
+
+    /* --- Colores Funcionales --- */
+    /* Errores: Usamos el bordó como base para mantener armonía cromática */
+    --color-error-bg: #fff0f0;
+    --color-error-text: #660000;
+    --color-error-border: #660000;
+
+    /* --- Foco Visual (Regla 1 WCAG) --- */
+    --focus-ring-color: #660000; /* El foco en bordó destaca mucho sobre el azul */
+    --focus-width: 3px;
+}
+
+/* =========================================
+   2. Reset y Estilos Base
+   ========================================= */
+body {
+    background-color: var(--color-bg-page);
+    color: var(--color-text-main);
+    font-family: system-ui, -apple-system, sans-serif;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+}
+
+/* =========================================
+   3. Layout y Tarjeta
+   ========================================= */
+.main-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+}
+
+.auth-card {
+    background-color: var(--color-bg-card);
+    /* Borde en azul magenta muy sutil para encuadrar */
+    border: 2px solid #e0e0e0;
+    border-top: 5px solid var(--color-brand-main); /* Detalle de marca superior */
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 8px 16px rgba(71, 66, 162, 0.08); /* Sombra teñida ligeramente de azul */
+}
+
+.auth-card h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+    color: var(--color-brand-main); /* Título en el color principal */
+    text-align: center;
+}
+
+/* =========================================
+   4. Formularios
+   ========================================= */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    color: var(--color-brand-main); /* Etiquetas en azul magenta */
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    color: var(--color-text-main);
+    background-color: #fff;
+    border: 2px solid var(--color-border-input);
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    outline: var(--focus-width) solid var(--focus-ring-color); /* Foco Bordó */
+    outline-offset: 2px;
+    border-color: var(--color-brand-main);
+}
+
+/* =========================================
+   5. Botones (Principal = Azul Magenta)
+   ========================================= */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 0.85rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary {
+    background-color: var( --color-accent);
+    color: #ffffff;
+    border: 2px solid transparent; /* Reserva espacio para foco */
+}
+
+
+.btn-primary:focus-visible {
+    background-color: var( --color-accent);
+    outline: var(--focus-width) solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   6. Feedback y Errores
+   ========================================= */
+.alert {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.alert-error {
+    background-color: var(--color-error-bg);
+    color: var(--color-error-text);
+    border: 2px solid var(--color-error-border); /* Borde BORDÓ sólido */
+}
+
+.alert-icon {
+    font-size: 1.25rem;
+}
+
+.form-control[aria-invalid="true"] {
+    border-color: var(--color-error-border);
+    background-color: #fffafa;
+}
+
+/* =========================================
+   7. Footer y Enlaces (Acento = Bordó)
+   ========================================= */
+.auth-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+}
+
+.link-accent {
+    color: var(--color-accent); /* Enlaces en Bordó para destacar */
+    font-weight: 300;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+.link-accent:focus-visible {
+    outline: var(--focus-width) solid var(--color-brand-main); /* Foco azul inverso */
+    border-radius: 2px;
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Hechos - MetaMapa</title>
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/historial.css">
+    <link rel="stylesheet" href="/assets/snackbar.css">
+</head>
+<body>
+
+{{>templates/partials/_header}}
+
+<main id="main-content" role="main" aria-labelledby="page-title">
+    <div class="container historial-container">
+
+        <header class="historial-header">
+            <h2 id="page-title">Mi Historial de Aportes</h2>
+            <p class="subtitle">Gestiona el estado de tus hechos reportados.</p>
+        </header>
+
+        <section class="historial-seccion seccion-accion" aria-labelledby="titulo-modificar">
+            <h3 id="titulo-modificar" class="seccion-titulo">
+                Requieren Acción
+            </h3>
+
+            <div class="hecho-grid">
+                {{#each a_modificar}}
+                    <article class="hecho-card card-modificar">
+                        <div class="status-badge badge-warning">
+                            <span aria-hidden="true">✏️</span> Requiere corrección
+                        </div>
+
+                        {{#if nombreArchivo}}
+                            <div class="card-image-wrapper">
+                                <img src="{{nombreArchivo}}" alt="Evidencia de: {{titulo}}" loading="lazy">
+                            </div>
+                        {{/if}}
+
+                        <div class="card-content">
+                            <h4 class="card-title">{{this.titulo}}</h4>
+                            <p class="card-desc">{{descripcion}}</p>
+
+                            <div class="admin-feedback">
+                                <strong>Mensaje del Moderador:</strong>
+                                <p>{{comentario}}</p>
+                            </div>
+
+                            <a href="/hechos/{{id}}/editar" class="btn-action">
+                                Editar Hecho
+                            </a>
+                        </div>
+                    </article>
+                {{else}}
+                    <div class="empty-state">
+                        <p>No tienes hechos que requieran corrección.</p>
+                    </div>
+                {{/each}}
+            </div>
+        </section>
+
+        <section class="historial-seccion" aria-labelledby="titulo-evaluar">
+            <h3 id="titulo-evaluar" class="seccion-titulo">En Evaluación</h3>
+            <div class="hecho-grid">
+                {{#each a_evaluar}}
+                    <article class="hecho-card">
+                        <div class="status-badge badge-info">
+                            <span aria-hidden="true">⏳</span> Pendiente
+                        </div>
+                        {{#if nombreArchivo}}
+                            <div class="card-image-wrapper">
+                                <img src="{{nombreArchivo}}" alt="Evidencia de: {{titulo}}" loading="lazy">
+                            </div>
+                        {{/if}}
+                        <div class="card-content">
+                            <h4 class="card-title">{{titulo}}</h4>
+                            <p class="card-desc">{{descripcion}}</p>
+                        </div>
+                    </article>
+                {{else}}
+                    <div class="empty-state-simple">
+                        <p>No hay hechos pendientes de revisión.</p>
+                    </div>
+                {{/each}}
+            </div>
+        </section>
+
+        <section class="historial-seccion" aria-labelledby="titulo-aceptados">
+            <h3 id="titulo-aceptados" class="seccion-titulo">Aceptados</h3>
+            <div class="hecho-grid">
+                {{#each aceptados}}
+                    <article class="hecho-card card-aceptado">
+                        <div class="status-badge badge-success">
+                            <span aria-hidden="true">✅</span> Publicado
+                        </div>
+                        {{#if nombreArchivo}}
+                            <div class="card-image-wrapper">
+                                <img src="{{nombreArchivo}}" alt="Evidencia de: {{titulo}}" loading="lazy">
+                            </div>
+                        {{/if}}
+                        <div class="card-content">
+                            <h4 class="card-title">{{titulo}}</h4>
+                            <p class="card-desc">{{descripcion}}</p>
+                            <a href="/hecho/{{id}}" class="link-view">Ver publicación →</a>
+                        </div>
+                    </article>
+                {{else}}
+                    <div class="empty-state-simple">
+                        <p>Aún no tienes hechos aceptados.</p>
+                    </div>
+                {{/each}}
+            </div>
+        </section>
+
+        <section class="historial-seccion" aria-labelledby="titulo-rechazados">
+            <h3 id="titulo-rechazados" class="seccion-titulo">Rechazados</h3>
+            <div class="hecho-grid">
+                {{#each rechazados}}
+                    <article class="hecho-card card-rechazado">
+                        <div class="status-badge badge-danger">
+                            <span aria-hidden="true">❌</span> Rechazado
+                        </div>
+                        {{#if nombreArchivo}}
+                            <div class="card-image-wrapper">
+                                <img src="{{nombreArchivo}}" alt="Evidencia de: {{titulo}}" loading="lazy">
+                            </div>
+                        {{/if}}
+                        <div class="card-content">
+                            <h4 class="card-title">{{titulo}}</h4>
+                            <p class="card-desc">{{descripcion}}</p>
+                        </div>
+                    </article>
+                {{else}}
+                    <div class="empty-state-simple">
+                        <p>No tienes hechos rechazados.</p>
+                    </div>
+                {{/each}}
+            </div>
+        </section>
+    </div>
+    {{#if flash}}
+        <div id="snackbar">{{flash}}</div>
+    {{/if}}
+</main>
+
+{{>templates/partials/_footer}}
+</body>
+</html>

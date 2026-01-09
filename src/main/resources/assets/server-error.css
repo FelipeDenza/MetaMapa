@@ -1,0 +1,18 @@
+/* Accessible styles for server-error page */
+:root{ --text:#111827; --muted:#6b7280; --accent:#ef4444; --card-bg:#ffffff; --focus:#ffbf47 }
+body, .error-container, h1, p, a { font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size:1rem; line-height:1.6; color:var(--text); }
+
+.error-container{ max-width:800px; margin:40px auto; padding:20px; background:#fff; border-radius:8px; box-shadow:0 6px 14px rgba(15,23,42,0.06); }
+.error-card { max-width:800px; background:var(--card-bg); padding:2rem; border-radius:12px; box-shadow:0 8px 24px rgba(15,23,42,0.08); }
+.error-card h1 { font-size:2rem; margin:0 0 0.5rem; color:var(--text); }
+.error-card p { color:var(--muted); margin:0 0 1rem; line-height:1.6; }
+.error-actions { display:flex; gap:0.5rem; justify-content:center; margin-top:1rem; }
+.error-actions a, .error-actions button{ min-height:44px; padding:10px 12px; border-radius:8px; }
+
+.error-actions a:focus, .error-actions button:focus{ outline:3px solid var(--focus); outline-offset:2px; }
+
+/* Hide elements visually but keep them accessible for screen readers */
+.sr-only{ position:absolute!important; height:1px;width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; border:0; padding:0; margin:-1px; }
+
+/* Reduce motion for users who have set this preference */
+@media (prefers-reduced-motion: reduce){ *{ transition-duration:0.001ms!important; animation-duration:0.001ms!important;} }

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSS existente -->
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/hecho.css">
+
+    <script>
+        function initMap() {
+            const lat = parseFloat("{{latitud}}");
+            const lng = parseFloat("{{longitud}}");
+
+            const map = new google.maps.Map(document.getElementById("map"), {
+                center: { lat: lat, lng: lng },
+                zoom: 14,
+            });
+
+            new google.maps.Marker({
+                position: { lat: lat, lng: lng },
+                map: map
+            });
+        }
+    </script>
+
+    <script async
+            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC6SKnffDsI1VL7aRstV7wE-79ibP0BGl0&callback=initMap&libraries=maps,marker&v=beta">
+    </script>
+
+    <title>MetaMapa - {{titulo}}</title>
+</head>
+
+<body>
+
+{{> templates/partials/_header}}
+
+<main id="main-content" role="main" class="detail-page">
+
+    <!-- HEADER -->
+    <div class="detail-header">
+        <h1 id="hecho-title" class="page-title">{{titulo}}</h1>
+    </div>
+
+    <div class="detail-grid">
+
+        <!-- TARJETA IZQUIERDA -->
+        <article class="detail-info-card" aria-labelledby="hecho-title">
+
+            {{#if nombreArchivo}}
+                <div class="image-wrapper">
+                    <img src="{{nombreArchivo}}" alt="Fotografía del suceso: {{titulo}}" class="hecho-imagen">
+                </div>
+            {{/if}}
+
+            <div class="info-content">
+
+                <div class="info-row">
+                    <strong>Autor:</strong>
+                    {{autor}}
+                </div>
+
+                <div class="info-row">
+                    <strong>Descripción:</strong>
+                    <p>{{descripcion}}</p>
+                </div>
+
+                <div class="info-row">
+                    <strong>Fecha:</strong>
+                    {{fechaDelSuceso}}
+                </div>
+
+                <div class="info-row">
+                    <strong>Coordenadas:</strong>
+                    {{latitud}}, {{longitud}}
+                </div>
+
+                <div class="info-row">
+                    <strong>Categoría:</strong>
+                    {{categoria}}
+                </div>
+
+                {{#if estaLogueado}}
+                    <div class="actions-area">
+                        <form action="/solicitud_eliminacion" method="GET">
+                            <input type="hidden" name="tituloDelHecho" value="{{titulo}}">
+                            <button type="submit" class="btn-danger">
+                                Solicitar eliminación
+                            </button>
+                        </form>
+                    </div>
+                {{/if}}
+
+            </div>
+
+        </article>
+
+        <!-- MAPA -->
+        <aside class="detail-map-card" role="complementary">
+            <div class="caja-mapa">
+                <div class="mapa" id="map"></div>
+            </div>
+        </aside>
+
+    </div>
+
+</main>
+
+{{> templates/partials/_footer}}
+
+</body>
+</html>

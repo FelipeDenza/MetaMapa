@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ha ocurrido un error - MetaMapa</title>
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/error.css">
+</head>
+<body>
+
+
+<main class="error-container" role="main">
+    <div class="error-card">
+
+        <div class="icon-wrapper">
+            <span class="error-icon" aria-hidden="true">💥</span>
+        </div>
+
+        <h1 class="error-title">¡Ups! Algo salió mal</h1>
+
+        <div class="error-message">
+            {{#if message}}
+                <p>{{message}}</p>
+            {{else}}
+                {{#if error}}
+                    <p>{{error}}</p>
+                {{else}}
+                    <p>Ocurrió un error inesperado al procesar tu solicitud.</p>
+                {{/if}}
+            {{/if}}
+        </div>
+
+        <div class="actions">
+            <button onclick="history.back()" class="btn btn-secondary">Volver atrás</button>
+
+            <a href="/home" class="btn btn-primary">Ir al Inicio</a>
+        </div>
+
+        {{#if status}}
+            <div class="error-code">
+                Código: {{status}}
+            </div>
+        {{/if}}
+
+    </div>
+</main>
+
+{{>templates/partials/_footer}}
+
+</body>
+</html>

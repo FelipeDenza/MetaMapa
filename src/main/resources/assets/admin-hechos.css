@@ -1,0 +1,292 @@
+/* =========================================
+   1. Configuración Local (Paleta Violeta)
+   ========================================= */
+:root {
+    /* Paleta Base */
+    --color-bg-page: #FFFBF2;
+    --color-bg-card: #ffffff;
+
+    /* VIOLETA (Marca Principal) */
+    --color-brand-main: #4742A2;
+
+    /* Lila suave (para fondos de etiquetas/ubicación) */
+    --color-brand-light: #efefff;
+
+    --color-text-main: #121212;
+    --color-text-muted: #595959;
+
+    /* Acciones Admin */
+    --color-accept-bg: #15803d;   /* Verde Oscuro Accesible */
+    --color-reject-bg: #da4c5a;   /* Usamos el Bordó/Rojo de la marca (Accent) */
+    --color-modify-bg: #b45309;   /* Ámbar Oscuro (Warning) */
+
+    --color-border: #d1d5db;
+    --radius: 8px;
+    --shadow-card: 0 4px 6px rgba(71, 66, 162, 0.08); /* Sombra con tinte violeta */
+}
+
+.admin-container {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+}
+
+.admin-header {
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--color-brand-main);
+    padding-bottom: 1rem;
+}
+
+.admin-header h2 {
+    color: var(--color-brand-main);
+    margin-bottom: 0.25rem;
+}
+
+/* =========================================
+   2. Tarjeta de Administración (Grid Layout)
+   ========================================= */
+.admin-card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    margin-bottom: 2rem;
+    overflow: hidden;
+    display: grid;
+    /* En escritorio: 65% datos, 35% panel de acciones */
+    grid-template-columns: 2fr 1fr;
+}
+
+/* --- COLUMNA IZQUIERDA: DATOS --- */
+.card-data {
+    padding: 1.5rem;
+}
+
+.card-data-header {
+    margin-bottom: 1rem;
+}
+
+.card-title {
+    color: var(--color-brand-main);
+    font-size: 1.4rem;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+}
+
+/* Pills (Metadatos) */
+.meta-pills {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.pill {
+    font-size: 0.85rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.pill-user {
+    background-color: #f3f4f6;
+    color: #1f2937;
+    border-color: #e5e7eb;
+}
+
+.pill-date {
+    background-color: var(--color-brand-light); /* Fondo lila suave */
+    color: var(--color-brand-main);             /* Texto violeta */
+    border-color: transparent;
+}
+
+/* Cuerpo de la tarjeta */
+.card-body-wrapper {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.image-preview {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #eee;
+    border: 1px solid var(--color-border);
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.text-content {
+    flex-grow: 1;
+}
+
+.location-box {
+    font-size: 0.9rem;
+    color: var(--color-brand-main);
+    margin-bottom: 0.5rem;
+    background: var(--color-brand-light); /* Lila suave */
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.descripcion {
+    margin: 0;
+    line-height: 1.5;
+    color: var(--color-text-main);
+}
+
+/* --- COLUMNA DERECHA: PANEL DE ACCIONES --- */
+.card-actions-panel {
+    background-color: #fafafa;
+    border-left: 1px solid var(--color-border);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Botones Rápidos */
+.quick-decisions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.quick-decisions form {
+    flex: 1;
+}
+
+.btn {
+    width: 100%;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+.btn:hover { opacity: 0.9; }
+.btn:active { transform: scale(0.98); }
+
+.btn-aceptar {
+    background-color: var(--color-accept-bg);
+}
+
+.btn-rechazar {
+    background-color: var(--color-reject-bg); /* Usa el Bordó/Rojo definido */
+}
+
+/* Separador */
+.divider {
+    text-align: center;
+    border-bottom: 1px solid #e5e5e5;
+    line-height: 0.1em;
+    margin: 0 0 1.5rem 0;
+}
+
+.divider span {
+    background: #fafafa;
+    padding: 0 10px;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Formulario Modificar */
+.modify-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.modify-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+}
+
+.modify-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: vertical;
+    min-height: 80px;
+    box-sizing: border-box;
+}
+
+.modify-input:focus {
+    /* El foco ahora es Violeta para mantener marca */
+    outline: 2px solid var(--color-brand-main);
+    border-color: var(--color-brand-main);
+}
+
+/* Botón Modificar: Outline Violeta en lugar de Ámbar */
+/* Esto lo hace ver más "profesional/admin" y menos alerta */
+.btn-modificar {
+    background-color: white;
+    color: var(--color-brand-main);
+    border: 2px solid var(--color-brand-main);
+}
+
+.btn-modificar:hover {
+    background-color: var(--color-brand-light);
+    color: var(--color-brand-main);
+}
+
+/* =========================================
+   3. Estado Vacío y Responsive
+   ========================================= */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background-color: var(--color-bg-card);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text-muted);
+}
+
+.empty-icon {
+    display: block;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* Responsive: Colapsar a columna simple en móvil */
+@media (max-width: 850px) {
+    .admin-card {
+        grid-template-columns: 1fr;
+    }
+
+    .card-actions-panel {
+        border-left: none;
+        border-top: 1px solid var(--color-border);
+        background-color: #fdfdfd;
+    }
+
+    .card-body-wrapper {
+        flex-direction: column;
+    }
+
+    .image-preview {
+        width: 100%;
+        height: 200px;
+    }
+}

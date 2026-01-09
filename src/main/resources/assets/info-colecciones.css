@@ -1,0 +1,345 @@
+/* =========================================
+   1. Configuración Local
+   ========================================= */
+:root {
+    --color-bg-page: #FFFBF2;
+    --color-bg-card: #ffffff;
+    --color-brand-main: #4742A2; /* Azul Magenta */
+    --color-accent: #660000;     /* Bordó */
+    --color-text-main: #121212;
+    --color-text-muted: #595959;
+    --color-border: #e0e0e0;
+    --radius: 8px;
+    --shadow-card: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+main {
+    padding: 2rem 0 4rem 0;
+}
+
+/* =========================================
+   2. Header y Navegación
+   ========================================= */
+.admin-nav {
+    margin-bottom: 1.5rem;
+}
+
+.back-link {
+    color: var(--color-text-muted);
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--color-brand-main);
+    text-decoration: underline;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 1rem;
+}
+
+.page-header h1 {
+    color: var(--color-brand-main);
+    margin: 0;
+    font-size: 2rem;
+}
+
+.badge-id {
+    background-color: #f0f0f0;
+    color: var(--color-text-muted);
+    font-family: monospace;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   3. Layout Grid (Izquierda vs Derecha)
+   ========================================= */
+.coleccion-layout {
+    display: grid;
+    /* Escritorio: 60% Detalles, 40% Configuración */
+    grid-template-columns: 3fr 2fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* =========================================
+   4. Tarjeta de Detalles (Izquierda)
+   ========================================= */
+.details-card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+}
+
+.card-title {
+    color: var(--color-brand-main);
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 0.5rem;
+}
+
+.detail-row {
+    margin-bottom: 1.5rem;
+}
+
+.detail-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value.highlight {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+}
+
+.detail-code {
+    background-color: #f5f5f5;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    color: var(--color-brand-main);
+    font-family: monospace;
+}
+
+.detail-text {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Tags de Criterios */
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tag {
+    background-color: #eef4fc; /* Azul muy claro */
+    color: var(--color-brand-main);
+    padding: 0.4rem 0.8rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.empty-tag {
+    font-style: italic;
+    color: var(--color-text-muted);
+}
+
+/* =========================================
+   5. Sidebar de Configuración (Derecha)
+   ========================================= */
+.bloque-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.settings-card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-top: 5px solid var(--color-brand-main); /* Tope Azul Magenta */
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.settings-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--color-brand-main);
+}
+
+.settings-header .icon {
+    font-size: 1.2rem;
+}
+
+/* Estado Actual */
+.current-status {
+    background-color: #f9fafb;
+    padding: 0.75rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status-active {
+    color: #15803d; /* Verde oscuro */
+}
+
+.status-inactive {
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+/* Formularios y Inputs */
+.form-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-text-main);
+}
+
+.input-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.form-select {
+    flex-grow: 1;
+    padding: 0.6rem;
+    border: 2px solid var(--color-border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    background-color: white;
+}
+
+.form-select:focus {
+    border-color: var(--color-brand-main);
+    outline: none;
+}
+
+.btn-action {
+    background-color: var(--color-accent); /* Bordó */
+    color: white;
+    border: none;
+    padding: 0 1.2rem;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-action:hover {
+    background-color: #4d0000;
+}
+
+.btn-action:focus-visible {
+    outline: 3px solid var(--color-brand-main);
+    outline-offset: 2px;
+}
+/* Agrega o reemplaza estas clases en tu archivo CSS */
+
+/* Cabecera principal de la tarjeta */
+.main-header-card {
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Secciones internas del formulario */
+.form-section {
+    margin-bottom: 1rem;
+}
+
+.section-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-brand-main);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.icon-small {
+    font-size: 1.1rem;
+}
+
+/* Fila de estado actual (más compacta) */
+.status-row {
+    background-color: #f9fafb;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    border: 1px solid #eee;
+}
+
+/* Separador visual */
+.form-divider {
+    border: 0;
+    border-top: 1px dashed var(--color-border);
+    margin: 1.5rem 0;
+}
+
+/* Inputs y Selects */
+.input-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+.form-select.full-width {
+    width: 100%;
+    display: block;
+    box-sizing: border-box; /* Asegura que el padding no rompa el ancho */
+}
+
+/* Footer del formulario con botón grande */
+.form-footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f0f0f0;
+}
+
+.btn-large {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+/* =========================================
+   6. Responsividad
+   ========================================= */
+@media (max-width: 800px) {
+    .coleccion-layout {
+        grid-template-columns: 1fr; /* Una sola columna en móvil */
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .btn-action {
+        padding: 0.8rem;
+        width: 100%;
+    }
+}

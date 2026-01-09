@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control - MetaMapa</title>
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/panel-control.css">
+</head>
+<body>
+
+{{>templates/partials/_header}}
+
+<main id="main-content" role="main" aria-labelledby="dashboard-title">
+
+    <section class="search-section">
+        <div class="container search-container">
+            <h1 id="dashboard-title" class="page-title">Muestrario de Colecciones</h1>
+            <p class="subtitle">Accede rápidamente a la configuración de cada colección.</p>
+
+            <form action="/admin/panel-control" method="GET" class="search-form" role="search">
+                <div class="search-group">
+                    <input type="text"
+                           id="searchTitulo"
+                           name="likeTitulo"
+                           class="search-input"
+                           placeholder="Buscar colección por título..."
+                           value="{{ likeTitulo }}">
+                    <button type="submit" class="btn-search">
+                        <span aria-hidden="true">🔍</span> Buscar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="grid-section">
+        <div class="container">
+            <div class="colecciones-grid">
+                {{#each colecciones}}
+                    <a href="/coleccion/{{id}}" class="coleccion-card">
+                        <div class="card-icon" aria-hidden="true">📂</div>
+                        <h2 class="card-title">{{titulo}}</h2>
+                        <span class="card-action">Administrar →</span>
+                    </a>
+                {{else}}
+                    <div class="empty-state">
+                        <p>No se encontraron colecciones con ese nombre.</p>
+                        <a href="/panel-control" class="btn-reset">Limpiar búsqueda</a>
+                    </div>
+                {{/each}}
+            </div>
+        </div>
+    </section>
+
+</main>
+
+{{>templates/partials/_footer}}
+
+</body>
+</html>

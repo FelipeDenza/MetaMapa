@@ -1,0 +1,32 @@
+/* File: src/main/resources/assets/header.css */
+/* Cabecera y navegación accesible */
+.header {
+  background: #ffffff;
+  border-bottom: 1px solid #e6edf3;
+  padding: 0.5rem 0;
+}
+.header .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--text); }
+.header nav { display: flex; gap: 0.5rem; align-items: center; }
+.nav-link {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.nav-link:focus, .nav-link:hover {
+  background: rgba(59,130,246,0.08);
+  outline: none;
+}
+
+/* Mobile toggle */
+.menu-toggle {
+  background: transparent; border: none; padding: 0.5rem;
+}
+.menu-toggle:focus { outline: 3px solid var(--focus); }
+
+/* Navigation landmarks for screen readers */
+.header nav[role="navigation"] a { display: inline-block; }
+

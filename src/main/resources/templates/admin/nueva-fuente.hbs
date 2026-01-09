@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Fuente de Datos - MetaMapa</title>
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/estilo-fuente.css">
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body>
+
+{{>templates/partials/_header}}
+
+<main id="main-content" role="main" aria-labelledby="form-title">
+    <div class="container-fuentes">
+
+        <div class="source-form-card">
+            <header class="form-header">
+                <h2 id="form-title">Registrar Nueva Fuente</h2>
+                <p class="subtitle">Conecta MetaMapa con orígenes de datos externos.</p>
+            </header>
+
+            <form action="/admin/fuentes/crear" method="POST" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="nombre" class="form-label">Nombre Identificativo</label>
+                    <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Ej: API Municipalidad, CSV Histórico..." required>
+                </div>
+
+                <fieldset class="source-type-fieldset">
+                    <legend class="fieldset-legend">Selecciona el tipo de fuente</legend>
+
+                    <div class="radio-cards-container">
+
+                        <div class="radio-card">
+                            <input type="radio" id="estatica" name="tipoFuente" value="ESTATICA"
+                                   class="radio-input"
+                                   hx-get="/admin/fuentes/campos-dinamicos"
+                                   hx-target="#campos-dinamicos-container"
+                                   hx-indicator="#loading-spinner"
+                                   hx-trigger="change"
+                                   required>
+                            <label for="estatica" class="radio-label">
+                                <span class="icon" aria-hidden="true">📄</span>
+                                <span class="label-text">Fuente Estática</span>
+                                <span class="label-desc">Archivos JSON, CSV locales.</span>
+                            </label>
+                        </div>
+
+                        <div class="radio-card">
+                            <input type="radio" id="demo" name="tipoFuente" value="DEMO"
+                                   class="radio-input"
+                                   hx-get="/admin/fuentes/campos-dinamicos"
+                                   hx-target="#campos-dinamicos-container"
+                                   hx-indicator="#loading-spinner"
+                                   hx-trigger="change">
+                            <label for="demo" class="radio-label">
+                                <span class="icon" aria-hidden="true">🧪</span>
+                                <span class="label-text">Fuente Demo</span>
+                                <span class="label-desc">Datos de prueba generados.</span>
+                            </label>
+                        </div>
+
+                        <div class="radio-card">
+                            <input type="radio" id="metamapa" name="tipoFuente" value="METAMAPA"
+                                   class="radio-input"
+                                   hx-get="/admin/fuentes/campos-dinamicos"
+                                   hx-target="#campos-dinamicos-container"
+                                   hx-indicator="#loading-spinner"
+                                   hx-trigger="change">
+                            <label for="metamapa" class="radio-label">
+                                <span class="icon" aria-hidden="true">🌐</span>
+                                <span class="label-text">Instancia MetaMapa</span>
+                                <span class="label-desc">Conectar otro servidor.</span>
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <div id="loading-spinner" class="htmx-indicator spinner-container">
+                        <div class="spinner"></div>
+                        <span>Cargando configuración...</span>
+                    </div>
+
+                </fieldset>
+
+                <div id="campos-dinamicos-container" class="dynamic-fields-wrapper" aria-live="polite">
+                </div>
+
+                <div class="form-actions">
+                    <a href="/admin/panel-control" class="btn-cancel">Cancelar</a>
+                    <button type="submit" class="btn-create">Crear Fuente</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</main>
+
+{{>templates/partials/_footer}}
+
+</body>
+</html>

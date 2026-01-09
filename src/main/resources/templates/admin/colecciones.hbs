@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Colecciones - MetaMapa</title>
+    <link rel="stylesheet" href="/assets/main.css">
+    <link rel="stylesheet" href="/assets/colecciones.css">
+    <link rel="stylesheet" href="/assets/snackbar.css">
+</head>
+<body>
+
+{{>templates/partials/_header}}
+
+<main id="main-content" role="main">
+    <div class="container">
+
+        <div class="layout-wrapper">
+
+            <section class="main-column">
+                <header class="section-header">
+                    <h2>Colecciones Activas</h2>
+                    <a href="/admin/colecciones/crear" class="btn btn-primary">
+                        + Nueva Colección
+                    </a>
+                </header>
+
+                <div class="collections-grid">
+                    {{#each colecciones}}
+                        <article class="collection-card">
+                            <div class="card-header">
+                                <h3>{{this.titulo}}</h3>
+                                <span class="badge-source">{{this.fuente}}</span>
+                            </div>
+
+                            <div class="card-body">
+                                <p class="description">{{this.descripcion}}</p>
+
+                                <div class="criteria-section">
+                                    <h4>Criterios:</h4>
+                                    <ul class="criteria-list">
+                                        {{#each this.criteriosPertenencia}}
+                                            <li>{{this}}</li>
+                                        {{/each}}
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="card-footer">
+                                <a href="/colecciones/{{this.id}}/hechos" class="btn btn-action btn-full">
+                                    Ver Detalles
+                                </a>
+                            </div>
+                        </article>
+                    {{else}}
+                        <div class="empty-state">
+                            <p>No hay colecciones creadas todavía.</p>
+                        </div>
+                    {{/each}}
+                </div>
+            </section>
+
+            <aside class="sidebar-column">
+                <div class="sidebar-card">
+                    <header class="sidebar-header">
+                        <h3>Fuentes de Datos</h3>
+                    </header>
+
+                    <div class="sidebar-actions">
+                        <a href="/admin/crearFuente" class="btn btn-secondary btn-full">
+                            Registrar Nueva Fuente
+                        </a>
+                    </div>
+
+                    <ul class="fuentes-list">
+                        {{#each fuentes}}
+                            <li class="fuente-item">
+                                <span class="icon" aria-hidden="true">📡</span>
+                                {{this.nombre}}
+                            </li>
+                        {{else}}
+                            <li class="empty-message-sidebar">No hay fuentes registradas.</li>
+                        {{/each}}
+                    </ul>
+                </div>
+            </aside>
+
+        </div>
+        {{#if flash}}
+            <div id="snackbar">{{flash}}</div>
+        {{/if}}
+    </div>
+</main>
+
+{{>templates/partials/_footer}}
+
+</body>
+</html>
