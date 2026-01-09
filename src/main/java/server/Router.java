@@ -45,7 +45,8 @@ public class Router {
 
         app.get("/", ctx -> ctx.redirect("/home"));
 
-        app.get("/hecho/{id}", ctx -> ctx.render("hecho.hbs", hController.mostrarHecho(ctx)));
+        app.get("/hecho/{id}", ctx -> ctx.render("hecho.hbs",
+                                                            hController.mostrarHecho(ctx)));
 
         app.get("/login", sController::show);
         app.post("/login", sController::login);

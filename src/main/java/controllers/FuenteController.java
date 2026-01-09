@@ -85,11 +85,11 @@ public class FuenteController implements WithSimplePersistenceUnit {
 
 
         // Poner si se quiere que guardar archivos del serivdor
-       // StorageProvider bucket = new S3Storage();
+       StorageProvider bucket = new S3Storage();
 
         // En desarollo, archivos locales
 
-        StorageProvider bucket = new LocalFileStorage();
+        // StorageProvider bucket = new LocalFileStorage();
 
         urlFuente = bucket.upload(archivo);
 

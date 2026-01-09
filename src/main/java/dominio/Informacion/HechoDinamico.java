@@ -125,5 +125,5 @@ public class HechoDinamico extends Hecho {
 
   public Contribuyente getAutor(){return autor;}
 
-  public Boolean esAnonimo(){return esAnonimo;}
+  public Boolean esAnonimo(){return autor==null;}
 }
